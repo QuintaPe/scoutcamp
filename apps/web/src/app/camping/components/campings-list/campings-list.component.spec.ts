@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CampingViewComponent } from './camping-view.component';
+import { CampingsListComponent } from './campings-list.component';
 
-describe('CampingViewComponent', () => {
-  let component: CampingViewComponent;
-  let fixture: ComponentFixture<CampingViewComponent>;
+describe('CampingsListComponent', () => {
+  let component: CampingsListComponent;
+  let fixture: ComponentFixture<CampingsListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CampingViewComponent ]
+      declarations: [ CampingsListComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(CampingViewComponent);
+    fixture = TestBed.createComponent(CampingsListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
