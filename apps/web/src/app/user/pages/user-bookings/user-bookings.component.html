@@ -4,6 +4,7 @@
     [fetch]="getUserBookings"
     [pageSize]="0"
     [showPagination]="false"
+    [forceFetch]="tableFlagRefresh"
     (onClickRow)="showBookInfo(null, $event)"
   />
 </app-panel>
