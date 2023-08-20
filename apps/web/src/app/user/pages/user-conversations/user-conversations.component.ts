@@ -18,7 +18,7 @@ export class UserConversationsComponent {
   private router = inject(Router);
 
   protected messageRowType: Type<any> = ConversationRowComponent
-  protected componentInputs = ['_id', 'participants', 'lastMessage', 'lastMessageSeen'];
+  protected componentInputs = ['_id', 'participants', 'subject', 'lastMessage', 'lastMessageSeen'];
   protected externalInputs = { modelId: this.authService.user._id};
 
   startChatWithAdmin = async () => {
@@ -27,7 +27,7 @@ export class UserConversationsComponent {
   }
 
   getConversations = async (page:any, size:any, search:any, filters:any, sort:any) => {
-    return await this.conversationService.getConversations('User', this.authService.user._id, {
+    return await this.conversationService.getConversations('User', this.authService.user._id, 'opened', {
       page, size, search, filters, sort,
     })
   }
