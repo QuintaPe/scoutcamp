@@ -3,11 +3,11 @@ import Document from '../models/document.js';
 const documentController = {};
 
 const storage = new Storage({
-  projectId: 'hale-equator-382816',
+  projectId: 'scoutcamp-409617',
   keyFilename: 'googleCloudKey.json',
 });
 
-const bucket = storage.bucket('scoutcamp-bucket');
+const bucket = storage.bucket('scoutcamp_bucket');
 
 // Create document
 documentController.createDocument = async (req, res, next) => {
