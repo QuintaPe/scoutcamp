@@ -27,19 +27,6 @@ export const authMiddleware = (req, res, next) => {
   }
 };
 
-export const formatQuery = (req, res, next) => {
-  if (req.method === 'GET') {
-    Object.entries(req.query).forEach(([key, val]) => {
-      try {
-        req.query[key] = JSON.parse(val);
-      } catch {
-        // Keep original value if not valid JSON
-      }
-    });
-  }
-  next();
-};
-
 // eslint-disable-next-line no-unused-vars
 export function errorsMiddleware(err, req, res, next) {
   let error = err;

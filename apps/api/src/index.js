@@ -7,6 +7,7 @@ import express from 'express';
 import morgan from 'morgan';
 import cors from 'cors';
 import i18n from 'i18n';
+import qs from 'qs';
 
 import { userRouter } from './routes/user.routes.js'
 import { conversationRouter } from './routes/conversation.routes.js'
@@ -15,7 +16,6 @@ import { documentRouter } from './routes/document.routes.js'
 import { authRouter } from './routes/auth.routes.js'
 
 import {
-  formatQuery,
   authMiddleware,
   errorsMiddleware,
   checkUser,
@@ -32,6 +32,23 @@ i18n.configure({
   defaultLocale: 'es'
 });
 
+// Custom query parser to parse JSON values in query strings
+app.set('query parser', (str) =>
+  qs.parse(str, {
+    decoder(value, defaultDecoder, charset, type) {
+      if (type === 'value') {
+        const decoded = defaultDecoder(value)
+        try {
+          return JSON.parse(decoded)
+        } catch {
+          return decoded
+        }
+      }
+      return defaultDecoder(value)
+    }
+  })
+)
+
 // Middlewares
 app.use(
   cors({
@@ -42,7 +59,6 @@ app.use(
 app.use(i18n.init);
 app.use(morgan('dev'));
 app.use(express.json());
-app.use(formatQuery);
 app.use(checkUser);
 
 // Routes
