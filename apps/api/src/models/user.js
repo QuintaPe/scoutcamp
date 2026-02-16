@@ -17,7 +17,7 @@ UserSchema.add({
 });
 
 UserSchema.path('email').validate(async (email) => {
-  const countEmails = await Mongoose.isValidObjectIdmodels.User.countDocuments({ email });
+  const countEmails = await Mongoose.models.User.countDocuments({ email });
   return !countEmails;
 }, 'Email already exists');
 

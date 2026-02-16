@@ -55,7 +55,7 @@ authCtrl.forgotPassword = async (req, res, next) => {
     const resetToken = jwt.sign({ userId: user._id }, jwtSecret, { expiresIn: '1h' });
 
     // Envío del correo electrónico con el enlace de restablecimiento
-    
+
     i18n.setLocale(user.lang);
     await sendEmail(
       user,

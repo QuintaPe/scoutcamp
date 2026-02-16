@@ -1,5 +1,4 @@
 // Initializations
-import './init.js';
 import './database.js';
 import './mailer.js';
 

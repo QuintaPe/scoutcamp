@@ -15,7 +15,7 @@ export const checkUser = (req, res, next) => {
       const error = new HandledError(err.name, err.message);
       return errorsMiddleware(error, req, res);
     }
-  } 
+  }
   next();
 };
 
@@ -29,15 +29,13 @@ export const authMiddleware = (req, res, next) => {
 
 export const formatQuery = (req, res, next) => {
   if (req.method === 'GET') {
-    req.query = Object.fromEntries(
-      Object.entries(req.query).map(([key, val]) => {
-        try {
-          return [key, JSON.parse(val)];
-        } catch {
-          return [key, val];
-        }
-      })
-    );
+    Object.entries(req.query).forEach(([key, val]) => {
+      try {
+        req.query[key] = JSON.parse(val);
+      } catch {
+        // Keep original value if not valid JSON
+      }
+    });
   }
   next();
 };
