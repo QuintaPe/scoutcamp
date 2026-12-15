@@ -2,7 +2,7 @@
   <h1 class="text-center mb-5">{{'auth.createAccount' | translate}}</h1>
 
   @if (!this.page) {
-    <div @enterState
+    <div animate.enter="enter-state"
       [formGroup]="attributesForm"
       class="register-form"
       >
@@ -43,7 +43,7 @@
   }
 
   @if (this.page) {
-    <div @enterState class="register-form" [formGroup]="authForm">
+    <div animate.enter="enter-state" class="register-form" [formGroup]="authForm">
       <!-- Email -->
       <app-input-text
         [preText]="'common.email' | translate"

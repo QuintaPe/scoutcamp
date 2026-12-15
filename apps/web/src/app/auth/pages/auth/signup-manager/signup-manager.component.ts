@@ -1,7 +1,6 @@
 import { Component, OnInit, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { trigger, style, transition, animate, state } from '@angular/animations';
 import { AuthService } from '@auth/services/auth.service';
 import { User } from '@models/user';
 import { ErrorService } from '@app/core/services/errors.service';
@@ -11,20 +10,6 @@ import { Router } from '@angular/router';
     selector: 'app-signup-manager',
     templateUrl: './signup-manager.component.html',
     styleUrls: ['./signup-manager.component.scss'],
-    animations: [
-        trigger('enterState', [
-            state('void', style({
-                transform: 'translateY(-100%)',
-                opacity: 0,
-            })),
-            transition(':enter', [
-                animate(300, style({
-                    transform: 'translateY(0)',
-                    opacity: 1,
-                })),
-            ]),
-        ]),
-    ],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

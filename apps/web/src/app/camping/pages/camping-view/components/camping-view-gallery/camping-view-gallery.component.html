@@ -16,9 +16,5 @@
 </section>
 
 <ng-template #galleryTemplate>
-  <gallery #campingGallery
-    [items]="campingImages"
-    thumbPosition="left"
-    loadingStrategy="lazy"
-    />
+  <app-image-viewer [images]="campingImages" />
 </ng-template>

@@ -6,7 +6,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { GoogleMapsModule } from '@angular/google-maps';
 import { TranslatePipe } from '@ngx-translate/core';
-import { GalleryModule } from 'ng-gallery';
+import { ImageViewerComponent } from '@shared/components/image-viewer/image-viewer.component';
 
 // Shared
 import { TableComponent } from '@shared/components/table/table.component';
@@ -59,7 +59,7 @@ import { CampingRoutingModule } from './camping-routing.module';
     MatIconModule,
     GoogleMapsModule,
     MatDialogModule,
-    GalleryModule,
+    ImageViewerComponent,
     NgOptimizedImage,
     TruncatePipe,
 

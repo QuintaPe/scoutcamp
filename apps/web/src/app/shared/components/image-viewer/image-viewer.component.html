@@ -1,0 +1,36 @@
+@if (images().length) {
+  <div class="viewer">
+    <div class="thumbs">
+      @for (image of images(); track $index) {
+        <button type="button" class="thumb" [class.active]="$index === index()"
+          (click)="select($index)" [attr.aria-label]="($index + 1) + ' / ' + images().length">
+          <img [src]="image" alt="" loading="lazy" />
+        </button>
+      }
+    </div>
+
+    <div class="stage">
+      @if (failed().has(index())) {
+        <div class="error"><mat-icon>broken_image</mat-icon></div>
+      } @else {
+        <img [src]="current()" alt="" (error)="markFailed(index())" />
+      }
+
+      @if (images().length > 1) {
+        <button type="button" class="nav prev" (click)="prev()" aria-label="Anterior">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <button type="button" class="nav next" (click)="next()" aria-label="Siguiente">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+        <div class="counter">{{ index() + 1 }} / {{ images().length }}</div>
+        <div class="dots">
+          @for (image of images(); track $index) {
+            <button type="button" class="dot" [class.active]="$index === index()"
+              (click)="select($index)" [attr.aria-label]="($index + 1) + ' / ' + images().length"></button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

@@ -1,7 +1,6 @@
 import { enableProdMode, APP_INITIALIZER, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { withInterceptorsFromDi, provideHttpClient, withXhr } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import environment from './environments/environment';
 
 // Modules
@@ -15,7 +14,6 @@ import { APP_ROUTES } from './app/app.routes';
 import { AuthService } from './app/auth/services/auth.service';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 
-import { GALLERY_CONFIG } from 'ng-gallery';
 
 if (environment.production) {
   enableProdMode();
@@ -48,18 +46,10 @@ bootstrapApplication(AppComponent, {
       multi: true,
       deps: [AuthService],
     },
-    {
-      provide: GALLERY_CONFIG,
-      useValue: {
-        dots: true,
-        imageSize: 'cover'
-      }
-    },
     provideTranslateService({
       loader: provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' }),
       fallbackLang: 'en',
     }),
-    provideAnimations(),
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideRouter(APP_ROUTES, withComponentInputBinding()),
   ],
