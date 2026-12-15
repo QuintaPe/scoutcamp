@@ -1,4 +1,4 @@
-<app-panel [title]="'campsite.favorites' | translate" [plain]="true">
+<app-panel [title]="'campsite.favorites' | translate">
   <app-table
     mode="component"
     [grid]="true"
@@ -6,5 +6,8 @@
     [componentInputs]="componentInputs"
     [fetch]="getFavoriteCampings"
     [pageSize]="10"
-  />
+    [emptyText]="'campsite.noFavorites' | translate"
+  >
+    <app-button emptyAction [text]="'campsite.explore' | translate" (onClick)="explore()" />
+  </app-table>
 </app-panel>

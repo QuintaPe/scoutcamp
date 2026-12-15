@@ -1,5 +1,6 @@
 {
   "user": {
+    "noBookings": "Todavía no has hecho ninguna reserva.",
     "deleteQuestion": "¿Está seguro de que desea eliminar este usuario?",
     "firstname": "Nombre",
     "lastname": "Apellidos",
@@ -18,6 +19,9 @@
     }
   },
   "campsite": {
+    "noFavorites": "Todavía no tienes favoritos. Toca el corazón de un campamento para guardarlo aquí.",
+    "explore": "Ver campamentos",
+    "noOwnCampsites": "Todavía no has añadido ningún campamento.",
     "type": "Tipo",
     "streetNumber": "Número",
     "community": "Comunidad o región",
@@ -157,6 +161,7 @@
     "enterYourAvatar": "Introduce tu avatar"
   },
   "internalMail": {
+    "empty": "Todavía no hay conversaciones.",
     "messages": "Mensajes",
     "unread": "Sin leer",
     "firstMessage": "Escribe el primer mensaje.",

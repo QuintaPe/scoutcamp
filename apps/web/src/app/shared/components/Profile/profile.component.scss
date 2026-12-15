@@ -1,28 +1,57 @@
 @use 'breakpoints' as *;
+@use 'colors' as *;
 
-.avatar-field {
+.profile {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 40px;
+}
+
+.identity {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  text-align: center;
+  overflow-wrap: anywhere;
+  strong {
+    margin-top: 16px;
+    font-family: var(--font-title);
+    font-size: 20px;
+  }
+}
+
+.email {
+  color: $textColorLight;
+  font-size: 14px;
+}
+
+.role {
+  margin-top: 12px;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background-color: $primary-15;
+  color: $primary;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px 16px;
-  margin: 24px 0;
+  padding-top: 10px;
 }
 
-.wide {
-  grid-column: 1 / -1;
+@media (max-width: $breakpoint-lg) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
 }
 
 @media (max-width: $breakpoint-sm) {
-  .avatar-field {
-  display: flex;
-  justify-content: center;
-}
-
-.fields {
-    grid-template-columns: 1fr;
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

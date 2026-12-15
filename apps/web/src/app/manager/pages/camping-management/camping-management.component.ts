@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MANAGER_ROUTES } from '@app/core/routes';
+import { CampingService } from '@app/camping/services/camping.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
 import { TabsComponent } from '../../../shared/components/tabs/tabs.component';
@@ -17,6 +18,9 @@ export class CampingManagementComponent implements OnInit {
   @Input() id: string = '';
   private translate = inject(TranslateService);
 
+  private campingService = inject(CampingService);
+  private name = '';
+
   protected tabs: string[];
   protected breadcrumb: any[];
   protected actualTab: number = 0;
@@ -29,7 +33,7 @@ export class CampingManagementComponent implements OnInit {
 
     this.breadcrumb = [
       { name: this.translate.instant('campsite.campsites'), route: MANAGER_ROUTES.CAMPINGS.url },
-      { name: this.tabs[this.actualTab] },
+      { name: this.name || this.tabs[this.actualTab] },
     ];
   }
 
@@ -41,5 +45,10 @@ export class CampingManagementComponent implements OnInit {
   ngOnInit(): void {
     this.setTabs();
     this.translate.onLangChange.subscribe(() => this.setTabs());
+    // Si falla, el título se queda con el nombre de la pestaña.
+    this.campingService.getCamping(this.id).then(({ name }) => {
+      this.name = name;
+      this.setTabs();
+    }, () => {});
   }
 }

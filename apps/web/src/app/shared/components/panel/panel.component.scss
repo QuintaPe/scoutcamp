@@ -1,60 +1,45 @@
-@use 'variables' as *;
 @use 'colors' as *;
 @use 'breakpoints' as *;
 
-.panel{
-  width: 100%;
-  .panel-container {
-    margin: 25px auto;
-    width: var(--content-width);
-    padding: 35px 50px;
-    box-shadow: $boxShadowLight;
-    background-color: $surface;
-    border-radius: $borderRadius;
-    overflow: hidden;
-    .panel-title {
-      margin: 0 0 24px;
-      font-size: 26px;
-      font-weight: 700;
-    }
-    .panel-breadcrumb {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 4px;
-      color: $textColorLight;
-      font-size: 14px;
-      a:hover {
-        color: $primary;
-      }
-      mat-icon {
-        font-size: 18px;
-      }
-    }
+// Sin caja de fondo: el contenido va directamente sobre la página.
+.panel {
+  width: var(--content-width);
+  margin: 32px auto;
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.panel-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  color: $textColorLight;
+  font-size: 14px;
+  a:hover {
+    color: $primary;
   }
-  .panel-container.plain {
-    padding: 8px 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    overflow: visible;
-  }
-  .full {
-    min-height: calc(100dvh - var(--header-height) - 50px);
+  mat-icon {
+    font-size: 18px;
   }
 }
 
-@media (max-width: $breakpoint-md){
-  .panel .panel-container {
-    padding: 28px;
-  }
-}
-
-@media (max-width: $breakpoint-sm){
-  .panel .panel-container {
-    width: calc(100% - 24px);
-    margin: 12px auto;
-    padding: 24px 16px;
+@media (max-width: $breakpoint-sm) {
+  .panel {
+    margin: 20px auto;
   }
 }

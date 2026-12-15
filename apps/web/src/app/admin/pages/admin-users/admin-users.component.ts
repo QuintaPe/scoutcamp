@@ -3,6 +3,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { User } from '@app/core/models/user';
 import { ADMIN_ROUTES } from '@app/core/routes';
+import { userMedia } from '@app/camping/components/booking-columns';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
@@ -38,17 +39,9 @@ export class AdminUsersComponent implements OnInit {
   setColumns = () => {
     this.columns = [
       {
-        field: 'attributes',
-        type: 'avatar',
-        width: '44',
-        fieldName: (row: any) => row.attributes.firstname,
-        preRender: (v: any) => v.avatar?._id,
-      },
-      {
-        field: 'attributes',
+        type: 'media',
         name: this.translate.instant('common.name'),
-        type: 'lines',
-        preRender: (v: any, row: any) => [`${v.firstname} ${v.lastname}`, row.email],
+        media: (user: User) => userMedia(user, user.email),
       },
       {
         field: 'role',

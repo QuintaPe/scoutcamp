@@ -7,7 +7,10 @@
     [forceFetch]="tableFlagRefresh"
     (onClickRow)="showBookInfo(null, $event)"
     [clickableRows]="true"
-    />
+    [emptyText]="'user.noBookings' | translate"
+  >
+    <app-button emptyAction [text]="'campsite.explore' | translate" (onClick)="explore()" />
+  </app-table>
 </app-panel>
 
 <ng-template #popupInfoTemplate>

@@ -1,12 +1,11 @@
 import { Component, Input, OnInit, TemplateRef, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
-import { bookingColumns } from '@app/camping/components/booking-columns';
+import { bookingColumns, userMedia } from '@app/camping/components/booking-columns';
 import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService } from '@ngx-translate/core';
-import { daysBetweenDates, getFullName } from '@utils/functions';
+import { daysBetweenDates } from '@utils/functions';
 import { CampingService } from '@app/camping/services/camping.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupService } from '@app/shared/components/popup/popup.service';
-import { User } from '@app/core/models/user';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { Router } from '@angular/router';
 import { MANAGER_ROUTES } from '@app/core/routes';
@@ -39,16 +38,9 @@ export class CampingManagementTableComponent implements OnInit {
   setColumns = () => {
     this.columns = [
       {
-        field: 'user',
-        type: 'avatar',
-        width: 35,
-        fieldName: (row: any) => getFullName(row.user?.attributes),
-        preRender: (user: User) => user?.attributes?.avatar?._id,
-      },
-      {
-        field: 'user',
+        type: 'media',
         name: this.translate.instant('user.roles.user'),
-        preRender: (user: User) => getFullName(user?.attributes),
+        media: ({ user }: any) => userMedia(user),
       },
       ...bookingColumns(this.translate),
       {

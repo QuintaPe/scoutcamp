@@ -1,4 +1,4 @@
-<app-panel [breadcrumb]="breadcrumb" class="create-camping">
+<app-panel [breadcrumb]="breadcrumb">
   <ol class="steps">
     @for (step of pages; track step; let i = $index) {
       <li [class.done]="i < page" [class.current]="i === page" [attr.aria-current]="i === page ? 'step' : null">

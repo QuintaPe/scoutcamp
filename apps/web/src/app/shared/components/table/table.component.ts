@@ -17,7 +17,7 @@ import { RowMenuComponent } from './rowMenu/row-menu.component';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { ButtonComponent } from '../button/button.component';
 import { DynamicIoModule } from 'ng-dynamic-component';
-import { AvatarComponent } from '../Avatar/avatar.component';
+import { MediaCellComponent } from './media-cell/media-cell.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AppPaginatorIntl } from './paginator-intl';
 
@@ -29,7 +29,7 @@ import { AppPaginatorIntl } from './paginator-intl';
     imports: [
     RowMenuComponent,
     SkeletonComponent,
-    AvatarComponent,
+    MediaCellComponent,
     MatPaginatorModule,
     DynamicIoModule,
     TranslatePipe,
@@ -54,9 +54,13 @@ export class TableComponent implements OnInit, OnChanges {
   /** En modo componente, coloca las filas en rejilla (tarjetas). */
   @Input() grid = false;
   @Input() showPagination: boolean = true;
+  /** Qué decir cuando no hay filas; la acción se proyecta con emptyAction. */
+  @Input() emptyText = '';
   readonly onClickRow = output<any>();
   /** Muestra las filas como clicables (cuando el padre escucha onClickRow). */
   @Input() clickableRows = false;
+
+  protected readonly PAGE_SIZES = [5, 10, 25, 100];
 
   search: string = '';
   filtersValue: any = {};
@@ -171,12 +175,6 @@ export class TableComponent implements OnInit, OnChanges {
     return column.preRender
       ? column.preRender(row[columnField], row)
       : row[columnField];
-  };
-
-  renderAvatar = (row: any, column: any) => {
-    return typeof column.fieldName === 'function'
-      ? column.fieldName(row)
-      : row[column.fieldName];
   };
 
   rowInputs(row: any) {

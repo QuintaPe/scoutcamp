@@ -43,7 +43,7 @@
                 } @else if (column.name) {
                   {{ column.name }}
                 } @else {
-                  <span class="visually-hidden">{{ (column.type === 'avatar' ? 'common.image' : 'common.actions') | translate }}</span>
+                  <span class="visually-hidden">{{ 'common.actions' | translate }}</span>
                 }
               </th>
             }
@@ -54,7 +54,7 @@
             @for (row of rows().items; track row; let i = $index) {
               <tr (click)="onClickRow.emit(row)" [class.cursor-pointer]="clickableRows">
                 @for (column of columns; track column) {
-                  <td [attr.data-label]="column.name">
+                  <td [attr.data-label]="column.name" [class]="column.type ?? ''">
                     <div class="cell">
                       @switch (column.type) {
                         @case ('menu') {
@@ -70,15 +70,14 @@
                             [ndcDynamicOutputs]="column.componentOutputs(row)"
                             />
                         }
-                        @case ('lines') {
-                          <div class="lines">
-                            @for (line of renderField(row, column); track $index) {
-                              <div>{{ line }}</div>
-                            }
-                          </div>
-                        }
-                        @case ('avatar') {
-                          <app-avatar [title]="renderAvatar(row, column)" [size]="45" [src]="renderField(row, column)" />
+                        @case ('media') {
+                          @let media = column.media(row);
+                          <app-media-cell
+                            [image]="media.image ?? ''"
+                            [title]="media.title"
+                            [subtitle]="media.subtitle ?? ''"
+                            [avatar]="!!media.avatar"
+                            />
                         }
                         @default {
                           <span>{{ renderField(row, column) }}</span>
@@ -108,13 +107,12 @@
   }
 </div>
 
-@if (showPagination && rows().total && !failed) {
+@if (showPagination && rows().total > PAGE_SIZES[0] && !failed) {
   <mat-paginator
-    [class.on-page]="grid"
     [length]="rows().total"
     [pageIndex]="actualPage"
     [pageSize]="actualPageSize"
-    [pageSizeOptions]="[5, 10, 25, 100]"
+    [pageSizeOptions]="PAGE_SIZES"
     [showFirstLastButtons]="true"
     [disabled]="loading"
     (page)="changePage($event)"
@@ -125,7 +123,8 @@
   @if (isEmpty) {
     <div class="table-state">
       <img src="assets/svg/empty_campsite.svg" alt="" />
-      <p>{{ 'common.empty' | translate }}</p>
+      <p>{{ emptyText || ('common.empty' | translate) }}</p>
+      <ng-content select="[emptyAction]" />
     </div>
   }
   @if (failed) {

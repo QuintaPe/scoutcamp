@@ -7,6 +7,7 @@ import { InputAvatarComponent } from '../inputs/input-avatar/input-avatar.compon
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { User } from '@app/core/models/user';
 import { UserService } from '@app/user/services/user.service';
+import { getFullName } from '@utils/functions';
 import { AuthService } from '@app/auth/services/auth.service';
 
 @Component({
@@ -24,6 +25,8 @@ import { AuthService } from '@app/auth/services/auth.service';
 })
 
 export class ProfileComponent {
+  protected readonly getFullName = getFullName;
+
   @Input() user !: User;
   readonly userEdited = output();
 

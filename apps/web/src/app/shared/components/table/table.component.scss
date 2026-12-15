@@ -3,7 +3,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-.on-page {
+mat-paginator {
   margin-top: 16px;
   background: none;
 }
@@ -12,6 +12,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
   gap: 24px;
+  margin: -4px;
   padding: 4px; // deja sitio a la sombra y al anillo de foco
 }
 
@@ -29,18 +30,11 @@
   width: 100%;
   th {
     padding: 10px 12px;
-    border-bottom: 1px solid $borderGrey;
-    background-color: $surfaceMuted;
+    border-bottom: 1px solid $borderStrong;
     color: $textColorLight;
     font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
-    &:first-child {
-      border-top-left-radius: $borderRadiusLight;
-    }
-    &:last-child {
-      border-top-right-radius: $borderRadiusLight;
-    }
   }
   td {
     padding: 12px;
@@ -79,11 +73,6 @@
   }
 }
 
-.lines div:not(:first-child) {
-  color: $textColorLight;
-  font-size: 14px;
-}
-
 // En el móvil cada fila es una ficha, con el nombre de la columna en cada dato.
 @media (max-width: $breakpoint-sm) {
   .table-responsive {
@@ -97,10 +86,12 @@
       display: block;
     }
     tbody tr {
+      position: relative;
       margin-bottom: 12px;
-      padding: 8px 12px;
+      padding: 12px 14px;
       border: 1px solid $borderGrey;
       border-radius: $borderRadiusMedium;
+      background-color: $surface;
     }
     tbody td {
       display: flex;
@@ -114,6 +105,21 @@
         color: $textColorLight;
         font-size: 14px;
       }
+    }
+    // La celda principal hace de cabecera, con el menú en la esquina.
+    tbody td.media {
+      margin-bottom: 8px;
+      padding: 0 40px 12px 0;
+      border-bottom: 1px solid $borderGrey;
+      &::before {
+        content: none;
+      }
+    }
+    tbody td.menu {
+      position: absolute;
+      top: 12px;
+      right: 6px;
+      padding: 0;
     }
   }
 }

@@ -2,6 +2,7 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CampingService } from '@app/camping/services/camping.service';
 import { ADMIN_ROUTES } from '@app/core/routes';
+import { campingMedia } from '@app/camping/components/booking-columns';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -28,8 +29,14 @@ export class AdminCampingsComponent {
   setColumns = () => {
     this.columns = [
       {
-        field: 'name',
-        name: this.translate.instant('common.name'),
+        type: 'media',
+        name: this.translate.instant('campsite.campsite'),
+        media: campingMedia,
+      },
+      {
+        field: 'contactInformation',
+        name: this.translate.instant('common.email'),
+        preRender: (contact: any) => contact?.email ?? '—',
       },
       {
         field: 'id',

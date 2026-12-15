@@ -1,5 +1,6 @@
 {
   "user": {
+    "noBookings": "Du hast noch keine Buchungen.",
     "deleteQuestion": "Möchten Sie diesen Benutzer wirklich löschen?",
     "firstname": "Vorname",
     "lastname": "Nachname",
@@ -18,6 +19,9 @@
     }
   },
   "campsite": {
+    "noFavorites": "Noch keine Favoriten. Tippe auf das Herz eines Campingplatzes, um ihn hier zu speichern.",
+    "explore": "Campingplätze ansehen",
+    "noOwnCampsites": "Du hast noch keinen Campingplatz hinzugefügt.",
     "type": "Typ",
     "streetNumber": "Nummer",
     "community": "Region",
@@ -157,6 +161,7 @@
     "enterYourAvatar": "Ihr Avatar hochladen"
   },
   "internalMail": {
+    "empty": "Noch keine Unterhaltungen.",
     "messages": "Nachrichten",
     "unread": "Ungelesen",
     "firstMessage": "Schreibe die erste Nachricht.",

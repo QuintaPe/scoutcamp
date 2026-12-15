@@ -3,14 +3,13 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
 import { CampingService } from '@app/camping/services/camping.service';
-import { Camping } from '@app/core/models/camping';
-import { USER_ROUTES } from '@app/core/routes';
+import { CAMPINGS_ROUTES, USER_ROUTES } from '@app/core/routes';
 import { ErrorService } from '@app/core/services/errors.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
-import { bookingColumns } from '@app/camping/components/booking-columns';
+import { bookingColumns, campingMedia } from '@app/camping/components/booking-columns';
 import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { daysBetweenDates } from '@utils/functions';
@@ -54,9 +53,9 @@ export class UserBookingsComponent implements OnInit {
   setColumns = () => {
     this.columns = [
       {
-        field: 'camping',
+        type: 'media',
         name: this.translate.instant('campsite.campsite'),
-        preRender: (camping: Camping) => camping?.name ?? '—',
+        media: ({ camping }: any) => campingMedia(camping),
       },
       ...bookingColumns(this.translate),
       {
@@ -152,6 +151,10 @@ export class UserBookingsComponent implements OnInit {
       this.errorService.setError(error);
     }
     this.loading = false;
+  }
+
+  explore() {
+    this.router.navigateByUrl(CAMPINGS_ROUTES.CAMPINGS.url);
   }
 
   openChat = async (row: any) => {

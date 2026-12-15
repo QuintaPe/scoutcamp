@@ -1,10 +1,9 @@
 import { Component, OnInit, inject, TemplateRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '@app/auth/services/auth.service';
-import { Camping } from '@app/core/models/camping';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
-import { bookingColumns } from '@app/camping/components/booking-columns';
+import { bookingColumns, campingMedia } from '@app/camping/components/booking-columns';
 import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
@@ -31,9 +30,9 @@ export class AdminBookingsComponent implements OnInit {
   setColumns = () => {
     this.columns = [
       {
-        field: 'camping',
+        type: 'media',
         name: this.translate.instant('campsite.campsite'),
-        preRender: (camping: Camping) => camping?.name ?? '—',
+        media: ({ camping }: any) => campingMedia(camping),
       },
       ...bookingColumns(this.translate),
       {

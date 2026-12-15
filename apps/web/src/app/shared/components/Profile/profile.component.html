@@ -1,55 +1,53 @@
-<div class="avatar-field">
-  <app-input-avatar
-    [preText]="'input.enterYourAvatar' | translate"
-    [isRequired]="true"
-    [isPublic]="true"
-    [(value)]="this.user.attributes.avatar"
-  />
-</div>
-<div class="fields">
-  <div class="wide">
-    <app-input-text
-      [preText]="'common.email' | translate"
-      [(value)]="this.user.email"
-      [isDisabled]="true"
-      [loading]="loading"
+<div class="profile">
+  <div class="identity">
+    <app-input-avatar
+      [preText]="'input.enterYourAvatar' | translate"
+      [isPublic]="true"
+      [(value)]="this.user.attributes.avatar"
     />
+    <strong>{{ getFullName(user.attributes) }}</strong>
+    <span class="email">{{ user.email }}</span>
+    <span class="role">{{ 'user.roles.' + user.role | translate }}</span>
   </div>
-  <app-input-text
-    [preText]="'common.name' | translate"
-    [(value)]="this.user.attributes.firstname"
-    [loading]="loading"
-  />
-  <app-input-text
-    [preText]="'user.lastname' | translate"
-    [(value)]="this.user.attributes.lastname"
-    [loading]="loading"
-  />
-  <app-input-text
-    [preText]="'user.birthDate' | translate"
-    [(value)]="this.user.attributes.birthDate"
-    type="date"
-    [loading]="loading"
-  />
-  <app-input-text
-    type="tel"
-    [preText]="'user.phone' | translate"
-    [(value)]="this.user.attributes.phone"
-    [loading]="loading"
-  />
-  <app-input-select
-    [preText]="'user.lang' | translate"
-    [placeholder]="'user.lang' | translate"
-    [(value)]="this.user.lang"
-    [options]="this.langs"
-    [loading]="loading"
-  />
-</div>
+  <div class="form">
+    <div class="fields">
+      <app-input-text
+        [preText]="'common.name' | translate"
+        [(value)]="this.user.attributes.firstname"
+        [loading]="loading"
+      />
+      <app-input-text
+        [preText]="'user.lastname' | translate"
+        [(value)]="this.user.attributes.lastname"
+        [loading]="loading"
+      />
+      <app-input-text
+        [preText]="'user.birthDate' | translate"
+        [(value)]="this.user.attributes.birthDate"
+        type="date"
+        [loading]="loading"
+      />
+      <app-input-text
+        type="tel"
+        [preText]="'user.phone' | translate"
+        [(value)]="this.user.attributes.phone"
+        [loading]="loading"
+      />
+      <app-input-select
+        [preText]="'user.lang' | translate"
+        [placeholder]="'user.lang' | translate"
+        [(value)]="this.user.lang"
+        [options]="this.langs"
+        [loading]="loading"
+      />
+    </div>
 
-<div class="buttons">
-  <app-button
-    [text]="'common.update' | translate"
-    (onClick)="this.updateProfile()"
-    [loading]="loading"
-  />
+    <div class="buttons">
+      <app-button
+        [text]="'common.update' | translate"
+        (onClick)="this.updateProfile()"
+        [loading]="loading"
+      />
+    </div>
+  </div>
 </div>

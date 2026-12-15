@@ -1,7 +1,76 @@
-@use '../field' as *;
+@use 'colors' as *;
+@use 'variables' as *;
 
-.input_avatar {
+.input-avatar {
   position: relative;
 }
 
-@include image-box;
+label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: $primary-30;
+  color: $primary;
+  cursor: pointer;
+  &:focus-within {
+    outline: 3px solid $primary;
+    outline-offset: 2px;
+  }
+  &.disabled {
+    cursor: default;
+    .badge {
+      display: none;
+    }
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.placeholder {
+  font-size: 64px;
+}
+
+.badge,
+button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid $surface;
+  border-radius: 50%;
+  mat-icon {
+    font-size: 18px;
+  }
+}
+
+.badge {
+  right: -2px;
+  bottom: -2px;
+  background-color: $primary;
+  color: $onPrimary;
+}
+
+button {
+  top: -2px;
+  right: -2px;
+  padding: 0;
+  background-color: $surface;
+  color: $textColor;
+  cursor: pointer;
+}

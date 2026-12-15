@@ -10,6 +10,7 @@
   padding: 12px;
   border: 1px solid $borderGrey;
   border-radius: $borderRadiusMedium;
+  background-color: $surface;
   transition: box-shadow 0.2s;
   &:hover {
     box-shadow: $boxShadowMedium;

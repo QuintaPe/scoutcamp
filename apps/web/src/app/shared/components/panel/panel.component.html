@@ -1,21 +1,21 @@
 <div class="panel">
-  <div class="panel-container {{ class }} {{ fullHeight ? 'full' : '' }}" [class.plain]="plain">
-    @if (title) {
-      <h1 class="panel-title">{{ title }}</h1>
-    }
-    @if (breadcrumb?.length) {
-      <nav class="panel-breadcrumb" [attr.aria-label]="'common.breadcrumb' | translate">
-        @for (path of breadcrumb.slice(0, -1); track $index) {
-          @if (path.route) {
-            <a [routerLink]="'/' + path.route">{{ path.name }}</a>
-          } @else {
-            <span>{{ path.name }}</span>
-          }
-          <mat-icon aria-hidden="true">chevron_right</mat-icon>
+  @if (breadcrumb?.length) {
+    <nav class="panel-breadcrumb" [attr.aria-label]="'common.breadcrumb' | translate">
+      @for (path of breadcrumb.slice(0, -1); track $index) {
+        @if (path.route) {
+          <a [routerLink]="'/' + path.route">{{ path.name }}</a>
+        } @else {
+          <span>{{ path.name }}</span>
         }
-      </nav>
-      <h1 class="panel-title">{{ breadcrumb.at(-1).name }}</h1>
-    }
-    <ng-content />
-  </div>
+        <mat-icon aria-hidden="true">chevron_right</mat-icon>
+      }
+    </nav>
+  }
+  @if (title || breadcrumb?.length) {
+    <div class="panel-head">
+      <h1 class="panel-title">{{ title || breadcrumb.at(-1).name }}</h1>
+      <ng-content select="[panelAction]" />
+    </div>
+  }
+  <ng-content />
 </div>
