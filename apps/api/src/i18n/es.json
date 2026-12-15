@@ -1,0 +1,17 @@
+{
+	"hello": "Hola {name}",
+	"theScoutcampTeam": "Atentamente, el equipo de Scoutcamp",
+	
+	
+	"newBookingSubject": "Nueva reserva en tu campamento",
+	"newBookingMessage": "Tienes una nueva reserva en tu campamento {camping} el dia <b>{entryDate}</b> al dia <b>{exitDate}</b> pendiente de aprobación",
+	"changeBookingStatusSubject": "Cambio en el estado de tu reserva",
+    "changeBookingStatusMessage": "El estado de su reserva en el campamento <b>{camping}</b> del dia <b>{entryDate}</b> al dia <b>{exitDate}</b> ha cambiado a <b>{status}</b>",
+	"accepted": "aceptada",
+	"rejected": "rechazada",
+	"cancelled": "cancelada",
+
+	"passwordResetSubject": "Restablecer la contraseña",
+	"passwordResetMessage": "<p>Has solicitado restablecer tu contraseña. Haz clic <a href=''{baseUrl}/auth/recovery-password/{token}'>aquí</a> para restablecer tu contraseña.</p>"
+	
+}
