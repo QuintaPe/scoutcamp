@@ -2,12 +2,13 @@ import { Component, Input, OnChanges, SimpleChanges, ViewEncapsulation, ChangeDe
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { ReactiveFormsModule } from '@angular/forms';
-import { MatDateRangePicker, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDatepickerIntl, MatDateRangePicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { pickLang } from '@utils/language';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { APP_DATE_FORMATS, AppDateAdapter, fromIsoDate, toIsoDate } from './date-adapter';
+import { AppDatepickerIntl } from './datepicker-intl';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -25,6 +26,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     providers: [
         { provide: DateAdapter, useClass: AppDateAdapter },
         { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS },
+        { provide: MatDatepickerIntl, useClass: AppDatepickerIntl },
     ]
 })
 export class InputDateRangeComponent implements OnChanges {

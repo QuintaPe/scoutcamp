@@ -186,6 +186,19 @@
     "fr": "Frances",
     "de": "Alemán"
   },
+  "calendar": {
+    "calendar": "Calendario",
+    "open": "Abrir calendario",
+    "close": "Cerrar calendario",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "prevYear": "Año anterior",
+    "nextYear": "Año siguiente",
+    "prevYears": "24 años anteriores",
+    "nextYears": "24 años siguientes",
+    "chooseDate": "Elegir fecha",
+    "chooseMonth": "Elegir mes y año"
+  },
   "common": {
     "mainMenu": "Menú principal",
     "collapseMenu": "Plegar menú",

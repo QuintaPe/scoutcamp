@@ -13,6 +13,7 @@
     flex: 1;
     min-width: 0;
     padding: 10px 14px;
+    color: $textColor; // las fechas heredarían el blanco de la portada
     font-size: 16px;
     cursor: pointer;
   }
@@ -34,4 +35,14 @@
   .mat-date-range-input-separator-hidden {
     opacity: initial;
   }
+}
+
+// El mes ya sale en la cabecera del calendario: se quita el que Material repite
+// sobre los días. Si comparte fila con ellos, conserva su hueco.
+.mat-calendar-body-label {
+  visibility: hidden;
+}
+
+tr:has(> .mat-calendar-body-label:only-child) {
+  display: none;
 }
