@@ -1,4 +1,4 @@
-import { Component, inject, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy, output } from '@angular/core';
 import { InputSelectComponent } from '../inputs/input-select/input-select.component';
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
@@ -24,7 +24,7 @@ import { AuthService } from '@app/auth/services/auth.service';
 
 export class ProfileComponent {
   @Input() user !: User;
-  @Output() userEdited = new EventEmitter();
+  readonly userEdited = output();
 
   loading: boolean = false;
   langs: any = [];

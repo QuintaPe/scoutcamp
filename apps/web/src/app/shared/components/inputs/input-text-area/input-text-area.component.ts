@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, output } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
@@ -24,7 +24,7 @@ export class InputTextAreaComponent {
   @Input() name: string = '';
   @Input() error: string = '';
   @Input() loading:boolean = false;
-  @Output() valueChange = new EventEmitter<string>();
+  readonly valueChange = output<string>();
 
 
   constructor() {}

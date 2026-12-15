@@ -1,4 +1,4 @@
-import { Component, Output, Input, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
@@ -12,7 +12,7 @@ export class InputStarsComponent {
   @Input() disabled = false;
   @Input() value: number = 1;
   @Input() size: number = 30;
-  @Output() valueChange = new EventEmitter<any>();
+  readonly valueChange = output<any>();
 
   stars: boolean[] = Array(5).fill(true);
 

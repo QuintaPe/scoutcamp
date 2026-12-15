@@ -4,6 +4,7 @@
   [fetch]="fetchCampingBookings"
   [forceFetch]="tableFlagRefresh"
   (onClickRow)="showBookInfo(null, $event)"
+    [clickableRows]="true"
 />
 
 <ng-template #popupInfoTemplate>

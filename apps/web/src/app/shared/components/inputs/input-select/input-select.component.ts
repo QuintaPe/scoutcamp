@@ -1,4 +1,4 @@
-import { Component, Input, Output, ElementRef, EventEmitter, HostListener, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
+import { Component, Input, ElementRef, HostListener, ChangeDetectionStrategy, inject, viewChild, output } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
 
@@ -31,7 +31,7 @@ export class InputSelectComponent {
   @Input() error: string = '';
   @Input() control: any = null;
   @Input() options: Array<Option> = [];
-  @Output() valueChange = new EventEmitter<any>();
+  readonly valueChange = output<any>();
   protected showOptions: Boolean = false;
 
   get selectedOption(): Option | undefined {

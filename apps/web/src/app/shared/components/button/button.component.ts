@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
 import { SkeletonComponent } from '../skeleton/skeleton.component';
@@ -23,7 +23,7 @@ export class ButtonComponent implements OnInit {
   @Input() iconRight: String = '';
   @Input() style?: Object;
   @Input() number: number | null = null;
-  @Output() onClick = new EventEmitter<number>();
+  readonly onClick = output<number>();
 
   inputNumber: number;
   validTypes: String[] = ['submit', 'reset', 'button'];

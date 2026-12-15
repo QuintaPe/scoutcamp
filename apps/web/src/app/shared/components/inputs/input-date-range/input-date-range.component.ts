@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ViewEncapsulation, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy, inject, viewChild, output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { ReactiveFormsModule } from '@angular/forms';
@@ -33,7 +33,7 @@ export class InputDateRangeComponent {
   @Input() isDisabled: boolean = false;
   @Input() loading: boolean = false;
   @Input() value: any = null;
-  @Output() valueChange = new EventEmitter<any>();
+  readonly valueChange = output<any>();
 
   dateRange: FormGroup;
   readonly rangePicker = viewChild(MatDateRangePicker);

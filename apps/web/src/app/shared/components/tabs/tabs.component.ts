@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, output } from '@angular/core';
 
 @Component({
     selector: 'app-tabs',
@@ -8,7 +8,7 @@ import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from 
 })
 export class TabsComponent {
   @Input() tabs: string[] = [];
-  @Output() onTabChange = new EventEmitter<number>();
+  readonly onTabChange = output<number>();
   activatedTab: number = 0;
 
   setTab(index:number) {
