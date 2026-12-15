@@ -14,7 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-manager-conversations',
     templateUrl: './manager-conversations.component.html',
-    styleUrls: ['./manager-conversations.component.scss'],
+    styleUrl: './manager-conversations.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, ButtonComponent, TableComponent, AlertComponent, TranslatePipe]
 })

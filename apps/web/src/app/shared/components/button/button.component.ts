@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'app-button',
     templateUrl: './button.component.html',
-    styleUrls: ['./button.component.scss'],
+    styleUrl: './button.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, SkeletonComponent, FormsModule]
 })
@@ -29,7 +29,6 @@ export class ButtonComponent implements OnInit {
   validTypes: String[] = ['submit', 'reset', 'button'];
   classes?:string;
 
-  constructor() {}
 
   ngOnInit(): void {
     this.inputNumber = this.number !== null ? this.number : 0;

@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-input-stars',
     templateUrl: './input-stars.component.html',
-    styleUrls: ['./input-stars.component.scss'],
+    styleUrl: './input-stars.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule]
 })

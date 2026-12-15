@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-input-avatar',
     templateUrl: './input-avatar.component.html',
-    styleUrls: ['./input-avatar.component.scss'],
+    styleUrl: './input-avatar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule]
 })

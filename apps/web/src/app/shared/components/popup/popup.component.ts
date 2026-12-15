@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-popup',
     templateUrl: 'popup.component.html',
-    styleUrls: ['popup.component.scss'],
+    styleUrl: 'popup.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, NgTemplateOutlet]
 })

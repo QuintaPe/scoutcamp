@@ -12,7 +12,7 @@ import { RecoveryPasswordFormComponent } from './recovery-password-form/recovery
 @Component({
     selector: 'app-auth',
     templateUrl: './auth.component.html',
-    styleUrls: ['./auth.component.scss'],
+    styleUrl: './auth.component.scss',
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, LoginFormComponent, SignupUserComponent, SignupManagerComponent, ForgotPasswordFormComponent, RecoveryPasswordFormComponent]

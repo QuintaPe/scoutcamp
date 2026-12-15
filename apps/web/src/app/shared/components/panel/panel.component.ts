@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-panel',
     templateUrl: './panel.component.html',
-    styleUrls: ['./panel.component.scss'],
+    styleUrl: './panel.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule]
 })

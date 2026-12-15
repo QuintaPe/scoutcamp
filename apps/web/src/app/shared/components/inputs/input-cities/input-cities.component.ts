@@ -7,7 +7,7 @@ import { SkeletonComponent } from '../../skeleton/skeleton.component';
 @Component({
     selector: 'app-input-cities',
     templateUrl: './input-cities.component.html',
-    styleUrls: ['../inputs.component.scss'],
+    styleUrl: '../inputs.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     SkeletonComponent,
@@ -30,7 +30,6 @@ export class InputCitiesComponent implements OnInit {
   readonly valueChange = output<any>();
   readonly cityChange = output<any>();
 
-  constructor() {}
   ngOnInit(): void {
     const input = document.getElementById("input-cities") as HTMLInputElement;
     const autocomplete = new google.maps.places.Autocomplete(input);

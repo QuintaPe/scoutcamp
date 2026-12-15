@@ -4,7 +4,7 @@ import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 @Component({
     selector: 'app-language-selector',
     templateUrl: './language-selector.component.html',
-    styleUrls: ['./language-selector.component.scss'],
+    styleUrl: './language-selector.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
 

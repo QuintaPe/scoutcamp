@@ -13,7 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
     selector: 'app-input-date-range',
     templateUrl: './input-date-range.component.html',
-    styleUrls: ['./input-date-range.component.scss'],
+    styleUrl: './input-date-range.component.scss',
     imports: [
     TranslatePipe,
     ReactiveFormsModule,

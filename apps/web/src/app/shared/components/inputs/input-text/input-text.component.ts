@@ -7,7 +7,7 @@ import { SkeletonComponent } from '../../skeleton/skeleton.component';
 @Component({
     selector: 'app-input-text',
     templateUrl: './input-text.component.html',
-    styleUrls: ['../inputs.component.scss'],
+    styleUrl: '../inputs.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
 })

@@ -10,7 +10,7 @@ import environment from 'src/environments/environment';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
+    styleUrl: './app.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     NavBarComponent,

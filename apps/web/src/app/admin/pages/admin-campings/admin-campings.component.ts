@@ -11,7 +11,7 @@ import { TableComponent } from '../../../shared/components/table/table.component
 @Component({
     selector: 'app-admin-campings',
     templateUrl: './admin-campings.component.html',
-    styleUrls: ['./admin-campings.component.scss'],
+    styleUrl: './admin-campings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, TableComponent, TranslatePipe]
 })

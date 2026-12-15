@@ -15,7 +15,7 @@ import { ProfileComponent } from '../../../shared/components/Profile/profile.com
 @Component({
     selector: 'app-admin-users',
     templateUrl: './admin-users.component.html',
-    styleUrls: ['./admin-users.component.scss'],
+    styleUrl: './admin-users.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, TableComponent, ProfileComponent, TranslatePipe]
 })

@@ -23,7 +23,7 @@ import { TruncatePipe } from '../../../shared/pipes/truncate.pipe';
 @Component({
     selector: 'app-camping-view',
     templateUrl: './camping-view.component.html',
-    styleUrls: ['./camping-view.component.scss'],
+    styleUrl: './camping-view.component.scss',
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, LoaderComponent, ButtonComponent, MatIcon, CampingViewGalleyComponent, CampingViewLocationComponent, CampingViewReviewsComponent, CampingViewBookingComponent, TranslatePipe, TruncatePipe]

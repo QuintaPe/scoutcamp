@@ -28,7 +28,7 @@ import { CurrencyPipe } from '@angular/common';
 @Component({
     selector: 'app-create-camping-lodgings',
     templateUrl: './create-camping-lodgings.component.html',
-    styleUrls: ['../../create-camping.component.scss'],
+    styleUrl: '../../create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ButtonComponent, MatIcon, InputSelectComponent, InputTextComponent_1, TableComponent, TranslatePipe, CurrencyPipe]
 })

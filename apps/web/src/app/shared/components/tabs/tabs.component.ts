@@ -3,7 +3,7 @@ import { Component, Input, ChangeDetectionStrategy, output } from '@angular/core
 @Component({
     selector: 'app-tabs',
     templateUrl: './tabs.component.html',
-    styleUrls: ['./tabs.component.scss'],
+    styleUrl: './tabs.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class TabsComponent {

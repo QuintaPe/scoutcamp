@@ -12,7 +12,7 @@ interface Option {
 @Component({
     selector: 'app-input-select',
     templateUrl: './input-select.component.html',
-    styleUrls: ['../inputs.component.scss'],
+    styleUrl: '../inputs.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PortalModule, SkeletonComponent, MatIconModule]
 })

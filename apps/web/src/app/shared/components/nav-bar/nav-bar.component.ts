@@ -13,7 +13,7 @@ import { MatIcon, MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-nav-bar',
     templateUrl: './nav-bar.component.html',
-    styleUrls: ['./nav-bar.component.scss'],
+    styleUrl: './nav-bar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     ButtonComponent,

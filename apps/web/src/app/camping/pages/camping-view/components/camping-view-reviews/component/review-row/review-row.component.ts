@@ -6,7 +6,7 @@ import { SkeletonComponent } from '../../../../../../../shared/components/skelet
 @Component({
     selector: 'app-review-row',
     templateUrl: './review-row.component.html',
-    styleUrls: ['./review-row.component.scss'],
+    styleUrl: './review-row.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [AvatarComponent, InputStarsComponent, SkeletonComponent]
 })

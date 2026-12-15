@@ -17,7 +17,7 @@ import { ImageViewerComponent } from '../../../../../shared/components/image-vie
 @Component({
     selector: 'app-camping-view-gallery',
     templateUrl: './camping-view-gallery.component.html',
-    styleUrls: ['./camping-view-gallery.component.scss'],
+    styleUrl: './camping-view-gallery.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgOptimizedImage, ButtonComponent, ImageViewerComponent, TranslatePipe]
 })

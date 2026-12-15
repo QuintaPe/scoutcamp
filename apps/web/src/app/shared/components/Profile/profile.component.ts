@@ -11,7 +11,7 @@ import { AuthService } from '@app/auth/services/auth.service';
 @Component({
     selector: 'app-profile',
     templateUrl: 'profile.component.html',
-    styleUrls: ['profile.component.scss'],
+    styleUrl: 'profile.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         InputAvatarComponent,

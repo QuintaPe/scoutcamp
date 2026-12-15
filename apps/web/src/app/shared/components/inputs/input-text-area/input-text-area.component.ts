@@ -6,7 +6,7 @@ import { SkeletonComponent } from '../../skeleton/skeleton.component';
 @Component({
     selector: 'app-input-text-area',
     templateUrl: './input-text-area.component.html',
-    styleUrls: ['./input-text-area.component.scss'],
+    styleUrl: './input-text-area.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
 })
@@ -27,7 +27,6 @@ export class InputTextAreaComponent {
   readonly valueChange = output<string>();
 
 
-  constructor() {}
 
   emitEvent() {
     this.valueChange.emit(this.value || '');

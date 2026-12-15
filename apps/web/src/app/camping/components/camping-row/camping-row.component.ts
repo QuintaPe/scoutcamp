@@ -12,7 +12,7 @@ import environment from 'src/environments/environment';
 @Component({
     selector: 'app-camping-row',
     templateUrl: './camping-row.component.html',
-    styleUrls: ['./camping-row.component.scss'],
+    styleUrl: './camping-row.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     RouterModule,

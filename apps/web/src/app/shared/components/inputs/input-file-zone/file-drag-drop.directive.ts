@@ -11,7 +11,6 @@ export class FileDragNDropDirective {
   //@Output() private filesInvalidEmiter : EventEmitter<File[]> = new EventEmitter();
   @HostBinding('style') protected style?: string
 
-  constructor() { }
 
   @HostListener('dragover', ['$event']) public onDragOver(evt: any){
     evt.preventDefault();

@@ -7,7 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-create-camping-location',
     templateUrl: './create-camping-location.component.html',
-    styleUrls: ['../../create-camping.component.scss'],
+    styleUrl: '../../create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [GoogleMap, MapMarker, InputTextComponent, TranslatePipe]
 })

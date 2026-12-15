@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-table-row-menu',
     templateUrl: './row-menu.component.html',
-    styleUrls: ['./row-menu.component.scss'],
+    styleUrl: './row-menu.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, PortalModule]
 })

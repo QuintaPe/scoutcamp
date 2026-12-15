@@ -6,7 +6,7 @@ import { TableComponent } from '../../../shared/components/table/table.component
 @Component({
     selector: 'app-camping-conversations',
     templateUrl: './camping-conversations.component.html',
-    styleUrls: ['./camping-conversations.component.scss'],
+    styleUrl: './camping-conversations.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TableComponent]
 })

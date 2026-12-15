@@ -21,7 +21,7 @@ import { KeyValuePipe } from '@angular/common';
 @Component({
     selector: 'app-camping-view-booking',
     templateUrl: './camping-view-booking.component.html',
-    styleUrls: ['./camping-view-booking.component.scss'],
+    styleUrl: './camping-view-booking.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [InputDateRangeComponent, ButtonComponent, TableComponent, KeyValuePipe, TranslatePipe]
 })

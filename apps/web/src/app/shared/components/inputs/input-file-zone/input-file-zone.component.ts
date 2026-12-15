@@ -10,7 +10,7 @@ import { FileDragNDropDirective } from './file-drag-drop.directive';
 @Component({
     selector: 'app-input-file-zone',
     templateUrl: './input-file-zone.component.html',
-    styleUrls: ['./input-file-zone.component.scss'],
+    styleUrl: './input-file-zone.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FileDragNDropDirective, CdkDropList, CdkDrag, MatIconModule, SkeletonComponent, TranslatePipe]
 })

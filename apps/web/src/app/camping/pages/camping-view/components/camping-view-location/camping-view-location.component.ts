@@ -6,7 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-camping-view-location',
     templateUrl: './camping-view-location.component.html',
-    styleUrls: ['./camping-view-location.component.scss'],
+    styleUrl: './camping-view-location.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIcon, GoogleMap, MapMarker, MapInfoWindow, TranslatePipe]
 })

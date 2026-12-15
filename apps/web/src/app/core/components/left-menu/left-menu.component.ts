@@ -15,7 +15,7 @@ interface Route {
 @Component({
     selector: 'app-left-menu',
     templateUrl: './left-menu.component.html',
-    styleUrls: ['./left-menu.component.scss'],
+    styleUrl: './left-menu.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, RouterLink, RouterOutlet]
 })

@@ -22,7 +22,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 @Component({
     selector: 'app-user-bookings',
     templateUrl: './user-bookings.component.html',
-    styleUrls: ['./user-bookings.component.scss'],
+    styleUrl: './user-bookings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, TableComponent, CampingRowComponent, InputTextComponent, InputStarsComponent, InputTextAreaComponent, ButtonComponent, TranslatePipe]
 })

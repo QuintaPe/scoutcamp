@@ -7,7 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-admin-profile',
     templateUrl: './admin-profile.component.html',
-    styleUrls: ['./admin-profile.component.scss'],
+    styleUrl: './admin-profile.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, ProfileComponent, TranslatePipe]
 })
