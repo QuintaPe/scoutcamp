@@ -1,34 +1,31 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
-
-interface CustomError {
-  name: string,
-  statusCode?: string
-  message?: string,
-  field?: string,
+export interface CustomError {
+  name: string;
+  statusCode?: number | string;
+  message?: string;
+  field?: string;
 }
 
-@Injectable({
-  providedIn: "root",
-})
+const VISIBLE_MS = 5000;
+
+/** Error global que se muestra unos segundos en la parte superior. */
+@Injectable({ providedIn: 'root' })
 export class ErrorService {
-  private error: CustomError | null = null;
-  timeoutRef: any;
+  private readonly error = signal<CustomError | null>(null);
+  private timeoutRef?: ReturnType<typeof setTimeout>;
 
-  public setError(error: CustomError | null) {
-    this.clearError();
-    this.error = error;
-    this.timeoutRef = setTimeout(() => {
-      this.error = null;
-    }, 5000);
-  }
+  readonly getError = this.error.asReadonly();
 
-  public getError() {
-    return this.error;
-  }
-
-  public clearError() {
-    this.error = null;
+  setError(error: CustomError | null) {
     clearTimeout(this.timeoutRef);
+    this.error.set(error);
+    if (error) {
+      this.timeoutRef = setTimeout(() => this.error.set(null), VISIBLE_MS);
+    }
+  }
+
+  clearError() {
+    this.setError(null);
   }
 }

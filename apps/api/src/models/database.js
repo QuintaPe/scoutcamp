@@ -1,10 +1,24 @@
 import mongoose from 'mongoose';
 
-const databaseSchema = new mongoose.Schema(
-  {},
-  { timestamps: true, toJSON: { virtuals: true } }
-);
+const databaseSchema = new mongoose.Schema({}, { timestamps: true, toJSON: { virtuals: true } });
 
+// "-createdAt,+name" → { createdAt: -1, name: 1 }
+const parseSort = (sort) =>
+  typeof sort === 'string' && sort
+    ? Object.fromEntries(
+        sort.split(',').map((part) => {
+          const field = part.trim();
+          return field.startsWith('-') ? [field.slice(1), -1] : [field.replace(/^\+/, ''), 1];
+        }),
+      )
+    : {};
+
+const MAX_PAGE_SIZE = 10000;
+
+/**
+ * Búsqueda paginada común a todos los modelos: devuelve { items, total }.
+ * Si se pide un único campo, items es la lista de sus valores.
+ */
 databaseSchema.statics.search = async function (
   fields = null,
   query = null,
@@ -14,50 +28,16 @@ databaseSchema.statics.search = async function (
   populate = '',
   lean = false,
 ) {
-  function transformSortNotation(inputNotation) {
-    if (!inputNotation || typeof inputNotation !== 'string') return {};    
-    const sortObject = {};
-    const parts = inputNotation.split(',');
+  const limit = +size || MAX_PAGE_SIZE;
+  const projection = fields ? Object.fromEntries(fields.map((field) => [field, 1])) : {};
+  const options = { limit, skip: +size ? limit * +page : 0, sort: parseSort(sort), populate };
 
-    parts.forEach(part => {
-      const trimmedPart = part.trim();
-      const fieldName = trimmedPart.slice(1);
-      if (trimmedPart.startsWith('-')) {
-        sortObject[fieldName] = -1;
-      } else {
-        sortObject[fieldName] = 1;
-      }
-    });
-    
-    return sortObject;
-  }
+  const [items, total] = await Promise.all([
+    this.find(query, projection, options).lean(lean),
+    this.countDocuments(query),
+  ]);
 
-  const options = {
-    limit: +size === 0 ? 10000 : +size,
-    skip: +size === 0 ? 0 : +size * +page,
-    sort: transformSortNotation(sort),
-    populate,
-  };
-
-  let fieldsObj = {};
-  if (fields) {
-    fieldsObj = fields.reduce((obj, field) => ({ ...obj, [field]: 1 }), {});
-  }
-
-  let results = this.find(query, fieldsObj, options);
-  
-  if (lean) {
-    results = results.lean();
-  }
-  
-  results = await results.exec();
-
-  const total = await this.countDocuments(query);
-  if (fields?.length === 1) {
-    results = results.map((item) => item[fields[0]]);
-  }
-
-  return { items: results, total: total };
+  return { items: fields?.length === 1 ? items.map((item) => item[fields[0]]) : items, total };
 };
 
 export default databaseSchema;

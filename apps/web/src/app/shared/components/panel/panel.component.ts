@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -9,13 +9,12 @@ import { MatIconModule } from '@angular/material/icon';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule]
 })
-export class PanelComponent implements OnInit {
+export class PanelComponent {
   router = inject(Router);
 
   @Input() title: string = '';
   @Input() breadcrumb: any = null;
   @Input() class: string = '';
   @Input() fullHeight: boolean = false;
-  ngOnInit(): void {}
 
 }

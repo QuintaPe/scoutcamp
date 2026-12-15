@@ -1,4 +1,4 @@
-import { Input, Component, OnInit, inject, ChangeDetectionStrategy, output } from '@angular/core';
+import { Input, Component, OnInit, inject, ChangeDetectionStrategy, Output, EventEmitter } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterModule } from '@angular/router';
 import { CampingService } from '@app/camping/services/camping.service';
@@ -38,7 +38,9 @@ export class CampingRowComponent implements OnInit{
   @Input() availableCapacity:number = 0;
   @Input() loading = false;
   @Input() canEdit = false;
-  readonly onChange = output();
+  // EventEmitter y no output(): esta fila la crea ng-dynamic-component (tabla),
+  // que solo reconoce las salidas clásicas.
+  @Output() onChange = new EventEmitter<void>();
 
   protected image = ''
   protected loadingFavorite = false;
