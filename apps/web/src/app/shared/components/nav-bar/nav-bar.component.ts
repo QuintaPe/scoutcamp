@@ -1,4 +1,4 @@
-import { NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
@@ -16,15 +16,14 @@ import { MatIcon, MatIconModule } from '@angular/material/icon';
     templateUrl: './nav-bar.component.html',
     styleUrls: ['./nav-bar.component.scss'],
     imports: [
-        ButtonComponent,
-        AvatarComponent,
-        RouterLink,
-        NgIf,
-        NgClass,
-        TranslateModule,
-        LanguageSelectorComponent,
-        MatIconModule,
-    ]
+    ButtonComponent,
+    AvatarComponent,
+    RouterLink,
+    NgClass,
+    TranslateModule,
+    LanguageSelectorComponent,
+    MatIconModule
+]
 })
 export class NavBarComponent {
   protected LOGIN_URL = AUTH_ROUTES.LOGIN.url;

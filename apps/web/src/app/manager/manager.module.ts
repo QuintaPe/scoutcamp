@@ -31,7 +31,6 @@ import { CreateCampingLocationComponent } from './pages/create-camping/component
 import { CreateCampingLodgingsComponent } from './pages/create-camping/components/create-camping-lodgings/create-camping-lodgings.component';
 import { CampingManagementComponent } from './pages/camping-management/camping-management.component';
 import { CampingManagementTableComponent } from './pages/camping-management/components/camping-management-table/camping-management-table.component';
-import { CampingManagementCalendarComponent } from './pages/camping-management/components/camping-management-calendar/camping-management-calendar.component';
 
 // Routing module
 import { ManagerRoutingModule } from './manager-routing.module';
@@ -50,7 +49,6 @@ import { AlertComponent } from '@app/shared/components/Alert/alert.component';
 
     CampingManagementComponent,
     CampingManagementTableComponent,
-    CampingManagementCalendarComponent,
     ManagerConversationsComponent,
     CampingConversationsComponent,
   ],

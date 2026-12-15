@@ -3,12 +3,15 @@
   [type]="validTypes.includes(type) ? type : 'button'"
   [disabled]="disabled || loading"
   (click)="emitEvent()"
->
-  <span *ngIf="this.icon" class='d-flex align-items-center icon-left'>
-    <mat-icon>{{ icon }}</mat-icon>
-  </span>
-    <span>{{text}}</span>
-    <input *ngIf="number"
+  >
+  @if (this.icon) {
+    <span class='d-flex align-items-center icon-left'>
+      <mat-icon>{{ icon }}</mat-icon>
+    </span>
+  }
+  <span>{{text}}</span>
+  @if (number) {
+    <input
       tabindex="-1"
       class="input-button"
       type="number"
@@ -16,9 +19,14 @@
       [(ngModel)]="inputNumber"
       autocomplete="off"
       (click)="handleInputFocus($event)"
-    />
-  <span *ngIf="this.iconRight" class='d-flex align-items-center icon-right'>
-    <mat-icon> {{ iconRight }}</mat-icon>
-  </span>
-  <app-skeleton *ngIf="loading" class="btn-loader" height="100%" />
+      />
+  }
+  @if (this.iconRight) {
+    <span class='d-flex align-items-center icon-right'>
+      <mat-icon> {{ iconRight }}</mat-icon>
+    </span>
+  }
+  @if (loading) {
+    <app-skeleton class="btn-loader" height="100%" />
+  }
 </button>

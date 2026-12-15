@@ -2,13 +2,13 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 import { DocumentService } from '@core/services/document.service';
 import environment from 'src/environments/environment';
 import { MatIconModule } from '@angular/material/icon';
-import { NgIf } from '@angular/common';
+
 
 @Component({
     selector: 'app-input-avatar',
     templateUrl: './input-avatar.component.html',
     styleUrls: ['./input-avatar.component.scss'],
-    imports: [NgIf, MatIconModule]
+    imports: [MatIconModule]
 })
 
 export class InputAvatarComponent implements OnChanges {

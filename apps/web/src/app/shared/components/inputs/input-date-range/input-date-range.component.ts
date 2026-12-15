@@ -10,7 +10,7 @@ import { AuthService } from '@app/auth/services/auth.service';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import moment from 'moment';
 import 'moment/locale/es';
-import { CommonModule } from '@angular/common';
+
 
 const MY_FORMAT = {
   display: {
@@ -26,13 +26,12 @@ const MY_FORMAT = {
     templateUrl: './input-date-range.component.html',
     styleUrls: ['./input-date-range.component.scss'],
     imports: [
-        TranslateModule,
-        ReactiveFormsModule,
-        MatDatepickerModule,
-        MatFormFieldModule,
-        MatMomentDateModule,
-        CommonModule,
-    ],
+    TranslateModule,
+    ReactiveFormsModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+    MatMomentDateModule
+],
     encapsulation: ViewEncapsulation.None,
     providers: [
         { provide: MAT_DATE_FORMATS, useValue: MY_FORMAT }

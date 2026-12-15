@@ -6,48 +6,58 @@
     [ngClass]="{ loading: isLoading }"
     fileDragDrop
     (filesChangeEmiter)="changeValue($event, true)"
-  >
-    <ng-container *ngIf="file; else filePlaceholder">{{ file.name }}</ng-container>
-    <ng-template #filePlaceholder>{{ "input.placeholderFileZone" | translate }}</ng-template>
+    >
+    @if (file) {
+      {{ file.name }}
+    } @else {
+      {{ "input.placeholderFileZone" | translate }}
+    }
     <input
       id="file-upload"
       type="file"
       (change)="changeValue($event)"
       [disabled]="!control && (isDisabled || isLoading)"
-    />
+      />
   </label>
 
   <div class="row w-100 m-0 mt-4" cdkDropList (cdkDropListDropped)="onDropped($event)">
-    <ng-container *ngFor="let file of filesToShow">
+    @for (file of filesToShow; track file) {
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3" cdkDrag>
         <div class="output-image">
           <div class="pre_text">{{ "common.image" | translate }} {{ getDisplayIndex(file) }}</div>
           <label class="file-upload" [style.height.px]="200" [style.width.%]="100">
-            <mat-icon
-              *ngIf="file"
-              class="close-icon"
-              (click)="$event.preventDefault(); removeValue(file._id)"
-            >
-              close
-            </mat-icon>
-            <img [src]="FILES_BASE_URL + file._id" [alt]="file.name" *ngIf="file" />
-            <mat-icon [style.fontSize.px]="170" class="default-img" *ngIf="!file">
-              person_outline
-            </mat-icon>
+            @if (file) {
+              <mat-icon
+                class="close-icon"
+                (click)="$event.preventDefault(); removeValue(file._id)"
+                >
+                close
+              </mat-icon>
+            }
+            @if (file) {
+              <img [src]="FILES_BASE_URL + file._id" [alt]="file.name" />
+            }
+            @if (!file) {
+              <mat-icon [style.fontSize.px]="170" class="default-img">
+                person_outline
+              </mat-icon>
+            }
           </label>
         </div>
       </div>
-    </ng-container>
+    }
 
-    <div class="col-12 col-sm-6 col-lg-4 col-xl-3" *ngFor="let _ of loadingPlaceholders; let i = index" cdkDrag>
-      <div class="output-image">
-        <div class="pre_text">{{ "common.image" | translate }} {{ loadingImagesStartIndex + i + 1 }}</div>
-        <label class="file-upload" [style.height.px]="200" [style.width.%]="100">
-          <div class="flex-fill h-100">
-            <app-skeleton height="100%" [width]="100"></app-skeleton>
-          </div>
-        </label>
+    @for (_ of loadingPlaceholders; track _; let i = $index) {
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3" cdkDrag>
+        <div class="output-image">
+          <div class="pre_text">{{ "common.image" | translate }} {{ loadingImagesStartIndex + i + 1 }}</div>
+          <label class="file-upload" [style.height.px]="200" [style.width.%]="100">
+            <div class="flex-fill h-100">
+              <app-skeleton height="100%" [width]="100"></app-skeleton>
+            </div>
+          </label>
+        </div>
       </div>
-    </div>
+    }
   </div>
 </div>

@@ -2,19 +2,18 @@ import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
-import { NgIf } from '@angular/common';
+
 
 @Component({
     selector: 'app-input-cities',
     templateUrl: './input-cities.component.html',
     styleUrls: ['../inputs.component.scss'],
     imports: [
-        NgIf,
-        SkeletonComponent,
-        MatIconModule,
-        ReactiveFormsModule,
-        FormsModule,
-    ]
+    SkeletonComponent,
+    MatIconModule,
+    ReactiveFormsModule,
+    FormsModule
+]
 })
 export class InputCitiesComponent implements OnInit {
   @Input() class: string = '';

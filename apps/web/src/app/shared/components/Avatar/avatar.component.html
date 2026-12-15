@@ -6,13 +6,18 @@
   [style.font-size.px]="size"
   [ngClass]="{ default: !src && !loading }"
   [class]="'avatar ' + this.class"
->
-  <ng-container *ngIf="!loading">
-    <div *ngIf="!src" class="letter-img">
-      {{ title | truncate : 1 : "" | uppercase }}
-    </div>
-
-    <img *ngIf="src" [src]="FILES_BASE_URL + src" alt="avatar" />
-  </ng-container>
-  <app-skeleton height="100%" [width]="100" *ngIf="loading" />
+  >
+  @if (!loading) {
+    @if (!src) {
+      <div class="letter-img">
+        {{ title | truncate : 1 : "" | uppercase }}
+      </div>
+    }
+    @if (src) {
+      <img [src]="FILES_BASE_URL + src" alt="avatar" />
+    }
+  }
+  @if (loading) {
+    <app-skeleton height="100%" [width]="100" />
+  }
 </div>

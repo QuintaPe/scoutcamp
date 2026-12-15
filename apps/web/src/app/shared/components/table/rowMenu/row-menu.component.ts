@@ -2,14 +2,14 @@ import { Component, ViewChild, ElementRef, Input, inject, ChangeDetectorRef, Out
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
 import { Button } from '../table.interface';
-import { NgFor, NgIf } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
     selector: 'app-table-row-menu',
     templateUrl: './row-menu.component.html',
     styleUrls: ['./row-menu.component.scss'],
-    imports: [MatIconModule, PortalModule, NgFor, NgIf]
+    imports: [MatIconModule, PortalModule]
 })
 export class RowMenuComponent {
   @Input() buttons?: Button[] = [];

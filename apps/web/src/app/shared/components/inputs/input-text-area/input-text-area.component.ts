@@ -2,13 +2,13 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
-import { NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-input-text-area',
     templateUrl: './input-text-area.component.html',
     styleUrls: ['./input-text-area.component.scss'],
-    imports: [NgIf, NgClass, SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
+    imports: [NgClass, SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
 })
 
 export class InputTextAreaComponent {

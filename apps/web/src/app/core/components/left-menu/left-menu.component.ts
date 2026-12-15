@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
-import { NgClass, NgFor } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '@app/auth/services/auth.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,7 +17,7 @@ interface Route {
     selector: 'app-left-menu',
     templateUrl: './left-menu.component.html',
     styleUrls: ['./left-menu.component.scss'],
-    imports: [MatIconModule, NgFor, NgClass, RouterLink, RouterOutlet]
+    imports: [MatIconModule, NgClass, RouterLink, RouterOutlet]
 })
 
 export class LeftMenuComponent implements OnInit {

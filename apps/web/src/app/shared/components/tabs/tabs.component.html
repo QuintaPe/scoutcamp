@@ -1,11 +1,12 @@
 <ul class="tabs">
-  <li
-    class="tab-item"
-    [ngClass]="activatedTab == i ? 'active': ''"
-    *ngFor="let tab of tabs; let i = index"
-    (click)="setTab(i)"
-  >
-    {{ tab }}
-  </li>
+  @for (tab of tabs; track tab; let i = $index) {
+    <li
+      class="tab-item"
+      [ngClass]="activatedTab == i ? 'active': ''"
+      (click)="setTab(i)"
+      >
+      {{ tab }}
+    </li>
+  }
 </ul>
 

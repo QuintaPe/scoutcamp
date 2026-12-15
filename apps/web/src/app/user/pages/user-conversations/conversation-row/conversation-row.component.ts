@@ -1,4 +1,4 @@
-import { NgIf } from '@angular/common';
+
 import { Component, Input, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
@@ -12,7 +12,7 @@ import { getFullName } from '@utils/functions';
     selector: 'app-conversation-row',
     templateUrl: './conversation-row.component.html',
     styleUrls: ['./conversation-row.component.scss'],
-    imports: [SkeletonComponent, NgIf, AvatarComponent, RouterModule]
+    imports: [SkeletonComponent, AvatarComponent, RouterModule]
 })
 
 export class ConversationRowComponent implements OnInit {

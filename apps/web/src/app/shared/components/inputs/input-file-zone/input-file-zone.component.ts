@@ -6,13 +6,13 @@ import environment from 'src/environments/environment';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
 import { MatIconModule } from '@angular/material/icon';
 import { FileDragNDropDirective } from './file-drag-drop.directive';
-import { NgClass, NgIf, NgFor } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-input-file-zone',
     templateUrl: './input-file-zone.component.html',
     styleUrls: ['./input-file-zone.component.scss'],
-    imports: [NgClass, FileDragNDropDirective, NgIf, CdkDropList, NgFor, CdkDrag, MatIconModule, SkeletonComponent, TranslateModule]
+    imports: [NgClass, FileDragNDropDirective, CdkDropList, CdkDrag, MatIconModule, SkeletonComponent, TranslateModule]
 })
 
 export class InputFileZoneComponent{

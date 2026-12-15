@@ -1,48 +1,66 @@
-<div class="camping-row" [routerLink]="[canEdit ? '/manager' : '/', 'campings', _id]" [queryParams]="getQueryParams()" *ngIf="!loading">
-  <div *ngIf="image" class="camping-row--img">
-    <div *ngIf="!canEdit" (click)="toggleFavorite($event)">
-      <app-svg-icon
-        class="favorite-icon"
-        [ngClass]="{liked: relation?.favorite, loading: loadingFavorite}"
-        [path]="'assets/svg/heart.svg'"
-      />
-    </div>
-    <img [src]="image" />
-  </div>
-  <div class="camping-row--data">
-    <div class="camping-row--header">
-      <div>
-        <div class="camping-row--name">{{ name }}</div>
-        <div class="camping-row--location">
-          <mat-icon>location_on</mat-icon>
-          <span>{{ location?.locality }}</span>
-          <span *ngIf="distance"> - {{ 'common.at' | translate }} {{ (+distance).toFixed(2) }} km</span>
+@if (!loading) {
+  <div class="camping-row" [routerLink]="[canEdit ? '/manager' : '/', 'campings', _id]" [queryParams]="getQueryParams()">
+    @if (image) {
+      <div class="camping-row--img">
+        @if (!canEdit) {
+          <div (click)="toggleFavorite($event)">
+            <app-svg-icon
+              class="favorite-icon"
+              [ngClass]="{liked: relation?.favorite, loading: loadingFavorite}"
+              [path]="'assets/svg/heart.svg'"
+              />
+          </div>
+        }
+        <img [src]="image" />
+      </div>
+    }
+    <div class="camping-row--data">
+      <div class="camping-row--header">
+        <div>
+          <div class="camping-row--name">{{ name }}</div>
+          <div class="camping-row--location">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ location?.locality }}</span>
+            @if (distance) {
+              <span> - {{ 'common.at' | translate }} {{ (+distance).toFixed(2) }} km</span>
+            }
+          </div>
+          @if (totalCapacity) {
+            <div class="camping-row--capacity">
+              <mat-icon>person</mat-icon>
+              @if (availableCapacity) {
+                <span>{{ availableCapacity }} /</span>
+              }
+              <span>{{ totalCapacity }}</span>
+            </div>
+          }
         </div>
-        <div *ngIf="totalCapacity" class="camping-row--capacity">
-          <mat-icon>person</mat-icon>
-          <span *ngIf="availableCapacity">{{ availableCapacity }} /</span>
-          <span>{{ totalCapacity }}</span>
-        </div>
+        @if (ratings?.amount) {
+          <div class="camping-row--ratings">
+            <div class="text-center fs-lg fw-b">{{ ratings.averageRatings }} / 5</div>
+            <div class="fs-xs fc-secondary">{{ ratings.amount }} {{ 'campsite.reviews' | translate }}</div>
+          </div>
+        }
+        @if (canEdit) {
+          <div class="camping-row--actions">
+            <mat-icon (click)="handleEditCamping($event)">edit</mat-icon>
+            <mat-icon (click)="handleDeleteCamping($event)">delete</mat-icon>
+          </div>
+        }
       </div>
-      <div *ngIf="ratings?.amount" class="camping-row--ratings">
-        <div class="text-center fs-lg fw-b">{{ ratings.averageRatings }} / 5</div>
-        <div class="fs-xs fc-secondary">{{ ratings.amount }} {{ 'campsite.reviews' | translate }}</div>
-      </div>
-      <div *ngIf="canEdit" class="camping-row--actions">
-        <mat-icon (click)="handleEditCamping($event)">edit</mat-icon>
-        <mat-icon (click)="handleDeleteCamping($event)">delete</mat-icon>
-      </div>
+      <div class="camping-row--description">{{ description }}</div>
     </div>
-    <div class="camping-row--description">{{ description }}</div>
   </div>
-</div>
+}
 
-<div class="camping-row" *ngIf="loading">
-  <div class="camping-row--img">
-    <app-skeleton width="100%" height="140px" />
+@if (loading) {
+  <div class="camping-row">
+    <div class="camping-row--img">
+      <app-skeleton width="100%" height="140px" />
+    </div>
+    <div class="camping-row--data">
+      <app-skeleton class="mb-2" width="180px" />
+      <app-skeleton class="mb-2" width="240px" />
+    </div>
   </div>
-  <div class="camping-row--data">
-    <app-skeleton class="mb-2" width="180px" />
-    <app-skeleton class="mb-2" width="240px" />
-  </div>
-</div>
+}

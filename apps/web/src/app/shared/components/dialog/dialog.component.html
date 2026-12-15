@@ -1,55 +1,51 @@
 <div class="dialog">
   <div class="dialog-content">
-    <ng-container *ngIf="data.type !== 'loading'">
+    @if (data.type !== 'loading') {
       <h4 class="fw-b">{{ data.text }}</h4>
-
       <div class="buttons mt-3">
-        <ng-container *ngIf="data.type === 'confirm'">
+        @if (data.type === 'confirm') {
           <app-button
             color="danger"
             [text]="'common.cancel' | translate"
             (onClick)="close(false)"
-          />
+            />
           <app-button
             color="success"
             [text]="'common.confirm' | translate"
             (onClick)="close(true)"
-          />
-        </ng-container>
-
-        <ng-container *ngIf="data.type === 'confirmDanger'">
+            />
+        }
+        @if (data.type === 'confirmDanger') {
           <app-button
             color="secondary"
             [text]="'common.cancel' | translate"
             (onClick)="close(false)"
-          />
+            />
           <app-button
             color="danger"
             [text]="'common.confirm' | translate"
             (onClick)="close(true)"
-          />
-        </ng-container>
-
-        <ng-container *ngIf="data.type === 'success'">
+            />
+        }
+        @if (data.type === 'success') {
           <app-button
             color="success"
             [text]="'common.accept' | translate"
             (onClick)="close(true)"
-          />
-        </ng-container>
-
-        <ng-container *ngIf="data.type === 'danger'">
+            />
+        }
+        @if (data.type === 'danger') {
           <app-button
             color="danger"
             [text]="'common.accept' | translate"
             (onClick)="close(true)"
-          />
-        </ng-container>
+            />
+        }
       </div>
-    </ng-container>
+    }
 
-    <ng-container *ngIf="data.type === 'loading'">
+    @if (data.type === 'loading') {
       <app-loader mode="dialog" />
-    </ng-container>
+    }
   </div>
 </div>

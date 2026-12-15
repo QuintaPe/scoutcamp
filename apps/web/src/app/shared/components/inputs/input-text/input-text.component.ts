@@ -2,13 +2,13 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, HostL
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
     selector: 'app-input-text',
     templateUrl: './input-text.component.html',
     styleUrls: ['../inputs.component.scss'],
-    imports: [CommonModule, SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
+    imports: [SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
 })
 
 export class InputTextComponent implements OnChanges {

@@ -1,7 +1,9 @@
 <app-panel class='camping-view'>
-  <app-loader *ngIf="loading"></app-loader>
+  @if (loading) {
+    <app-loader></app-loader>
+  }
 
-  <ng-container *ngIf="!loading && camping?._id">
+  @if (!loading && camping?._id) {
     <section
       class="camping-header"
       [style.background-size]="'cover'"
@@ -9,17 +11,16 @@
       linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0.6)), \
       url(' + getImageUrl(camping?.images?.[0]) + ') \
     '"
-    >
+      >
       <div class="camping-header--wrapper">
         <h1 class="camping-header--name">{{ camping?.name }}</h1>
         <p class="camping-header--description">{{ camping?.description }}</p>
         <app-button
           [text]="'campsite.book' | translate"
           (onClick)="scrollTo('booking')"
-        />
+          />
       </div>
     </section>
-
     <section class="camping-index">
       <div class="camping-index-item">
         <div class="camping-index-name" (click)="scrollTo('gallery')">
@@ -46,13 +47,11 @@
         </div>
       </div>
     </section>
-
     <app-camping-view-gallery [images]="camping?.images || []" />
     <app-camping-view-location
       [name]="camping?.name"
       [location]="camping?.location"
-    />
-
+      />
     <div class="camping-info">
       <div class="card" [ngClass]="{ 'expanded': expanded === 'rules' }" (click)="toggleCard('rules')">
         <div class="card-content">
@@ -82,14 +81,11 @@
         </div>
       </div>
     </div>
-
     <app-camping-view-review [camping]="camping?._id" />
-
     <app-camping-view-booking
       [camping]="camping?._id || ''"
       [entryDate]="entryDate"
       [exitDate]="exitDate"
-    />
-
-  </ng-container>
+      />
+  }
 </app-panel>

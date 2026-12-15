@@ -5,10 +5,12 @@
   {{ this.isDisabled ? 'disabled' : '' }}
   {{ this.class }}"
   (click)="this.showDropdown()"
->
-  <div class="icon" *ngIf="this.icon">
-    <mat-icon>{{ this.icon }}</mat-icon>
-  </div>
+  >
+  @if (this.icon) {
+    <div class="icon">
+      <mat-icon>{{ this.icon }}</mat-icon>
+    </div>
+  }
   <div class="input">
     {{ selectedOption?.name || placeholder || "-" }}
   </div>
@@ -17,27 +19,32 @@
   </div>
   <label
     class="label {{ this.control?.value || this.value ? 'filled' : '' }}"
-  >
+    >
     {{ preText }}
-    <span *ngIf="isRequired" class="is_required">*</span>
+    @if (isRequired) {
+      <span class="is_required">*</span>
+    }
   </label>
 
   <ng-template cdk-portal #overlayTemplate="cdkPortal">
     <div class="input-options">
-      <div
-        *ngFor="let option of options; let i = index"
+      @for (option of options; track option; let i = $index) {
+        <div
         class="input-options-option {{
           this.value === option.id ? 'selected' : ''
         }}"
-        (click)="selectOption(option, i)"
-      >
-        {{ option.name }}
-      </div>
+          (click)="selectOption(option, i)"
+          >
+          {{ option.name }}
+        </div>
+      }
     </div>
   </ng-template>
 
-  <app-skeleton *ngIf="loading"
-    class="input-loader"
-    height="100%"
-  />
+  @if (loading) {
+    <app-skeleton
+      class="input-loader"
+      height="100%"
+      />
+  }
 </div>

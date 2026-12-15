@@ -1,12 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { NgClass, NgIf, NgFor } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-language-selector',
     templateUrl: './language-selector.component.html',
     styleUrls: ['./language-selector.component.scss'],
-    imports: [NgClass, NgIf, NgFor]
+    imports: [NgClass]
 })
 
 export class LanguageSelectorComponent implements OnInit {

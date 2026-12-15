@@ -3,7 +3,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RouterOutlet } from '@angular/router';
 import { NavBarComponent } from './shared/components/nav-bar/nav-bar.component';
 import { AuthService } from './auth/services/auth.service';
-import { NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ErrorService } from './core/services/errors.service';
 import environment from 'src/environments/environment';
@@ -13,13 +13,12 @@ import environment from 'src/environments/environment';
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
     imports: [
-        NavBarComponent,
-        RouterOutlet,
-        NgIf,
-        NgClass,
-        MatIconModule,
-        TranslateModule,
-    ]
+    NavBarComponent,
+    RouterOutlet,
+    NgClass,
+    MatIconModule,
+    TranslateModule
+]
 })
 export class AppComponent implements OnInit {
   title = 'ScoutCamp';

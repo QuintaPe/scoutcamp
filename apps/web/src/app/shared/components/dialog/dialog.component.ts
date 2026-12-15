@@ -3,14 +3,14 @@ import { Component } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonComponent } from '../button/button.component';
-import { NgIf } from '@angular/common';
+
 import { LoaderComponent } from '../loader/loader.component';
 
 @Component({
     selector: 'app-dialog',
     templateUrl: 'dialog.component.html',
     styleUrls: ['dialog.component.scss'],
-    imports: [ButtonComponent, TranslateModule, NgIf, LoaderComponent]
+    imports: [ButtonComponent, TranslateModule, LoaderComponent]
 })
 
 export class DialogComponent {

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { NgIf } from '@angular/common';
+
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { FormsModule } from '@angular/forms';
 
@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'app-button',
     templateUrl: './button.component.html',
     styleUrls: ['./button.component.scss'],
-    imports: [NgIf, MatIconModule, SkeletonComponent, FormsModule]
+    imports: [MatIconModule, SkeletonComponent, FormsModule]
 })
 export class ButtonComponent implements OnInit {
   @Input() text: String = '';
