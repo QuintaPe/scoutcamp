@@ -1,5 +1,7 @@
 {
   "user": {
+    "upcomingBookings": "Upcoming",
+    "pastBookings": "Past and cancelled",
     "personalData": "Personal details",
     "personalDataHint": "Campsites see these when you book or write to them.",
     "preferences": "Preferences",
@@ -24,6 +26,7 @@
     }
   },
   "campsite": {
+    "writeTo": "Message the campsite",
     "noFavorites": "No favourites yet. Tap the heart on a campsite to save it here.",
     "explore": "See campsites",
     "noOwnCampsites": "You haven't added any campsites yet.",

@@ -9,12 +9,13 @@ import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
-import { bookingColumns, campingMedia } from '@app/camping/components/booking-columns';
 import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { daysBetweenDates } from '@utils/functions';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
-import { TableComponent } from '../../../shared/components/table/table.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { MatIconModule } from '@angular/material/icon';
+import { BookingCardComponent } from './booking-card/booking-card.component';
 import { InputStarsComponent } from '../../../shared/components/inputs/input-stars/input-stars.component';
 import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
@@ -24,11 +25,13 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     templateUrl: './user-bookings.component.html',
     styleUrl: './user-bookings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [BookingDetailComponent, PanelComponent, TableComponent, InputStarsComponent, InputTextAreaComponent, ButtonComponent, TranslatePipe]
+    imports: [BookingDetailComponent, BookingCardComponent, MatIconModule, PanelComponent, SkeletonComponent, InputStarsComponent, InputTextAreaComponent, ButtonComponent, TranslatePipe]
 })
 
 export class UserBookingsComponent implements OnInit {
-  protected columns:any = []
+  /** Próximas y anteriores; null mientras se cargan. */
+  protected groups: { title: string; bookings: any[] }[] | null = null;
+  protected failed = false;
   protected translate = inject(TranslateService);
   protected userService = inject(UserService);
   protected authService = inject(AuthService);
@@ -45,69 +48,33 @@ export class UserBookingsComponent implements OnInit {
   protected review = '';
   protected popupRef: any;
   protected loading = false;
-  protected tableFlagRefresh: number = 0;
 
   readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
   readonly popupRatingTemplate = viewChild<TemplateRef<any>>('popupRatingTemplate');
 
-  setColumns = () => {
-    this.columns = [
-      {
-        type: 'media',
-        name: this.translate.instant('campsite.campsite'),
-        media: ({ camping }: any) => campingMedia(camping),
-      },
-      ...bookingColumns(this.translate),
-      {
-        type: 'menu',
-        width: 40,
-        buttons: [
-          {
-            icon: 'remove_red_eye',
-            text: this.translate.instant('common.view'),
-            onClick: this.showBookInfo,
-          },
-          {
-            icon: 'cancel',
-            text: this.translate.instant('campsite.cancelBooking'),
-            onClick: this.cancelBooking,
-            hidden: (row: any) => !['pending', 'accepted'].includes(row.status) || daysBetweenDates(new Date(), row.entryDate) > 0
-          },
-          {
-            icon: 'star_outline',
-            text: (row: any) => this.translate.instant(row?.relation?.review ? 'campsite.yourReview' : 'campsite.addReview'),
-            onClick: this.ratingCamping,
-            hidden: (row: any) => row.status !== 'accepted' || (!row.relation?.review && (daysBetweenDates(new Date(), row.exitDate) > 7 || daysBetweenDates(new Date(), row.exitDate) < 0) )
-          },
-          {
-            icon: 'chat_bubble_outline',
-            text: this.translate.instant('internalMail.internalMail'),
-            onClick: (_:any, row:any) => this.openChat(row),
-          },
-        ],
-      },
-    ];
-  }
-
   ngOnInit(): void {
-    this.setColumns();
-    this.translate.onLangChange.subscribe(() => this.setColumns());
+    this.load();
   }
 
-  getUserBookings = async (
-    page: number,
-    size: number,
-    search: string,
-    filters: any,
-    sort: string
-  ) => {
-    return this.userService.getUserBooking(this.authService.user._id, {
-      page, size, search, filters, sort: sort || '-entryDate',
-    })
+  async load() {
+    this.failed = false;
+    try {
+      const { items } = await this.userService.getUserBooking(this.authService.user._id, {
+        page: 0, size: 0, sort: '-entryDate',
+      });
+      // Próximas: las que siguen en pie y aún no han terminado, la más cercana primero.
+      const isUpcoming = ({ status, exitDate }: any) =>
+        ['pending', 'accepted'].includes(status) && daysBetweenDates(new Date(), exitDate) <= 0;
+      this.groups = [
+        { title: 'user.upcomingBookings', bookings: items.filter(isUpcoming).reverse() },
+        { title: 'user.pastBookings', bookings: items.filter((booking: any) => !isUpcoming(booking)) },
+      ].filter(({ bookings }) => bookings.length);
+    } catch {
+      this.failed = true;
+    }
+  }
 
-  };
-
-  showBookInfo = (id: string, row: any) => {
+  showBookInfo = (row: any) => {
     this.actualBooking = row;
     this.dialog.open(PopupComponent, {
       data: {
@@ -118,15 +85,15 @@ export class UserBookingsComponent implements OnInit {
     });
   }
 
-  cancelBooking = async (id: string, row: any) => {
+  cancelBooking = async (row: any) => {
     const confirmed = await this.dialogService.open('confirmDanger', this.translate.instant('campsite.confirmCancelBooking'));
     if (confirmed
-      && await this.dialogService.withLoading(() => this.campingService.changeBookingStatus(row.camping._id, id, 'cancelled'))) {
-      this.tableFlagRefresh += 1;
+      && await this.dialogService.withLoading(() => this.campingService.changeBookingStatus(row.camping._id, row._id, 'cancelled'))) {
+      this.load();
     }
   }
 
-  ratingCamping = (id: string, row: any) => {
+  ratingCamping = (row: any) => {
     this.actualBooking = row;
     this.rating = row.relation?.review?.rating || 1;
     this.review = row.relation?.review?.review || '';
@@ -146,7 +113,7 @@ export class UserBookingsComponent implements OnInit {
         review: { rating: this.rating, review: this.review }
       });
       this.popupRef.close();
-      this.tableFlagRefresh += 1;
+      this.load();
     } catch (error: any) {
       this.errorService.setError(error);
     }

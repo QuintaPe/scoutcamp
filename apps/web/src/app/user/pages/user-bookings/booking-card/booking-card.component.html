@@ -1,0 +1,68 @@
+<article>
+  <div class="photo">
+    @if (image && !imageFailed) {
+      <img [src]="image" alt="" loading="lazy" (error)="imageFailed = true" />
+    } @else {
+      <mat-icon aria-hidden="true">forest</mat-icon>
+    }
+  </div>
+
+  <div class="data">
+    <div class="heading">
+      <div>
+        <h3>
+          @if (booking.camping) {
+            <a [routerLink]="['/campings', booking.camping._id]">{{ booking.camping.name }}</a>
+          } @else {
+            —
+          }
+        </h3>
+        @if (booking.camping?.location?.locality; as locality) {
+          <p class="place"><mat-icon aria-hidden="true">place</mat-icon>{{ locality }}</p>
+        }
+      </div>
+      <app-booking-status [status]="booking.status" />
+    </div>
+
+    <dl>
+      <div>
+        <dt>{{ 'campsite.entryDate' | translate }}</dt>
+        <dd>{{ formatDay(booking.entryDate) }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'campsite.exitDate' | translate }}</dt>
+        <dd>{{ formatDay(booking.exitDate) }}</dd>
+      </div>
+      @if (units) {
+        <div>
+          <dt>{{ 'campsite.lodgings' | translate }}</dt>
+          <dd>{{ units }}</dd>
+        </div>
+      }
+      <div class="price">
+        <dt>{{ nights }} {{ (nights === 1 ? 'campsite.night' : 'campsite.nights') | translate }}</dt>
+        <dd>{{ price }}</dd>
+      </div>
+    </dl>
+
+    <div class="actions">
+      <app-button color="secondary" [text]="'campsite.viewBooking' | translate" (onClick)="view.emit()" />
+      @if (canReview) {
+        <app-button
+          icon="star_outline"
+          [color]="booking.relation?.review ? 'secondary' : 'primary'"
+          [text]="(booking.relation?.review ? 'campsite.yourReview' : 'campsite.addReview') | translate"
+          (onClick)="review.emit()"
+        />
+      }
+      @if (booking.camping) {
+        <button type="button" class="link" (click)="chat.emit()">
+          <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>{{ 'campsite.writeTo' | translate }}
+        </button>
+      }
+      @if (canCancel) {
+        <button type="button" class="link danger" (click)="cancel.emit()">{{ 'campsite.cancelBooking' | translate }}</button>
+      }
+    </div>
+  </div>
+</article>

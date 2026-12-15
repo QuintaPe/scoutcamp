@@ -1,5 +1,7 @@
 {
   "user": {
+    "upcomingBookings": "À venir",
+    "pastBookings": "Passées et annulées",
     "personalData": "Données personnelles",
     "personalDataHint": "Les campings les voient quand vous réservez ou leur écrivez.",
     "preferences": "Préférences",
@@ -24,6 +26,7 @@
     }
   },
   "campsite": {
+    "writeTo": "Écrire au camping",
     "noFavorites": "Pas encore de favoris. Touchez le cœur d'un camping pour l'enregistrer ici.",
     "explore": "Voir les campings",
     "noOwnCampsites": "Vous n'avez pas encore ajouté de camping.",

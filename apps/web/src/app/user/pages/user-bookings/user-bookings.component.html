@@ -1,16 +1,40 @@
 <app-panel [title]="'user.myBookings' | translate">
-  <app-table
-    [columns]="columns"
-    [fetch]="getUserBookings"
-    [pageSize]="0"
-    [showPagination]="false"
-    [forceFetch]="tableFlagRefresh"
-    (onClickRow)="showBookInfo(null, $event)"
-    [clickableRows]="true"
-    [emptyText]="'user.noBookings' | translate"
-  >
-    <app-button emptyAction [text]="'campsite.explore' | translate" (onClick)="explore()" />
-  </app-table>
+  @if (failed) {
+    <div class="state" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <p>{{ 'common.loadError' | translate }}</p>
+      <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="load()" />
+    </div>
+  } @else if (!groups) {
+    <div class="list" aria-hidden="true">
+      @for (i of [1, 2, 3]; track i) {
+        <app-skeleton height="210px" />
+      }
+    </div>
+  } @else {
+    @for (group of groups; track group.title) {
+      <section>
+        <h2>{{ group.title | translate }} <span>{{ group.bookings.length }}</span></h2>
+        <div class="list">
+          @for (booking of group.bookings; track booking._id) {
+            <app-booking-card
+              [booking]="booking"
+              (view)="showBookInfo(booking)"
+              (chat)="openChat(booking)"
+              (review)="ratingCamping(booking)"
+              (cancel)="cancelBooking(booking)"
+            />
+          }
+        </div>
+      </section>
+    } @empty {
+      <div class="state">
+        <img src="assets/svg/empty_campsite.svg" alt="" />
+        <p>{{ 'user.noBookings' | translate }}</p>
+        <app-button [text]="'campsite.explore' | translate" (onClick)="explore()" />
+      </div>
+    }
+  }
 </app-panel>
 
 <ng-template #popupInfoTemplate>
