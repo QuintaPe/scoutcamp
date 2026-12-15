@@ -1,17 +1,15 @@
 {
-  "name": "backend",
+  "name": "@scoutcamp/api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "ScoutCamp — API REST (Express + MongoDB)",
+  "main": "src/index.js",
   "type": "module",
   "scripts": {
     "dev": "node --watch --env-file=.env src/index.js",
     "start": "node --env-file=.env src/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "check": "node --check src/index.js && find src -name \"*.js\" -exec node --check {} +"
   },
-  "keywords": [],
-  "author": "Alejandro Quintana Pérez",
-  "license": "ISC",
   "dependencies": {
     "@google-cloud/storage": "7.19.0",
     "bcrypt": "6.0.0",
