@@ -1,0 +1,40 @@
+@import "_breakpoints";
+
+.auth-page {
+  display: flex;
+  gap: 30px;
+  .auth-form {
+    width: 65%;
+    height: 100%;
+    margin: auto;
+    max-width: 600px;
+  }
+  .app-logo {
+    width: 35%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .login-img {
+      padding: 0 20px;
+      height: 100%;
+      max-height: 500px;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .auth-page {
+    flex-direction: column;
+    .auth-form {
+      width: 100%;
+    }
+    .app-logo {
+      width: 100%;
+      position: relative;
+      .login-img {
+        padding: 30px 30px 0;
+        height: 100%;
+      }
+    }
+  }
+}

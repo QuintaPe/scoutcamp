@@ -1,0 +1,51 @@
+<section class="camping-booking">
+  <h2 class="text-center mb-3">{{ "campsite.lodgings" | translate }}</h2>
+  <div class="row m-0 mb-2">
+    <div class="col-12 col-md-10">
+      <app-input-date-range
+        [value]="{ start: this.entryDate, end: this.exitDate}"
+        (valueChange)="handleDateChange($event)"
+      />
+    </div>
+    <div class="col-12 col-md-2">
+      <app-button
+        class="w-100 h-100"
+        [text]="'campsite.search' | translate"
+        (onClick)="refreshTable()"
+      ></app-button>
+    </div>
+  </div>
+  <app-table
+    [columns]="showOnlyAvailables ? availableColumns : lodgingsColumns"
+    [fetch]="getAvailableLodgings"
+    [forceFetch]="tableFlagRefresh"
+    [pageSize]="0"
+    [showPagination]="false"
+  />
+
+  <div *ngIf="!isEmptyObject(lodgingsToBook)" class="camping-booking--selected">
+    <div class="d-flex">
+      <h5 class="fw-b mt-0">{{ 'common.selected' | translate }}</h5>
+      <div class="fs-sm ms-2">{{"(" + formatDate(entryDate) + " - " + formatDate(exitDate) + ")"}}</div>
+    </div>
+    <ul>
+      <li *ngFor="let item of lodgingsToBook | keyvalue" class="mb-1">
+        <span>
+          <span>- {{ lodgings[item.key].name }}</span>
+          <span> ({{ item.value }} * {{ lodgings[item.key].feePerNight }}€ * {{ selectedDays }} noches)</span>
+        </span>
+        <span>
+          {{ getTotalFee(item.key) }}
+        </span>
+      </li>
+    </ul>
+    <div class="buttons">
+      <div class="fw-b text-end my-1">{{ 'common.total' | translate }} {{ getTotalFee() }}</div>
+      <app-button
+        color="secondary"
+        [text]="authService.user ? ('campsite.book' | translate) : ('auth.login' | translate)"
+        (onClick)="redirectBookingForm()"
+      />
+    </div>
+  </div>
+</section>
