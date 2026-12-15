@@ -200,6 +200,9 @@
     "chooseMonth": "Choisir le mois et l'année"
   },
   "common": {
+    "explore": "Explorer",
+    "account": "Votre compte",
+    "addCampsite": "Ajoutez votre camp",
     "mainMenu": "Menu principal",
     "collapseMenu": "Réduire le menu",
     "expandMenu": "Déplier le menu",
@@ -215,7 +218,7 @@
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
     "lastPage": "Dernière page",
-    "slogan": "Explorez les Aventures, Réservez des Souvenirs : Votre Portail de Camps Scouts",
+    "slogan": "Trouvez votre prochain camp et gardez-en le souvenir.",
     "name": "Nom",
     "description": "Description",
     "email": "E-mail",

@@ -200,6 +200,9 @@
     "chooseMonth": "Choose month and year"
   },
   "common": {
+    "explore": "Explore",
+    "account": "Your account",
+    "addCampsite": "List your campsite",
     "mainMenu": "Main menu",
     "collapseMenu": "Collapse menu",
     "expandMenu": "Expand menu",
@@ -215,7 +218,7 @@
     "previousPage": "Previous page",
     "nextPage": "Next page",
     "lastPage": "Last page",
-    "slogan": "Explore Adventures, Reserve Memories: Your Scout Camp Portal",
+    "slogan": "Find your next camp and bring home the memories.",
     "name": "Name",
     "description": "Description",
     "email": "Email",

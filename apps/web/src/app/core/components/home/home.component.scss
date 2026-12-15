@@ -2,8 +2,6 @@
 @use 'colors' as *;
 @use 'variables' as *;
 
-$content: min(1200px, 100% - 48px);
-
 .hero {
   background-color: var(--color-primary-deep);
   color: $onPrimary;
@@ -14,7 +12,7 @@ $content: min(1200px, 100% - 48px);
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 32px 48px;
-  width: $content;
+  width: var(--content-width);
   margin: 0 auto;
   padding: 48px 0 56px;
 }
@@ -45,7 +43,7 @@ $content: min(1200px, 100% - 48px);
 }
 
 .featured {
-  width: $content;
+  width: var(--content-width);
   margin: 56px auto;
 }
 
@@ -78,7 +76,7 @@ $content: min(1200px, 100% - 48px);
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  width: $content;
+  width: var(--content-width);
   margin: 0 auto 56px;
   padding: 32px;
   border-radius: $borderRadius;

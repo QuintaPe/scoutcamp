@@ -200,6 +200,9 @@
     "chooseMonth": "Elegir mes y año"
   },
   "common": {
+    "explore": "Explora",
+    "account": "Tu cuenta",
+    "addCampsite": "Añade tu campamento",
     "mainMenu": "Menú principal",
     "collapseMenu": "Plegar menú",
     "expandMenu": "Desplegar menú",
@@ -215,7 +218,7 @@
     "previousPage": "Página anterior",
     "nextPage": "Página siguiente",
     "lastPage": "Última página",
-    "slogan": "Explora Aventuras, Reserva Recuerdos: Tu Portal de Campamentos Scout",
+    "slogan": "Encuentra tu próximo campamento y guarda el recuerdo.",
     "name": "Nombre",
     "description": "Descripción",
     "email": "Email",

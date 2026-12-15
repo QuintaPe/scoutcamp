@@ -8,15 +8,57 @@
   z-index: 11;
 }
 
+header {
+  border-bottom: 1px solid $borderGrey;
+  background-color: $surface;
+}
+
 .nav-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: var(--header-height);
-  padding: 0 24px;
-  border-bottom: 1px solid $borderGrey;
-  background-color: $surface;
+  gap: 12px 40px;
+  width: var(--content-width);
+  height: calc(var(--header-height) - 1px);
+  margin: 0 auto;
+  &.wide {
+    width: auto;
+    margin: 0 24px;
+  }
+}
+
+.links {
+  display: flex;
+  align-self: stretch;
+  gap: 28px;
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: $textColorLight;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background-color: $primary;
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+    &:hover,
+    &.active {
+      color: $primary;
+    }
+    &.active::after {
+      transform: scaleX(1);
+    }
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
 }
 
 .logo {
@@ -24,7 +66,7 @@
   flex-shrink: 0;
   border-radius: $borderRadiusLight;
   img {
-    height: 48px;
+    height: 52px;
   }
   .logo-small {
     display: none;
@@ -35,6 +77,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 .mail-link,
@@ -79,14 +123,27 @@
   opacity: 1;
 }
 
+// En tableta solo cabe el primer enlace.
+@media (max-width: $breakpoint-lg - 0.02px) {
+  .links a:not(:first-child) {
+    display: none;
+  }
+}
+
 @media (max-width: $breakpoint-md - 0.02px) {
   .nav-bar {
-    padding: 0 12px;
+    gap: 12px;
+    &.wide {
+      margin: 0 16px;
+    }
+  }
+  // Sin sitio: en el móvil se llega desde la portada y el menú de usuario.
+  .links {
+    display: none;
   }
   .actions {
     --button-padding: 12px;
     gap: 6px;
-    white-space: nowrap;
   }
   // En el móvil el correo ya está en la barra inferior y en el menú de usuario.
   .mail-link {

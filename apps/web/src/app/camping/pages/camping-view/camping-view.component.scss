@@ -3,7 +3,7 @@
 @use 'breakpoints' as *;
 
 .camping-view {
-  width: min(1200px, 100% - 48px);
+  width: var(--content-width);
   margin: 32px auto 56px;
 }
 
@@ -91,7 +91,6 @@ app-camping-view-booking {
 
 @media (max-width: $breakpoint-lg) {
   .camping-view {
-    width: min(1200px, 100% - 32px);
     margin: 20px auto 0;
   }
   .columns {

@@ -1,3 +1,5 @@
+@use 'breakpoints' as *;
+
 // Tokens de diseño: la única fuente de colores, tipografía, radios y sombras.
 // Los ficheros _colors y _variables solo les ponen nombre en Sass.
 :root {
@@ -41,7 +43,8 @@
   --font-title: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
 
   // Medidas comunes
-  --header-height: 64px;
+  --header-height: 72px;
+  --content-width: min(1200px, 100% - 48px);
 
   // Radios
   --radius-sm: 8px;
@@ -52,4 +55,11 @@
   --shadow-sm: 0 1px 3px rgb(30 42 35 / 10%);
   --shadow-md: 0 4px 14px rgb(30 42 35 / 10%);
   --shadow-lg: 0 12px 32px rgb(30 42 35 / 14%);
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
+  :root {
+    --header-height: 64px;
+    --content-width: calc(100% - 32px);
+  }
 }

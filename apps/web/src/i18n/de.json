@@ -200,6 +200,9 @@
     "chooseMonth": "Monat und Jahr auswählen"
   },
   "common": {
+    "explore": "Entdecken",
+    "account": "Dein Konto",
+    "addCampsite": "Campingplatz eintragen",
     "mainMenu": "Hauptmenü",
     "collapseMenu": "Menü einklappen",
     "expandMenu": "Menü ausklappen",
@@ -215,7 +218,7 @@
     "previousPage": "Vorherige Seite",
     "nextPage": "Nächste Seite",
     "lastPage": "Letzte Seite",
-    "slogan": "Erkunde Abenteuer, Reserviere Erinnerungen: Dein Pfadfinderlager Portal",
+    "slogan": "Finde dein nächstes Lager und nimm die Erinnerungen mit.",
     "name": "Name",
     "description": "Beschreibung",
     "email": "E-Mail",
