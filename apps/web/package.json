@@ -26,7 +26,7 @@
     "@angular/router": "18.0.0",
     "@auth0/angular-jwt": "5.2.0",
     "@ngx-translate/core": "15.0.0",
-    "@ngx-translate/http-loader": "8.0.0",
+    "@ngx-translate/http-loader": "18.1.0",
     "@popperjs/core": "2.11.8",
     "axios": "1.7.2",
     "bootstrap": "5.3.3",
