@@ -1,10 +1,8 @@
 <div
   class="input-container {{ class }}"
-  [class]="{
-    invalid: !control?.valid && control?.touched,
-    filled: control?.value || value,
-    disabled: isDisabled,
-  }"
+  [class.invalid]="!control?.valid && control?.touched"
+  [class.filled]="control?.value || value"
+  [class.disabled]="isDisabled"
   >
   @if (icon) {
     <div class="icon">

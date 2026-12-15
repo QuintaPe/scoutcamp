@@ -1,9 +1,10 @@
+@use 'tokens';
+@use 'material-theme';
 @use 'normalize';
 @use 'fonts';
 @use 'loader';
 @use 'breakpoints' as *;
 @use 'colors' as *;
-@import "@angular/material/prebuilt-themes/indigo-pink.css";
 @import "bootstrap/dist/css/bootstrap.css";
 
 .buttons {

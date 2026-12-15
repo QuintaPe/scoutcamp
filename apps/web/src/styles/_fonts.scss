@@ -1,34 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined');
+// Las fuentes se cargan en index.html.
+@use 'colors' as *;
 
-* {
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 400;
-    font-size: 16px;
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  color: $textColor;
+  background-color: $bg;
 }
 
 h1,.h1,
 h2,.h2,
 h3,.h3,
 h4,.h4,
-h5,.h5{
-    color: black;
-}
-h1,.h1,
-h2,.h2,
-h3,.h3,
-h4,.h4,
-h5,.h5
-p,.p{
+h5,.h5,
+h6,.h6{
+    font-family: var(--font-title);
+    color: $textColor;
     line-height: 1.2;
-    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 h1,
 .h1{
-    font-size: 48px;
-    letter-spacing: -1.5px;
+    font-size: clamp(32px, 8vw, 48px);
+    letter-spacing: -0.02em;
     font-weight: bold;
 }
 
@@ -36,7 +32,7 @@ h2,
 .h2{
     font-size: 32px;
     font-weight: bold;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.01em;
 }
 
 h3,
@@ -62,17 +58,17 @@ h6,
 }
 
 .link-effect{
-    color: var(--primary-color);
+    color: $primary;
     position: relative;
     cursor: pointer;
     &::before{
         content: '';
         position: absolute;
         bottom: 0;
-        left: 1;
+        left: 0;
         width: 0;
         height: 1px;
-        background-color: var(--primary-color);
+        background-color: $primary;
         transition: width 400ms;
     }
     &:hover{
@@ -90,7 +86,7 @@ h6,
 }
 
 .fc-secondary{
-    color: #686868;
+    color: $textColorLight;
 }
 
 .fs-lg,
@@ -110,7 +106,7 @@ h6,
 .f-underline{
     text-decoration: underline;
     text-decoration-thickness: 2px;
-    text-decoration-color: var(--primary-color);
+    text-decoration-color: $primary;
     text-underline-offset: 3px;
 }
 

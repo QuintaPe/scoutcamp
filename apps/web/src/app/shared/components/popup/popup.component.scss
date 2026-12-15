@@ -12,11 +12,11 @@
       padding: $spacing;
       background-color: $primary;
       .popup-title{
-        color: white;
+        color: $onPrimary;
         margin: 0;
       }
       .popup-close{
-        color:white;
+        color:$onPrimary;
         cursor: pointer;
       }
     }

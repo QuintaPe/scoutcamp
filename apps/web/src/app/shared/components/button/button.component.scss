@@ -14,7 +14,7 @@
   transition: all 0.5s;
   outline: none;
   & > span {
-    color: #fff;
+    color: $onPrimary;
     font-size: 14px;
     font-weight: 500;
     text-transform: uppercase;
@@ -35,59 +35,52 @@
 
   &.btn-primary,
   &.btn-primary:disabled {
-    background: $primary-75;
+    background: $primary;
     border-color: $primary;
     &:hover,
     &:active,
     &:visited,
     &:focus {
-      background-color: $primary !important;
-      opacity: 0.9;
+      background-color: $primary-hover !important;
     }
     i{
-      color: #fff !important;
+      color: $onPrimary !important;
     }
   }
   &.btn-secondary,
   &.btn-outline-primary {
     color: $primary;
     border-color: $primary;
-    background-color: white;
-    border-radius: 5px;
+    background-color: $surface;
+    border-radius: $borderRadiusLight;
     letter-spacing: 0.96px;
-    box-shadow: 0px 3px 6px #0000000f;
+    box-shadow: none;
     i, span {
       color: $primary;
     }
 
     &:hover{
       border-color: $primary !important;
-      background-color: var(--primary-color-15) !important;
+      background-color: $primary-15 !important;
       span{
         color: $primary !important;
       }
     }
     &:active {
-      background: white;
-    }
-    &.onBgColor{
-      &:hover{
-        background-color: white !important;
-        opacity: 0.9;
-      }
+      background: $surface;
     }
   }
   &.btn-transparent{
     background-color: transparent;
     &:hover{
-      background-color: var(--primary-color-15) !important;
+      background-color: $primary-15 !important;
     }
   }
 
   &.btn-danger,
   &.btn-danger i{
     background-color: $danger !important;
-    color: #fff !important;
+    color: $onPrimary !important;
   }
 
   &:disabled {
@@ -98,7 +91,7 @@
     cursor: progress;
   }
   &[class*='-outline'] {
-    background-color: white;
+    background-color: $surface;
   }
 
   &.btn-icon{
@@ -147,66 +140,6 @@
     &::-webkit-outer-spin-button,
     &::-webkit-inner-spin-button {
       -webkit-appearance: none;
-    }
-  }
-}
-
-.buttons-column {
-  display: flex;
-  justify-content: stretch;
-  flex-direction: column;
-  align-items: stretch;
-  & > .btn:not(:first-child) {
-    margin-top: 15px;
-  }
-}
-
-
-
-@media (min-width: $breakpoint-sm){
-  .btn.button-app {
-    &.btnIcon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      min-width: 48px;
-      max-width: 48px;
-      height: 48px;
-      border-radius: 50% !important;
-      padding: 0 !important;
-      position: relative;
-      span {
-        display: none;
-        position: absolute;
-        right: 53px;
-        top: 0;
-        bottom: 0;
-        margin-top: auto;
-        margin-bottom: auto;
-        height: 24px;
-        box-shadow: $boxShadow;
-        padding: 5px;
-        color: $textColor;
-        text-transform: none !important;
-        line-height: 1;
-        white-space: nowrap;
-        z-index: 10;
-        background-color: green;
-      }
-      i {
-        position: relative !important;
-        left: 0 !important;
-        top: 0 !important;
-        margin: 0;
-        width: 24px;
-        height: auto;
-      }
-      &:hover{
-        span{
-          display: block !important;
-        }
-      }
     }
   }
 }

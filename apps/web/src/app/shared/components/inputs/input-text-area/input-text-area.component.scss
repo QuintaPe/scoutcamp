@@ -7,9 +7,9 @@
   width: 100%;
   display: flex;
   position: relative;
-  background: white;
+  background: $surface;
   border: 2px solid $primary;
-  border-radius: 5px;
+  border-radius: $borderRadiusLight;
 
   .label {
     position: absolute;
@@ -55,7 +55,7 @@
       top: -13px;
       font-size: 14px;
       &::before {
-        background: white;
+        background: $surface;
       }
     }
     &:focus::placeholder {
@@ -69,7 +69,7 @@
   }
 
   &.invalid{
-    border: 2px solid red;
+    border: 2px solid $danger;
   }
 
   &.filled {
@@ -77,7 +77,7 @@
       top: -13px;
       font-size: 14px;
       &::before {
-        background: white;
+        background: $surface;
       }
     }
     .input {
@@ -87,7 +87,7 @@
 
   &.disabled {
     input, .icon {
-      background-color: #EFEAD8CC;
+      background-color: $surfaceDisabled;
     }
   }
 

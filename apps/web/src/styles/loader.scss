@@ -24,7 +24,7 @@
   overflow: hidden;
   background: none;
   z-index: 1000;
-  background-color: white;
+  background-color: $bg;
   &.full {
     position: absolute;
     top:0;

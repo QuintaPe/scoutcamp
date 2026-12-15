@@ -9,7 +9,7 @@
     text-align: center;
     height: calc(100vh - 85px);
     margin-bottom: 45px;
-    color: white;
+    color: $onPrimary;
     display: flex;
     align-items: center;
     .camping-header--wrapper {
@@ -17,7 +17,7 @@
       margin: 0 60px 60px;
       .camping-header--name {
         font-weight: 700;
-        color: #ffffff;
+        color: $onPrimary;
       }
       .camping-header--description {
         margin-top: 40px;
@@ -25,7 +25,7 @@
         overflow: hidden;
       }
       .camping-header--booking {
-        color: #ffffff;
+        color: $onPrimary;
         background-color: $primary;
         border-radius: 50px;
         padding: 10px 20px;
@@ -49,7 +49,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: white;
+        color: $onPrimary;
         font-size: 22px;
         mat-icon {
           font-size: 22px;
@@ -79,7 +79,7 @@
         gap: 10px;
 
         p {
-          color: #666;
+          color: $textColorLight;
           font-size: 14px;
         }
 

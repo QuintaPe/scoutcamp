@@ -1,12 +1,20 @@
-$primary: #798777;
-$primary-icon: #096a2e;
-$primary-15: #7a877826;
-$primary-30: #7a87784d;
-$primary-50: #7a877880;
-$primary-75: #7a8778bf;
-$danger: #c3515e;
+// Nombres en Sass de los tokens de color (_tokens.scss).
+$primary: var(--color-primary);
+$primary-hover: var(--color-primary-hover);
+$primary-icon: var(--color-primary);
+$primary-15: color-mix(in srgb, var(--color-primary) 8%, transparent);
+$primary-30: color-mix(in srgb, var(--color-primary) 20%, transparent);
+$primary-50: color-mix(in srgb, var(--color-primary) 30%, transparent);
+$onPrimary: var(--color-on-primary);
+$danger: var(--color-danger);
+$onDanger: var(--color-on-danger);
 
-$textColor: #000000DE;
-$textColorLight: #838383;
-$borderGrey: #E2E8F0;
-$svgColor: #979797;
+$bg: var(--color-bg);
+$surface: var(--color-surface);
+$surfaceMuted: var(--color-surface-muted);
+$surfaceDisabled: var(--color-surface-disabled);
+$borderGrey: var(--color-border);
+
+$textColor: var(--color-text);
+$textColorLight: var(--color-text-muted);
+$svgColor: var(--color-icon);

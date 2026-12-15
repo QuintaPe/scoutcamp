@@ -11,8 +11,8 @@
   height: 60px;
   width: 100vw;
   padding: 0px 100px;
-  background-color: white;
-  box-shadow: 11px 0 18px 0px #72727226;
+  background-color: $surface;
+  box-shadow: $boxShadowLight;
   z-index: 11;
   .left-buttons {
     display: flex;
@@ -57,13 +57,13 @@
         position: absolute;
         top: 50px;
         right: 0;
-        background-color: #fff;
+        background-color: $surface;
         min-width: 150px;
         z-index: 1;
         border-radius: $borderRadiusLight;
         box-shadow: $boxShadowLight;
         a {
-          color: #000;
+          color: $textColor;
           text-decoration: none;
           display: flex;
           align-items: center;
@@ -74,7 +74,7 @@
           cursor: pointer;
           color: $textColor;
           &:hover {
-            background-color: #eee;
+            background-color: $surfaceMuted;
           }
         }
       }

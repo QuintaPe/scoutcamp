@@ -12,9 +12,9 @@
   width: 100%;
   display: flex;
   position: relative;
-  background: white;
+  background: $surface;
   border: 2px solid $primary;
-  border-radius: 5px;
+  border-radius: $borderRadiusLight;
 
   .label {
     position: absolute;
@@ -69,7 +69,7 @@
       top: -13px;
       font-size: 14px;
       &::before {
-        background: white;
+        background: $surface;
       }
     }
     &:focus {
@@ -89,12 +89,12 @@
     color: transparent;
 
     &:focus {
-      color: black;
+      color: $textColor;
     }
   }
 
   &.invalid{
-    border: 2px solid red;
+    border: 2px solid $danger;
   }
 
 
@@ -103,7 +103,7 @@
       top: -13px;
       font-size: 14px;
       &::before {
-        background: white;
+        background: $surface;
       }
     }
     .input {
@@ -112,7 +112,7 @@
   }
 
   &.disabled {
-    background-color: #EFEAD8CC !important;
+    background-color: $surfaceDisabled !important;
   }
 
   &:not(.pretext) {
@@ -125,8 +125,8 @@
 
 .input-options {
   width: 100%;
-  background: white;
-  border-radius: 5px;
+  background: $surface;
+  border-radius: $borderRadiusLight;
   border: 2px solid $primary;
   z-index: 1;
   overflow: scroll;
@@ -139,7 +139,7 @@
     cursor: pointer;
     &.selected, &:hover {
       border: 2px solid $primary;
-      border-radius: 5px;
+      border-radius: $borderRadiusLight;
       background-color: $primary-15;
     }
   }
@@ -156,11 +156,11 @@
 ::ng-deep .pac-container {
   border: red;
   padding: 5px;
-  border-radius: 5px;
+  border-radius: $borderRadiusLight;
   width: auto !important;
   max-width: 50vh;
   *{
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 15px;
   }
   &::after {
