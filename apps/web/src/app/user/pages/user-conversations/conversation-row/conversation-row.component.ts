@@ -1,5 +1,5 @@
-import { NgIf } from '@angular/common';
-import { Component, Input, OnInit, inject } from '@angular/core';
+
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
 import { AvatarComponent } from '@app/shared/components/Avatar/avatar.component';
@@ -9,11 +9,11 @@ import { getFullName } from '@utils/functions';
 
 
 @Component({
-  selector: 'app-conversation-row',
-  templateUrl: './conversation-row.component.html',
-  styleUrls: ['./conversation-row.component.scss'],
-  standalone: true,
-  imports: [SkeletonComponent, NgIf, AvatarComponent, RouterModule],
+    selector: 'app-conversation-row',
+    templateUrl: './conversation-row.component.html',
+    styleUrls: ['./conversation-row.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [SkeletonComponent, AvatarComponent, RouterModule]
 })
 
 export class ConversationRowComponent implements OnInit {

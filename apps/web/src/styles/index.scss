@@ -1,8 +1,8 @@
-@import './normalize.scss';
-@import './_fonts';
-@import './loader.scss';
-@import './_breakpoints.scss';
-@import './_colors.scss';
+@use 'normalize';
+@use 'fonts';
+@use 'loader';
+@use 'breakpoints' as *;
+@use 'colors' as *;
 @import "@angular/material/prebuilt-themes/indigo-pink.css";
 @import "bootstrap/dist/css/bootstrap.css";
 
@@ -22,5 +22,18 @@
     * {
       width: 100%;
     }
+  }
+}
+
+// Entrada de los formularios de acceso (animate.enter="enter-state").
+// Sustituye al trigger enterState de @angular/animations, ya obsoleto.
+.enter-state {
+  animation: enter-state 300ms ease;
+}
+
+@keyframes enter-state {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
   }
 }

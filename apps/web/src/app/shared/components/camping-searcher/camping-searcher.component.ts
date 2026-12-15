@@ -6,27 +6,28 @@ import {
   EventEmitter,
   ViewEncapsulation,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { InputDateRangeComponent } from '../inputs/input-date-range/input-date-range.component';
 import { InputCitiesComponent } from '../inputs/input-cities/input-cities.component';
 import { ErrorService } from '@app/core/services/errors.service';
 
 @Component({
-  selector: 'app-camping-searcher',
-  templateUrl: 'camping-searcher.component.html',
-  styleUrls: ['camping-searcher.component.scss'],
-  standalone: true,
-  imports: [
-    InputTextComponent,
-    InputCitiesComponent,
-    InputDateRangeComponent,
-    ButtonComponent,
-    TranslateModule,
-  ],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-camping-searcher',
+    templateUrl: 'camping-searcher.component.html',
+    styleUrls: ['camping-searcher.component.scss'],
+    imports: [
+        InputTextComponent,
+        InputCitiesComponent,
+        InputDateRangeComponent,
+        ButtonComponent,
+        TranslatePipe,
+    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    encapsulation: ViewEncapsulation.None
 })
 export class CampingSearcherComponent implements OnInit {
   @Input() lat: string = '';

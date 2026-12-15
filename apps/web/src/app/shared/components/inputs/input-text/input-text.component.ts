@@ -1,15 +1,15 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, HostListener } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
     selector: 'app-input-text',
     templateUrl: './input-text.component.html',
     styleUrls: ['../inputs.component.scss'],
-    standalone: true,
-    imports: [CommonModule, SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
 })
 
 export class InputTextComponent implements OnChanges {

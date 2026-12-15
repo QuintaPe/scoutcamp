@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { GoogleMapsModule } from '@angular/google-maps';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 // Shared
 import { PanelComponent } from '@shared/components/panel/panel.component';
@@ -45,7 +45,7 @@ import { AvatarComponent } from '@app/shared/components/Avatar/avatar.component'
     AdminRoutingModule,
     ReactiveFormsModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     GoogleMapsModule,
     MatDialogModule,
     MatIconModule,

@@ -1,14 +1,14 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { NgIf, NgFor, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-panel',
     templateUrl: './panel.component.html',
     styleUrls: ['./panel.component.scss'],
-    standalone: true,
-    imports: [NgIf, NgFor, NgClass, MatIconModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NgClass, MatIconModule]
 })
 export class PanelComponent implements OnInit {
   @Input() title: string = '';

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnInit, inject, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '@app/auth/services/auth.service';
 import { Camping } from '@app/core/models/camping';
@@ -8,9 +8,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { daysBetweenDates, formatDate, formatNumber, getFullName } from '@utils/functions';
 
 @Component({
-  selector: 'app-admin-bookings',
-  templateUrl: './admin-bookings.component.html',
-  styleUrls: ['./admin-bookings.component.scss']
+    selector: 'app-admin-bookings',
+    templateUrl: './admin-bookings.component.html',
+    styleUrls: ['./admin-bookings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class AdminBookingsComponent implements OnInit {

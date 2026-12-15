@@ -11,32 +11,31 @@ import {
   OnChanges,
   signal,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatPaginator, MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
 import { tap } from 'rxjs';
 import { RowMenuComponent } from './rowMenu/row-menu.component';
-import { InputSelectComponent } from '../inputs/input-select/input-select.component';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { DynamicIoModule } from 'ng-dynamic-component';
 import { AvatarComponent } from '../Avatar/avatar.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-table',
-  templateUrl: './table.component.html',
-  styleUrls: ['./table.component.scss'],
-  standalone: true,
-  imports: [
-    CommonModule,
-    RowMenuComponent,
-    SkeletonComponent,
-    AvatarComponent,
-    InputSelectComponent,
-    MatPaginatorModule,
-    DynamicIoModule,
-    TranslateModule,
-  ],
+    selector: 'app-table',
+    templateUrl: './table.component.html',
+    styleUrls: ['./table.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        CommonModule,
+        RowMenuComponent,
+        SkeletonComponent,
+        AvatarComponent,
+        MatPaginatorModule,
+        DynamicIoModule,
+        TranslatePipe,
+    ]
 })
 export class TableComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() columns: any[] = [];

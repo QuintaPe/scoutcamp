@@ -1,24 +1,23 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { NgClass, NgIf, UpperCasePipe } from '@angular/common';
+import { NgClass, UpperCasePipe } from '@angular/common';
 import { CdkPortal } from '@angular/cdk/portal';
 import environment from 'src/environments/environment';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { TruncatePipe } from '@app/shared/pipes/truncate.pipe';
 
 @Component({
-  selector: 'app-avatar',
-  templateUrl: './avatar.component.html',
-  styleUrls: ['./avatar.component.scss'],
-  standalone: true,
-  imports: [
+    selector: 'app-avatar',
+    templateUrl: './avatar.component.html',
+    styleUrls: ['./avatar.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
     NgClass,
-    NgIf,
     MatIconModule,
     SkeletonComponent,
     UpperCasePipe,
-    TruncatePipe,
-  ],
+    TruncatePipe
+]
 })
 export class AvatarComponent {
   @Input() class: string = '';

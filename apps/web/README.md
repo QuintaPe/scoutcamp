@@ -21,10 +21,10 @@ El proyecto **ScoutCamp** es una aplicación web desarrollada en Angular que tie
 
 ## Capturas de Pantalla
 
-![Captura 1](src/assets/screenshots/home.png)
+![Captura 1](../../docs/screenshots/home.png)
 _Pagina de inicio_
 
-![Captura 2](src/assets/screenshots/login.png)
+![Captura 2](../../docs/screenshots/login.png)
 _Pagina de inicio de sesión_
 
 ## Instalación y Uso

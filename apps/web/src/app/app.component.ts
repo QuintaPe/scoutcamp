@@ -1,26 +1,24 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { RouterOutlet } from '@angular/router';
 import { NavBarComponent } from './shared/components/nav-bar/nav-bar.component';
 import { AuthService } from './auth/services/auth.service';
-import { NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ErrorService } from './core/services/errors.service';
 import environment from 'src/environments/environment';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  standalone: true,
-  imports: [
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
     NavBarComponent,
     RouterOutlet,
-    NgIf,
     NgClass,
-    MatIconModule,
-    TranslateModule,
-  ],
+    MatIconModule
+]
 })
 export class AppComponent implements OnInit {
   title = 'ScoutCamp';
@@ -31,7 +29,6 @@ export class AppComponent implements OnInit {
   protected errorService = inject(ErrorService);
 
   ngOnInit(): void {
-    this.translate.setDefaultLang('en');
     this.translate.use(
       this.authService.user?.lang || this.translate.getBrowserLang() || 'es'
     );

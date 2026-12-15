@@ -54,7 +54,7 @@
 
 | Inicio | Inicio de sesión |
 |:------:|:----------------:|
-| ![Inicio](apps/web/src/assets/screenshots/home.png) | ![Inicio de sesión](apps/web/src/assets/screenshots/login.png) |
+| ![Inicio](docs/screenshots/home.png) | ![Inicio de sesión](docs/screenshots/login.png) |
 
 </div>
 

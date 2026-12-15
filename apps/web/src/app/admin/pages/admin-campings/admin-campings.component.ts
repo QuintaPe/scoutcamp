@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CampingService } from '@app/camping/services/camping.service';
 import { ADMIN_ROUTES } from '@app/core/routes';
@@ -7,9 +7,11 @@ import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-admin-campings',
-  templateUrl: './admin-campings.component.html',
-  styleUrls: ['./admin-campings.component.scss']
+    selector: 'app-admin-campings',
+    templateUrl: './admin-campings.component.html',
+    styleUrls: ['./admin-campings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class AdminCampingsComponent {

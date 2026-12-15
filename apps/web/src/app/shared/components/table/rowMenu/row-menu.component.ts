@@ -1,16 +1,16 @@
-import { Component, ViewChild, ElementRef, Input, inject, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
+import { Component, ViewChild, ElementRef, Input, inject, ChangeDetectorRef, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
 import { Button } from '../table.interface';
-import { NgFor, NgIf } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
     selector: 'app-table-row-menu',
     templateUrl: './row-menu.component.html',
     styleUrls: ['./row-menu.component.scss'],
-    standalone: true,
-    imports: [MatIconModule, PortalModule, NgFor, NgIf]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatIconModule, PortalModule]
 })
 export class RowMenuComponent {
   @Input() buttons?: Button[] = [];

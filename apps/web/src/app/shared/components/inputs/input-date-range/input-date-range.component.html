@@ -1,5 +1,7 @@
 <div class="input-container input-container-daterange {{ this.class }}">
-  <mat-label *ngIf="preText">{{ preText }}</mat-label>
+  @if (preText) {
+    <mat-label>{{ preText }}</mat-label>
+  }
   <mat-date-range-input [rangePicker]="picker" [formGroup]="dateRange" (click)="openCalendar()">
     <input matStartDate formControlName="start" [placeholder]="'campsite.entryDate' | translate">
     <input matEndDate formControlName="end" [placeholder]="'campsite.exitDate' | translate">

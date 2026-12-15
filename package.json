@@ -19,9 +19,5 @@
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
-  },
-  "overrides": {
-    "rxjs": "7.8.1",
-    "@types/google.maps": "3.55.9"
   }
 }

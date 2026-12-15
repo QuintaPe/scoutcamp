@@ -1,6 +1,6 @@
-@import "_colors.scss";
-@import "_variables.scss";
-@import "_mixins.scss";
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'mixins' as *;
 
 .camping-view {
   padding: 0 !important;

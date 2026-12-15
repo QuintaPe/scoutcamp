@@ -1,4 +1,4 @@
-import { Component, Type, inject } from '@angular/core';
+import { Component, Type, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ConversationRowComponent } from './conversation-row/conversation-row.component';
@@ -8,9 +8,11 @@ import { DialogService } from '@app/shared/components/dialog/dialog.service';
 
 
 @Component({
-  selector: 'app-user-conversations',
-  templateUrl: './user-conversations.component.html',
-  styleUrls: ['./user-conversations.component.scss']
+    selector: 'app-user-conversations',
+    templateUrl: './user-conversations.component.html',
+    styleUrls: ['./user-conversations.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class UserConversationsComponent {

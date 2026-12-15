@@ -9,7 +9,7 @@ export class FileDragNDropDirective {
   //@Input() private allowed_extensions : Array<string> = ['png', 'jpg', 'bmp'];
   @Output() private filesChangeEmiter : EventEmitter<File> = new EventEmitter();
   //@Output() private filesInvalidEmiter : EventEmitter<File[]> = new EventEmitter();
-  @HostBinding('style') private style?: string
+  @HostBinding('style') protected style?: string
 
   constructor() { }
 

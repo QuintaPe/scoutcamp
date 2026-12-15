@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Input, Component, OnInit, Output, EventEmitter, inject } from '@angular/core';
+import { Input, Component, OnInit, Output, EventEmitter, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterModule } from '@angular/router';
 import { CampingService } from '@app/camping/services/camping.service';
@@ -7,22 +7,22 @@ import { MANAGER_ROUTES } from '@app/core/routes';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { SkeletonComponent } from '@app/shared/components/skeleton/skeleton.component';
 import { SvgIconComponent } from '@app/shared/components/svg-icon/svg-icon.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import environment from 'src/environments/environment';
 
 @Component({
-  selector: 'app-camping-row',
-  templateUrl: './camping-row.component.html',
-  styleUrls: ['./camping-row.component.scss'],
-  standalone: true,
-  imports: [
-    RouterModule,
-    CommonModule,
-    SvgIconComponent,
-    MatIconModule,
-    TranslateModule,
-    SkeletonComponent,
-  ]
+    selector: 'app-camping-row',
+    templateUrl: './camping-row.component.html',
+    styleUrls: ['./camping-row.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        RouterModule,
+        CommonModule,
+        SvgIconComponent,
+        MatIconModule,
+        TranslatePipe,
+        SkeletonComponent,
+    ]
 })
 export class CampingRowComponent implements OnInit{
   @Input() _id = '';

@@ -1,6 +1,6 @@
-@import "_colors";
-@import "_variables";
-@import "_breakpoints";
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
 
 .camping-row {
   display: flex;

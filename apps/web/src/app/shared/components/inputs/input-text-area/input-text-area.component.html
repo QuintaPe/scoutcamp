@@ -5,38 +5,46 @@
     filled: control?.value || value,
     disabled: isDisabled,
   }"
->
-  <div *ngIf="icon" class="icon">
-    <mat-icon>{{ icon }}</mat-icon>
-  </div>
+  >
+  @if (icon) {
+    <div class="icon">
+      <mat-icon>{{ icon }}</mat-icon>
+    </div>
+  }
 
-  <textarea
-    *ngIf="control"
-    [id]="preText"
-    class="input"
-    [style.min-height.px]="minHeight"
-    [placeholder]="placeholder"
-    [formControl]="control"
-    autocomplete="off"
-  ></textarea>
+  @if (control) {
+    <textarea
+      [id]="preText"
+      class="input"
+      [style.min-height.px]="minHeight"
+      [placeholder]="placeholder"
+      [formControl]="control"
+      autocomplete="off"
+    ></textarea>
+  }
 
-  <textarea
-    *ngIf="!control"
-    [id]="preText"
-    class="input"
-    [style.min-height.px]="minHeight"
-    [placeholder]="placeholder"
-    [disabled]="isDisabled"
-    [(ngModel)]="value"
-    (ngModelChange)="emitEvent()"
-    autocomplete="off"
-  ></textarea>
+  @if (!control) {
+    <textarea
+      [id]="preText"
+      class="input"
+      [style.min-height.px]="minHeight"
+      [placeholder]="placeholder"
+      [disabled]="isDisabled"
+      [(ngModel)]="value"
+      (ngModelChange)="emitEvent()"
+      autocomplete="off"
+    ></textarea>
+  }
 
   <label class="label" [for]="preText" [ngClass]="{ 'icon-label': icon }">
     {{ preText }}
-    <span *ngIf="isRequired" class="is_required">*</span>
+    @if (isRequired) {
+      <span class="is_required">*</span>
+    }
   </label>
 
-  <app-skeleton *ngIf="loading" class="input-loader" height="100%">
-  </app-skeleton>
+  @if (loading) {
+    <app-skeleton class="input-loader" height="100%">
+    </app-skeleton>
+  }
 </div>

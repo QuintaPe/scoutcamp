@@ -3,6 +3,7 @@ import {
   Input,
   OnInit,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Camping } from '@models/camping';
 import { Router } from '@angular/router';
@@ -15,9 +16,11 @@ import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-camping-booking',
-  templateUrl: './camping-booking.component.html',
-  styleUrls: ['./camping-booking.component.scss'],
+    selector: 'app-camping-booking',
+    templateUrl: './camping-booking.component.html',
+    styleUrls: ['./camping-booking.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CampingBookingComponent implements OnInit {
   @Input() id: string = '';

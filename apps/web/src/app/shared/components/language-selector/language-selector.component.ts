@@ -1,19 +1,19 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { NgClass, NgIf, NgFor } from '@angular/common';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-language-selector',
     templateUrl: './language-selector.component.html',
     styleUrls: ['./language-selector.component.scss'],
-    standalone: true,
-    imports: [NgClass, NgIf, NgFor]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NgClass]
 })
 
 export class LanguageSelectorComponent implements OnInit {
   showOptions = false;
   lang: string = ''
-  langs: string[] = [];
+  langs: readonly string[] = [];
   timeoutRef: any;
 
   protected translate = inject(TranslateService);

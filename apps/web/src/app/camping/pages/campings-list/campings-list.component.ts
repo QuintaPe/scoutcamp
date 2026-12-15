@@ -6,6 +6,7 @@ import {
   ViewEncapsulation,
   Type,
   HostListener,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CampingService } from '@app/camping/services/camping.service';
 import { CAMPINGS_ROUTES } from '@app/core/routes';
@@ -13,10 +14,12 @@ import { Camping } from '@models/camping';
 import { CampingRowComponent } from '../../components/camping-row/camping-row.component';
 
 @Component({
-  selector: 'app-campings-list',
-  templateUrl: './campings-list.component.html',
-  styleUrls: ['./campings-list.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-campings-list',
+    templateUrl: './campings-list.component.html',
+    styleUrls: ['./campings-list.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CampingsListComponent {
   @Input() lat: string = '';
@@ -36,7 +39,7 @@ export class CampingsListComponent {
   private campingService = inject(CampingService);
   private _location = inject(Location);
 
-  @HostListener('window:popstate', ['$event'])
+  @HostListener('window:popstate')
   onPopState() {
     this.forceFetch += 1;
   }

@@ -6,7 +6,7 @@
     {{ this.class }}
     input-container
   "
->
+  >
   <ng-container>
     <div class="icon">
       <mat-icon>{{ this.icon }}</mat-icon>
@@ -21,16 +21,20 @@
       [(ngModel)]="value"
       (ngModelChange)="this.emitEvent()"
       autocomplete="off"
-    />
+      />
   </ng-container>
 
   <label class="label {{ this.icon ? 'icon-label' : '' }} " [for]="preText">
     {{ preText }}
-    <span *ngIf="isRequired" class="is_required">*</span>
+    @if (isRequired) {
+      <span class="is_required">*</span>
+    }
   </label>
 
-  <app-skeleton *ngIf="loading"
-    class="input-loader"
-    height="100%"
-  />
+  @if (loading) {
+    <app-skeleton
+      class="input-loader"
+      height="100%"
+      />
+  }
 </div>

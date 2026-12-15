@@ -1,11 +1,13 @@
-import { AfterViewInit, Component, ElementRef, Input, ViewChild, OnDestroy, inject, ChangeDetectorRef } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { GoogleMap } from '@angular/google-maps';
 import {  FormGroup } from '@angular/forms';
 
 @Component({
-  selector: 'app-create-camping-location',
-  templateUrl: './create-camping-location.component.html',
-  styleUrls: ['../../create-camping.component.scss']
+    selector: 'app-create-camping-location',
+    templateUrl: './create-camping-location.component.html',
+    styleUrls: ['../../create-camping.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy {

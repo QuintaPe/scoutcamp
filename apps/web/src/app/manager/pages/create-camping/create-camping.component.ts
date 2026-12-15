@@ -1,4 +1,4 @@
-import { inject, Input, Component, OnInit } from '@angular/core';
+import { inject, Input, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { Camping } from '@models/camping';
@@ -10,9 +10,11 @@ import { ErrorService } from '@app/core/services/errors.service';
 import { CampingLodging } from '@app/core/models/campingLodging';
 
 @Component({
-  selector: 'app-create-camping',
-  templateUrl: './create-camping.component.html',
-  styleUrls: ['./create-camping.component.scss']
+    selector: 'app-create-camping',
+    templateUrl: './create-camping.component.html',
+    styleUrls: ['./create-camping.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class CreateCampingComponent implements OnInit {

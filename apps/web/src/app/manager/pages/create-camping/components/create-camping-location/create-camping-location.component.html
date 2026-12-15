@@ -6,57 +6,58 @@
   width="100%"
   [options]="mapConfigurations"
   [center]="center"
->
-  <map-marker
-    *ngIf="this.formGroup.get('coords').value.coordinates.length"
-    [position]="latLang"
-    [options]="{ draggable: false }"
-  />
+  >
+  @if (this.formGroup.get('coords').value.coordinates.length) {
+    <map-marker
+      [position]="latLang"
+      [options]="{ draggable: false }"
+      />
+  }
 </google-map>
 
 <div class="row mt-4">
   <div class="col-12 col-sm-9 mb-4">
     <app-input-text
       [preText]="'campsite.street' | translate"
-      [control]="formGroup?.controls?.['street']"
+      [control]="$safeNavigationMigration(formGroup?.controls?.['street'])"
       [isDisabled]="true"
-    />
+      />
   </div>
   <div class="col-12 col-sm-3 mb-4">
     <app-input-text
       [preText]="'campsite.number' | translate"
-      [control]="formGroup?.controls?.['streetNumber']"
-    />
+      [control]="$safeNavigationMigration(formGroup?.controls?.['streetNumber'])"
+      />
   </div>
 </div>
 <div class="row">
   <div class="col-12 col-sm-6 mb-4">
     <app-input-text
       [preText]="'campsite.locality' | translate"
-      [control]="formGroup?.controls?.['locality']"
+      [control]="$safeNavigationMigration(formGroup?.controls?.['locality'])"
       [isDisabled]="true"
-    />
+      />
   </div>
   <div class="col-12 col-sm-6 mb-4">
     <app-input-text
       [preText]="'campsite.postalCode' | translate"
-      [control]="formGroup?.controls?.['postalCode']"
-    />
+      [control]="$safeNavigationMigration(formGroup?.controls?.['postalCode'])"
+      />
   </div>
 </div>
 <div class="row">
   <div class="col-12 col-sm-6 mb-4">
     <app-input-text
       [preText]="'campsite.country' | translate"
-      [control]="formGroup?.controls?.['country']"
+      [control]="$safeNavigationMigration(formGroup?.controls?.['country'])"
       [isDisabled]="true"
-    />
+      />
   </div>
   <div class="col-12 col-sm-6 mb-4">
     <app-input-text
       [preText]="'campsite.city' | translate"
-      [control]="formGroup?.controls?.['city']"
+      [control]="$safeNavigationMigration(formGroup?.controls?.['city'])"
       [isDisabled]="true"
-    />
+      />
   </div>
 </div>

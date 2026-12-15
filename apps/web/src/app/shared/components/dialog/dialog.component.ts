@@ -1,17 +1,17 @@
-import { Inject } from '@angular/core';
+import { Inject, ChangeDetectionStrategy } from '@angular/core';
 import { Component } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '../button/button.component';
-import { NgIf } from '@angular/common';
+
 import { LoaderComponent } from '../loader/loader.component';
 
 @Component({
     selector: 'app-dialog',
     templateUrl: 'dialog.component.html',
     styleUrls: ['dialog.component.scss'],
-    standalone: true,
-    imports: [ButtonComponent, TranslateModule, NgIf, LoaderComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ButtonComponent, TranslatePipe, LoaderComponent]
 })
 
 export class DialogComponent {

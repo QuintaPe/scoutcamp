@@ -10,12 +10,12 @@
 <ng-template #popupInfoTemplate>
   <div class="d-flex align-items-center mb-3">
     <app-avatar
-      [title]="getFullName(actualBooking?.user?.attributes)"
-      [src]="actualBooking?.user?.attributes?.avatar?._id"
+      [title]="getFullName($safeNavigationMigration(actualBooking?.user?.attributes))"
+      [src]="$safeNavigationMigration(actualBooking?.user?.attributes?.avatar?._id)"
       [size]="40"
       class="me-2"
     />
-    <div class="fw-b">{{ getFullName(actualBooking?.user?.attributes) }}</div>
+    <div class="fw-b">{{ getFullName($safeNavigationMigration(actualBooking?.user?.attributes)) }}</div>
   </div>
 
   <app-camping-row

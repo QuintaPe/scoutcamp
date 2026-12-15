@@ -1,19 +1,19 @@
 import { CdkDragDrop, moveItemInArray, CdkDropList, CdkDrag } from '@angular/cdk/drag-drop';
-import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DocumentService } from '@core/services/document.service';
-import { TranslateService, TranslateModule } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import environment from 'src/environments/environment';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
 import { MatIconModule } from '@angular/material/icon';
 import { FileDragNDropDirective } from './file-drag-drop.directive';
-import { NgClass, NgIf, NgFor } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-input-file-zone',
     templateUrl: './input-file-zone.component.html',
     styleUrls: ['./input-file-zone.component.scss'],
-    standalone: true,
-    imports: [NgClass, FileDragNDropDirective, NgIf, CdkDropList, NgFor, CdkDrag, MatIconModule, SkeletonComponent, TranslateModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NgClass, FileDragNDropDirective, CdkDropList, CdkDrag, MatIconModule, SkeletonComponent, TranslatePipe]
 })
 
 export class InputFileZoneComponent{

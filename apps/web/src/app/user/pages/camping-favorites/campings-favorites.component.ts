@@ -4,16 +4,19 @@ import {
   inject,
   ViewEncapsulation,
   Type,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CampingService } from '@app/camping/services/camping.service';
 import { Camping } from '@models/camping';
 import { CampingRowComponent } from '../../../camping/components/camping-row/camping-row.component';
 
 @Component({
-  selector: 'app-campings-favorites',
-  templateUrl: './campings-favorites.component.html',
-  styleUrls: ['./campings-favorites.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-campings-favorites',
+    templateUrl: './campings-favorites.component.html',
+    styleUrls: ['./campings-favorites.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CampingsFavoritesComponent {
   @Input() lat: string = '';

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, TemplateRef, ViewChild, inject } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { daysBetweenDates, formatDate, formatNumber, getFullName } from '@utils/functions';
 import { CampingService } from '@app/camping/services/camping.service';
@@ -10,9 +10,11 @@ import { Router } from '@angular/router';
 import { MANAGER_ROUTES } from '@app/core/routes';
 
 @Component({
-  selector: 'app-camping-management-table',
-  templateUrl: './camping-management-table.component.html',
-  styleUrls: ['./camping-management-table.component.scss']
+    selector: 'app-camping-management-table',
+    templateUrl: './camping-management-table.component.html',
+    styleUrls: ['./camping-management-table.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CampingManagementTableComponent implements OnInit {
   @Input() id: string = '';

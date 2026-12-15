@@ -1,17 +1,20 @@
 <div #menuBtn>
   <mat-icon (click)="showDropdown($event)" style="cursor: pointer">more_vert</mat-icon>
-  <ng-template cdk-portal #overlayTemplate="cdkPortal">
+  <ng-template cdkPortal #overlayTemplate="cdkPortal">
     <div class="row-menu">
-      <div *ngFor="let button of buttons; let i = index">
-        <div
-          class="row-menu-item"
-          (click)="handleClick(button)"
-          *ngIf="!isButtonHidden(button)"
-        >
-          <span class="material-icons-outlined">{{ button.icon }}</span>
-          {{ getButtonText(button) }}
+      @for (button of buttons; track button; let i = $index) {
+        <div>
+          @if (!isButtonHidden(button)) {
+            <div
+              class="row-menu-item"
+              (click)="handleClick(button)"
+              >
+              <span class="material-icons-outlined">{{ button.icon }}</span>
+              {{ getButtonText(button) }}
+            </div>
+          }
         </div>
-      </div>
+      }
     </div>
   </ng-template>
 </div>

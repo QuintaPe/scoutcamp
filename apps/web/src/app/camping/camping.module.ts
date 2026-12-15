@@ -5,8 +5,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { GoogleMapsModule } from '@angular/google-maps';
-import { TranslateModule } from '@ngx-translate/core';
-import { GalleryModule } from 'ng-gallery';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ImageViewerComponent } from '@shared/components/image-viewer/image-viewer.component';
 
 // Shared
 import { TableComponent } from '@shared/components/table/table.component';
@@ -54,12 +54,12 @@ import { CampingRoutingModule } from './camping-routing.module';
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     OverlayModule,
     MatIconModule,
     GoogleMapsModule,
     MatDialogModule,
-    GalleryModule,
+    ImageViewerComponent,
     NgOptimizedImage,
     TruncatePipe,
 

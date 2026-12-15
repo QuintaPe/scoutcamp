@@ -1,11 +1,13 @@
-import { Component, Input, OnInit, Type, inject } from '@angular/core';
+import { Component, Input, OnInit, Type, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ConversationRowComponent } from '@app/user/pages/user-conversations/conversation-row/conversation-row.component';
 
 @Component({
-  selector: 'app-camping-conversations',
-  templateUrl: './camping-conversations.component.html',
-  styleUrls: ['./camping-conversations.component.scss']
+    selector: 'app-camping-conversations',
+    templateUrl: './camping-conversations.component.html',
+    styleUrls: ['./camping-conversations.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class CampingConversationsComponent implements OnInit {

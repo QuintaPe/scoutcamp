@@ -1,25 +1,25 @@
-import { Component, inject, Input, Output, EventEmitter } from '@angular/core';
+import { Component, inject, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { InputSelectComponent } from '../inputs/input-select/input-select.component';
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
 import { InputAvatarComponent } from '../inputs/input-avatar/input-avatar.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { User } from '@app/core/models/user';
 import { UserService } from '@app/user/services/user.service';
 import { AuthService } from '@app/auth/services/auth.service';
 
 @Component({
-  selector: 'app-profile',
-  templateUrl: 'profile.component.html',
-  styleUrls: ['profile.component.scss'],
-  standalone: true,
-  imports: [
-    InputAvatarComponent,
-    InputTextComponent,
-    InputSelectComponent,
-    ButtonComponent,
-    TranslateModule,
-  ],
+    selector: 'app-profile',
+    templateUrl: 'profile.component.html',
+    styleUrls: ['profile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        InputAvatarComponent,
+        InputTextComponent,
+        InputSelectComponent,
+        ButtonComponent,
+        TranslatePipe,
+    ]
 })
 
 export class ProfileComponent {

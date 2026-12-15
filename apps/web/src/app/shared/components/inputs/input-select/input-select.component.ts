@@ -1,10 +1,11 @@
 import {
   Component, Input, Output,
-  ElementRef, EventEmitter, ViewChild, HostListener
+  ElementRef, EventEmitter, ViewChild, HostListener,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
-import { NgIf, NgFor } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
 
@@ -16,8 +17,8 @@ interface Option {
     selector: 'app-input-select',
     templateUrl: './input-select.component.html',
     styleUrls: ['../inputs.component.scss'],
-    standalone: true,
-    imports: [NgIf, NgFor, PortalModule, SkeletonComponent, MatIconModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [PortalModule, SkeletonComponent, MatIconModule]
 })
 export class InputSelectComponent {
   @Input() class: string = '';

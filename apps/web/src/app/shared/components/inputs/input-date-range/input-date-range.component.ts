@@ -1,16 +1,20 @@
-import { Component, Input, Output, EventEmitter, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ViewEncapsulation, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatDateRangePicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import moment from 'moment';
+// Locales de moment para los idiomas de la app (en viene incluido).
 import 'moment/locale/es';
-import { CommonModule } from '@angular/common';
+import 'moment/locale/fr';
+import 'moment/locale/de';
+
 
 const MY_FORMAT = {
   display: {
@@ -22,22 +26,21 @@ const MY_FORMAT = {
 };
 
 @Component({
-  selector: 'app-input-date-range',
-  templateUrl: './input-date-range.component.html',
-  styleUrls: ['./input-date-range.component.scss'],
-  standalone: true,
-  imports: [
-    TranslateModule,
+    selector: 'app-input-date-range',
+    templateUrl: './input-date-range.component.html',
+    styleUrls: ['./input-date-range.component.scss'],
+    imports: [
+    TranslatePipe,
     ReactiveFormsModule,
     MatDatepickerModule,
     MatFormFieldModule,
-    MatMomentDateModule,
-    CommonModule,
-  ],
-  encapsulation: ViewEncapsulation.None,
-  providers: [
-    { provide: MAT_DATE_FORMATS, useValue: MY_FORMAT }
-  ]
+    MatMomentDateModule
+],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    providers: [
+        { provide: MAT_DATE_FORMATS, useValue: MY_FORMAT }
+    ]
 })
 export class InputDateRangeComponent {
   @Input() class: string = '';
@@ -57,6 +60,10 @@ export class InputDateRangeComponent {
   ) {
     const lang = authService.user?.lang || translate.getBrowserLang() || 'es';
     dateAdapter.setLocale(lang);
+    // El calendario sigue al idioma elegido en el selector.
+    translate.onLangChange
+      .pipe(takeUntilDestroyed())
+      .subscribe(({ lang }) => dateAdapter.setLocale(lang));
   }
 
   ngOnInit(): void {

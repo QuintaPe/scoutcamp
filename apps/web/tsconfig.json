@@ -1,19 +1,43 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "paths": {
-      "@app/*":     [ "src/app/*" ],
-      "@assets/*":  [ "src/assets/*" ],
-      "@guards/*":  [ "src/app/core/guards/*" ],
-      "@models/*":  [ "src/app/core/models/*" ],
-      "@utils/*":   [ "src/utils/*" ],
-      "@shared/*":  [ "src/app/shared/*" ],
-      "@core/*":    [ "src/app/core/*" ],
-      "@auth/*":    [ "src/app/auth/*" ],
-      "@user/*":    [ "src/app/user/*" ],
-      "@camping/*": [ "src/app/camping/*" ],
-      "@campingManagement/*": [ "src/app/camping/*" ],
+      "src/*": [
+        "./src/*"
+      ],
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@assets/*": [
+        "./src/assets/*"
+      ],
+      "@guards/*": [
+        "./src/app/core/guards/*"
+      ],
+      "@models/*": [
+        "./src/app/core/models/*"
+      ],
+      "@utils/*": [
+        "./src/utils/*"
+      ],
+      "@shared/*": [
+        "./src/app/shared/*"
+      ],
+      "@core/*": [
+        "./src/app/core/*"
+      ],
+      "@auth/*": [
+        "./src/app/auth/*"
+      ],
+      "@user/*": [
+        "./src/app/user/*"
+      ],
+      "@camping/*": [
+        "./src/app/camping/*"
+      ],
+      "@campingManagement/*": [
+        "./src/app/camping/*"
+      ]
     },
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
@@ -27,7 +51,7 @@
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
@@ -35,9 +59,7 @@
     "lib": [
       "ES2022",
       "dom"
-    ],
-    "types": ["node"],
-  },
+    ]},
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,

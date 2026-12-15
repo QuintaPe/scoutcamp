@@ -2,10 +2,9 @@ import { Storage } from '@google-cloud/storage';
 import Document from '../models/document.js';
 const documentController = {};
 
-const storage = new Storage({
-  projectId: 'scoutcamp-409617',
-  keyFilename: 'googleCloudKey.json',
-});
+// Las credenciales se leen de GOOGLE_APPLICATION_CREDENTIALS (ruta al JSON
+// de la cuenta de servicio); keyFilename está obsoleto desde la v9.
+const storage = new Storage({ projectId: 'scoutcamp-409617' });
 
 const bucket = storage.bucket('scoutcamp_bucket');
 

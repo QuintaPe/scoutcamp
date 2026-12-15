@@ -4,16 +4,19 @@ import {
   OnInit,
   inject,
   ViewEncapsulation,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CampingService } from '@app/camping/services/camping.service';
 import { Camping } from '@models/camping';
 import environment from 'src/environments/environment';
 
 @Component({
-  selector: 'app-camping-view',
-  templateUrl: './camping-view.component.html',
-  styleUrls: ['./camping-view.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-camping-view',
+    templateUrl: './camping-view.component.html',
+    styleUrls: ['./camping-view.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CampingViewComponent implements OnInit {
   @Input() id: string = ''

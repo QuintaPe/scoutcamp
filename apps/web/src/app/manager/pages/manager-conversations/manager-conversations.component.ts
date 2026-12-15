@@ -1,4 +1,4 @@
-import { Component, Type, inject } from '@angular/core';
+import { Component, Type, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ConversationRowComponent } from '@app/user/pages/user-conversations/conversation-row/conversation-row.component';
@@ -7,9 +7,11 @@ import { AuthService } from '@app/auth/services/auth.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 
 @Component({
-  selector: 'app-manager-conversations',
-  templateUrl: './manager-conversations.component.html',
-  styleUrls: ['./manager-conversations.component.scss']
+    selector: 'app-manager-conversations',
+    templateUrl: './manager-conversations.component.html',
+    styleUrls: ['./manager-conversations.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class ManagerConversationsComponent {

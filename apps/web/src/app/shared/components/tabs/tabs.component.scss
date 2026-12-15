@@ -1,7 +1,7 @@
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'mixins' as *;
 
-@import '_colors.scss';
-@import '_variables.scss';
-@import "_mixins";
 
 .tabs {
   display: flex;
