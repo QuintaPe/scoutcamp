@@ -1,0 +1,27 @@
+{
+  "name": "scoutcamp",
+  "private": true,
+  "description": "ScoutCamp — sistema de gestión de reservas en centros scouts",
+  "packageManager": "npm@11.19.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @scoutcamp/api",
+    "dev:web": "npm run start -w @scoutcamp/web",
+    "build": "npm run build --workspaces --if-present",
+    "check": "npm run check -w @scoutcamp/api && npm run build -w @scoutcamp/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "overrides": {
+    "rxjs": "7.8.1",
+    "@types/google.maps": "3.55.9"
+  }
+}
