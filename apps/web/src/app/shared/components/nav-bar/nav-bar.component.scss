@@ -1,6 +1,6 @@
-@import "_variables";
-@import "_colors";
-@import "_breakpoints";
+@use 'variables' as *;
+@use 'colors' as *;
+@use 'breakpoints' as *;
 
 .nav-bar {
   display: flex;

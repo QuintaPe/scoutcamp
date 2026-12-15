@@ -1,4 +1,4 @@
-@import "_breakpoints";
+@use 'breakpoints' as *;
 
 .home {
   display: flex;

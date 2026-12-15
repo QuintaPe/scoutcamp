@@ -1,4 +1,4 @@
-@import '_colors.scss';
+@use 'colors' as *;
 
 .camping-booking {
   padding: 25px;

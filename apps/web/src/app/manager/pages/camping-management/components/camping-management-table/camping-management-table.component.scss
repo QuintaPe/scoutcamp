@@ -1,5 +1,5 @@
-@import "_mixins";
-@import "_variables.scss";
+@use 'mixins' as *;
+@use 'variables' as *;
 
 .booking-info,
 .user-info {

@@ -1,5 +1,5 @@
-@import '_colors.scss';
-@import '_variables.scss';
+@use 'colors' as *;
+@use 'variables' as *;
 
 .skeleton-box {
   display: block;

@@ -1,7 +1,7 @@
-@import "_colors";
-@import "_variables";
-@import "_breakpoints";
-@import "_mixins";
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
+@use 'mixins' as *;
 
 .create-camping {
   position: relative;

@@ -1,6 +1,6 @@
-@import '_colors.scss';
-@import '_variables.scss';
-@import '_breakpoints.scss';
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
 
 .reviews {
   display: flex;

@@ -1,5 +1,5 @@
-@import "_breakpoints";
-@import "_colors";
+@use 'breakpoints' as *;
+@use 'colors' as *;
 
 .camping-searcher {
   display: flex;

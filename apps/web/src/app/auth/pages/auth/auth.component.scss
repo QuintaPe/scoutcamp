@@ -1,4 +1,4 @@
-@import "_breakpoints";
+@use 'breakpoints' as *;
 
 .auth-page {
   display: flex;

@@ -1,4 +1,4 @@
-@import "_colors.scss";
+@use 'colors' as *;
 
 h1 {
   font-size: 47px;

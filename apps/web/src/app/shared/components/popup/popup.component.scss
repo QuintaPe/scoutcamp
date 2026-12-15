@@ -1,7 +1,7 @@
-@import '_colors.scss';
-@import '_variables.scss';
-@import '_breakpoints.scss';
-@import "_mixins";
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
+@use 'mixins' as *;
 
   .popup-container{
     overflow: hidden;

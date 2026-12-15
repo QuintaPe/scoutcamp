@@ -1,5 +1,5 @@
-@import "_colors";
-@import "_variables";
+@use 'colors' as *;
+@use 'variables' as *;
 
 @keyframes loader-1 {
   0% { transform: rotate(0deg) }

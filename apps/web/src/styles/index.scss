@@ -1,8 +1,8 @@
-@import './normalize.scss';
-@import './_fonts';
-@import './loader.scss';
-@import './_breakpoints.scss';
-@import './_colors.scss';
+@use 'normalize';
+@use 'fonts';
+@use 'loader';
+@use 'breakpoints' as *;
+@use 'colors' as *;
 @import "@angular/material/prebuilt-themes/indigo-pink.css";
 @import "bootstrap/dist/css/bootstrap.css";
 

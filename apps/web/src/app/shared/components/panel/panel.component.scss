@@ -1,5 +1,5 @@
-@import "_colors";
-@import "_breakpoints";
+@use 'colors' as *;
+@use 'breakpoints' as *;
 
 .panel{
   width: 100%;

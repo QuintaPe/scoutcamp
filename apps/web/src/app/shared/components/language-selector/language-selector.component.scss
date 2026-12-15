@@ -1,4 +1,4 @@
-@import '_breakpoints';
+@use 'breakpoints' as *;
 
 .language-selector {
   margin-right: 15px;

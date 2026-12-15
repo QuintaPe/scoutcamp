@@ -1,5 +1,5 @@
-@import "_colors";
-@import "_variables";
+@use 'colors' as *;
+@use 'variables' as *;
 
 .input_filezone {
     display: flex;
