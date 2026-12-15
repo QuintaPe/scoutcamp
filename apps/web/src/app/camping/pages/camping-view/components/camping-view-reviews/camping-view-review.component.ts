@@ -5,6 +5,7 @@ import {
   TemplateRef,
   Input,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
@@ -15,6 +16,7 @@ import { CampingService } from '@app/camping/services/camping.service';
     selector: 'app-camping-view-review',
     templateUrl: './camping-view-review.component.html',
     styleUrls: ['./camping-view-review.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CampingViewReviewsComponent implements OnInit {

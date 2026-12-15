@@ -13,7 +13,7 @@
     }
     @if (loading) {
       <div>
-        @for (row of [].constructor(paginator?.pageSize || pageSize); track row; let i = $index) {
+        @for (row of [].constructor(paginator?.pageSize || pageSize); track $index; let i = $index) {
           <ng-template
             [ngComponentOutlet]="rowComponent"
             [ndcDynamicInputs]="{ _id: i, loading: true }"
@@ -83,7 +83,7 @@
           } @else {
             @for (
               row of [].constructor(paginator?.pageSize || pageSize || 5); track
-              row; let i = $index) {
+              $index; let i = $index) {
               <tr
                 >
                 @for (column of columns; track column) {

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ViewEncapsulation, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { ReactiveFormsModule } from '@angular/forms';
@@ -9,7 +9,10 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import moment from 'moment';
+// Locales de moment para los idiomas de la app (en viene incluido).
 import 'moment/locale/es';
+import 'moment/locale/fr';
+import 'moment/locale/de';
 
 
 const MY_FORMAT = {
@@ -33,6 +36,7 @@ const MY_FORMAT = {
     MatMomentDateModule
 ],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [
         { provide: MAT_DATE_FORMATS, useValue: MY_FORMAT }
     ]

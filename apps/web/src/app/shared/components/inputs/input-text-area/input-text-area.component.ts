@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
@@ -8,6 +8,7 @@ import { NgClass } from '@angular/common';
     selector: 'app-input-text-area',
     templateUrl: './input-text-area.component.html',
     styleUrls: ['./input-text-area.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgClass, SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
 })
 

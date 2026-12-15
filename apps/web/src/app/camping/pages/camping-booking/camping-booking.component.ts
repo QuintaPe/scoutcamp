@@ -3,6 +3,7 @@ import {
   Input,
   OnInit,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Camping } from '@models/camping';
 import { Router } from '@angular/router';
@@ -18,6 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
     selector: 'app-camping-booking',
     templateUrl: './camping-booking.component.html',
     styleUrls: ['./camping-booking.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CampingBookingComponent implements OnInit {

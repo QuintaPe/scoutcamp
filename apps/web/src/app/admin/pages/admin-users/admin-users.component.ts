@@ -1,4 +1,4 @@
-import { Component, inject, ViewChild, TemplateRef, OnInit } from '@angular/core';
+import { Component, inject, ViewChild, TemplateRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { User } from '@app/core/models/user';
@@ -13,6 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
     selector: 'app-admin-users',
     templateUrl: './admin-users.component.html',
     styleUrls: ['./admin-users.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

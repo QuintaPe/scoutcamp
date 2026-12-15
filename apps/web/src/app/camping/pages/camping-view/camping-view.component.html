@@ -9,7 +9,7 @@
       [style.background-size]="'cover'"
       [style.background-image]="'
       linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0.6)), \
-      url(' + getImageUrl(camping?.images?.[0]) + ') \
+      url(' + getImageUrl($safeNavigationMigration(camping?.images?.[0])) + ') \
     '"
       >
       <div class="camping-header--wrapper">
@@ -49,8 +49,8 @@
     </section>
     <app-camping-view-gallery [images]="camping?.images || []" />
     <app-camping-view-location
-      [name]="camping?.name"
-      [location]="camping?.location"
+      [name]="$safeNavigationMigration(camping?.name)"
+      [location]="$safeNavigationMigration(camping?.location)"
       />
     <div class="camping-info">
       <div class="card" [ngClass]="{ 'expanded': expanded === 'rules' }" (click)="toggleCard('rules')">
@@ -81,7 +81,7 @@
         </div>
       </div>
     </div>
-    <app-camping-view-review [camping]="camping?._id" />
+    <app-camping-view-review [camping]="$safeNavigationMigration(camping?._id)" />
     <app-camping-view-booking
       [camping]="camping?._id || ''"
       [entryDate]="entryDate"

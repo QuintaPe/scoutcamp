@@ -6,6 +6,7 @@ import {
   ViewEncapsulation,
   Type,
   HostListener,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CampingService } from '@app/camping/services/camping.service';
 import { CAMPINGS_ROUTES } from '@app/core/routes';
@@ -17,6 +18,7 @@ import { CampingRowComponent } from '../../components/camping-row/camping-row.co
     templateUrl: './campings-list.component.html',
     styleUrls: ['./campings-list.component.scss'],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CampingsListComponent {

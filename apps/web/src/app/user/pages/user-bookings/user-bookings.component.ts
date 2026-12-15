@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ViewChild, TemplateRef } from '@angular/core';
+import { Component, OnInit, inject, ViewChild, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
@@ -16,6 +16,7 @@ import { daysBetweenDates, formatDate, formatNumber } from '@utils/functions';
     selector: 'app-user-bookings',
     templateUrl: './user-bookings.component.html',
     styleUrls: ['./user-bookings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

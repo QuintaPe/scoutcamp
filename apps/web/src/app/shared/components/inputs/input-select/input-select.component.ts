@@ -1,6 +1,7 @@
 import {
   Component, Input, Output,
-  ElementRef, EventEmitter, ViewChild, HostListener
+  ElementRef, EventEmitter, ViewChild, HostListener,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
@@ -16,6 +17,7 @@ interface Option {
     selector: 'app-input-select',
     templateUrl: './input-select.component.html',
     styleUrls: ['../inputs.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PortalModule, SkeletonComponent, MatIconModule]
 })
 export class InputSelectComponent {

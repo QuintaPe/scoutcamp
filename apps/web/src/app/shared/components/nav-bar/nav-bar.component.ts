@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
@@ -15,6 +15,7 @@ import { MatIcon, MatIconModule } from '@angular/material/icon';
     selector: 'app-nav-bar',
     templateUrl: './nav-bar.component.html',
     styleUrls: ['./nav-bar.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     ButtonComponent,
     AvatarComponent,

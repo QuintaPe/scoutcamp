@@ -1,4 +1,4 @@
-import { Inject } from '@angular/core';
+import { Inject, ChangeDetectionStrategy } from '@angular/core';
 import { Component } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
@@ -10,6 +10,7 @@ import { LoaderComponent } from '../loader/loader.component';
     selector: 'app-dialog',
     templateUrl: 'dialog.component.html',
     styleUrls: ['dialog.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ButtonComponent, TranslateModule, LoaderComponent]
 })
 

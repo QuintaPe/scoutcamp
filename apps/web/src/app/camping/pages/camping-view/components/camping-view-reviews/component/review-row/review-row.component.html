@@ -1,12 +1,12 @@
 <div class="reviews">
-  @for (review of reviewsArray; track review) {
+  @for (review of reviewsArray; track $index) {
     <div class="review">
       <div class="review-user">
         <app-avatar
-          [title]="review?.user?.attributes?.firstname + ' ' + review?.user?.attributes?.lastname"
+          [title]="$safeNavigationMigration(review?.user?.attributes?.firstname) + ' ' + $safeNavigationMigration(review?.user?.attributes?.lastname)"
           [size]="40"
-          [src]="review?.user?.attributes?.avatar?._id"
-          [loading]="review?.loading"
+          [src]="$safeNavigationMigration(review?.user?.attributes?.avatar?._id)"
+          [loading]="$safeNavigationMigration(review?.loading)"
           />
         <div class="d-flex flex-column ms-3">
           @if (!review?.loading) {
@@ -14,7 +14,7 @@
               {{ review?.user?.attributes?.firstname + " " + review?.user?.attributes?.lastname }}
             </div>
             <app-input-stars
-              [value]="review?.review?.rating"
+              [value]="$safeNavigationMigration(review?.review?.rating)"
               [disabled]="true"
               [size]="15"
               />

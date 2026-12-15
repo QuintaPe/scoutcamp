@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, inject } from '@angular/core';
+import { Component, OnInit, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -8,6 +8,7 @@ import { formatDate, getFullName } from '@utils/functions';
     selector: 'app-user-conversation',
     templateUrl: './user-conversation.component.html',
     styleUrls: ['./user-conversation.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

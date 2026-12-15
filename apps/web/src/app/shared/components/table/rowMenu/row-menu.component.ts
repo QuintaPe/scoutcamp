@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, Input, inject, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
+import { Component, ViewChild, ElementRef, Input, inject, ChangeDetectorRef, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
 import { Button } from '../table.interface';
@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
     selector: 'app-table-row-menu',
     templateUrl: './row-menu.component.html',
     styleUrls: ['./row-menu.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, PortalModule]
 })
 export class RowMenuComponent {

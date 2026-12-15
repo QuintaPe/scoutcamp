@@ -77,14 +77,14 @@
 
 <ng-template #popupRatingTemplate>
   <div class="mb-1">{{ "campsite.rating" | translate }}</div>
-  <app-input-stars [(value)]="rating" [disabled]="actualBooking?.relation?.review"
+  <app-input-stars [(value)]="rating" [disabled]="$safeNavigationMigration(actualBooking?.relation?.review)"
     />
   <hr>
     <app-input-text-area
       [preText]="'campsite.review' | translate"
       [placeholder]="'campsite.review' | translate"
       [(value)]="review"
-      [isDisabled]="actualBooking.relation?.review"
+      [isDisabled]="$safeNavigationMigration(actualBooking.relation?.review)"
       />
     @if (!actualBooking.relation?.review) {
       <div class="buttons mt-3">

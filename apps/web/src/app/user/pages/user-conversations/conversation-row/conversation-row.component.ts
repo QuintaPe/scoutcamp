@@ -1,5 +1,5 @@
 
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
 import { AvatarComponent } from '@app/shared/components/Avatar/avatar.component';
@@ -12,6 +12,7 @@ import { getFullName } from '@utils/functions';
     selector: 'app-conversation-row',
     templateUrl: './conversation-row.component.html',
     styleUrls: ['./conversation-row.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SkeletonComponent, AvatarComponent, RouterModule]
 })
 

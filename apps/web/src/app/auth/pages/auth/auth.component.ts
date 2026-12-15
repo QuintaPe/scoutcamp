@@ -1,4 +1,4 @@
-import { Component, inject, ViewEncapsulation, Input } from '@angular/core';
+import { Component, inject, ViewEncapsulation, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ErrorService } from '@app/core/services/errors.service';
 import { AUTH_ROUTES } from '@app/core/routes';
@@ -8,6 +8,7 @@ import { AUTH_ROUTES } from '@app/core/routes';
     templateUrl: './auth.component.html',
     styleUrls: ['./auth.component.scss'],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AuthComponent {

@@ -4,6 +4,7 @@ import {
   inject,
   TemplateRef,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -22,6 +23,7 @@ import { InputTextComponent } from '@app/shared/components/inputs/input-text/inp
     selector: 'app-create-camping-lodgings',
     templateUrl: './create-camping-lodgings.component.html',
     styleUrls: ['../../create-camping.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CreateCampingLodgingsComponent {

@@ -1,6 +1,6 @@
 <div class="camping-booking-view">
   <div class="camping-info">
-    <app-avatar [title]="camping?.name" [size]="100" [src]="camping?.images[0]?._id" [loading]="loading" />
+    <app-avatar [title]="$safeNavigationMigration(camping?.name)" [size]="100" [src]="$safeNavigationMigration(camping?.images[0]?._id)" [loading]="loading" />
     @if (!loading) {
       <div class="ms-4">
         <h4 class="fw-b">{{ camping.name }}</h4>

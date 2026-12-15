@@ -1,4 +1,4 @@
-import { Component, inject, ViewEncapsulation } from '@angular/core';
+import { Component, inject, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CAMPINGS_ROUTES } from '@app/core/routes';
 import { CampingSearcherComponent } from '@app/shared/components/camping-searcher/camping-searcher.component';
@@ -10,6 +10,7 @@ import { TranslateModule } from '@ngx-translate/core';
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.scss'],
     imports: [PanelComponent, CampingSearcherComponent, TranslateModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None
 })
 export class HomeComponent {

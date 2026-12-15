@@ -1,4 +1,4 @@
-import { Input, Component, inject, ChangeDetectorRef, OnInit } from '@angular/core';
+import { Input, Component, inject, ChangeDetectorRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
 import { BookingService } from '@app/camping/services/booking.service';
@@ -18,6 +18,7 @@ import {
     selector: 'app-camping-view-booking',
     templateUrl: './camping-view-booking.component.html',
     styleUrls: ['./camping-view-booking.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CampingViewBookingComponent implements OnInit {

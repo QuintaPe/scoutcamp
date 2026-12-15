@@ -1,5 +1,5 @@
 <div class="rating">
-  @for (starred of stars; track starred; let i = $index) {
+  @for (starred of stars; track $index; let i = $index) {
     <div
       style="display: inline-block"
       (click)="!disabled ? valueChange.emit(i + 1) : null"

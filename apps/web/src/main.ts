@@ -1,5 +1,5 @@
-import { enableProdMode, APP_INITIALIZER, importProvidersFrom } from '@angular/core';
-import { withInterceptorsFromDi, provideHttpClient, HttpClient } from '@angular/common/http';
+import { enableProdMode, APP_INITIALIZER, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
+import { withInterceptorsFromDi, provideHttpClient, HttpClient, withXhr } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import environment from './environments/environment';
@@ -29,6 +29,9 @@ const initApp = (authService: AuthService) => {
 
 bootstrapApplication(AppComponent, {
   providers: [
+    // Desde Angular 21 la detección de cambios por defecto no usa zone.js.
+    // La app actualiza el estado tras promesas de axios, así que la necesita.
+    provideZoneChangeDetection(),
     importProvidersFrom(
       JwtModule.forRoot({
         config: {
@@ -60,7 +63,7 @@ bootstrapApplication(AppComponent, {
       }
     },
     provideAnimations(),
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideRouter(APP_ROUTES, withComponentInputBinding()),
   ],
 }).catch((err) => console.error(err));

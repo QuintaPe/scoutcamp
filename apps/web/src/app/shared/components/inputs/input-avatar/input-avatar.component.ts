@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { DocumentService } from '@core/services/document.service';
 import environment from 'src/environments/environment';
 import { MatIconModule } from '@angular/material/icon';
@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
     selector: 'app-input-avatar',
     templateUrl: './input-avatar.component.html',
     styleUrls: ['./input-avatar.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule]
 })
 

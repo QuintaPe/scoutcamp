@@ -1,4 +1,4 @@
-import { Component, Type, inject } from '@angular/core';
+import { Component, Type, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MANAGER_ROUTES } from '@app/core/routes';
 import { CampingService } from '@app/camping/services/camping.service';
@@ -8,6 +8,7 @@ import { CampingRowComponent } from '@app/camping/components/camping-row/camping
     selector: 'app-my-campings',
     templateUrl: './my-campings.component.html',
     styleUrls: ['./my-campings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

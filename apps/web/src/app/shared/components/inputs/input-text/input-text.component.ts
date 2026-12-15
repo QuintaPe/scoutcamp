@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, HostListener } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
@@ -8,6 +8,7 @@ import { SkeletonComponent } from '../../skeleton/skeleton.component';
     selector: 'app-input-text',
     templateUrl: './input-text.component.html',
     styleUrls: ['../inputs.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
 })
 

@@ -1,4 +1,4 @@
-import { Component, inject, Input, Output, EventEmitter } from '@angular/core';
+import { Component, inject, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { InputSelectComponent } from '../inputs/input-select/input-select.component';
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
@@ -12,6 +12,7 @@ import { AuthService } from '@app/auth/services/auth.service';
     selector: 'app-profile',
     templateUrl: 'profile.component.html',
     styleUrls: ['profile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         InputAvatarComponent,
         InputTextComponent,

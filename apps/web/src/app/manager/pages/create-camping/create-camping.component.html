@@ -6,20 +6,20 @@
           <h6 class="fw-b mb-4">{{ "campsite.addNameDescription" | translate }}</h6>
           <app-input-text
             [preText]="'common.name' | translate"
-            [control]="firstPageForm?.controls?.['name']"
+            [control]="$safeNavigationMigration(firstPageForm?.controls?.['name'])"
             [loading]="loading"
             class="mb-4"
             />
           <app-input-text-area
             [preText]="'common.description' | translate"
-            [control]="firstPageForm?.controls?.['description']"
+            [control]="$safeNavigationMigration(firstPageForm?.controls?.['description'])"
             [loading]="loading"
             class="mb-5"
             />
           <h6 class="fw-b mb-3">{{ "campsite.addImages" | translate }}</h6>
           <app-input-file-zone
             [preText]="'campsite.addLodging' | translate"
-            [control]="firstPageForm?.controls?.['images']"
+            [control]="$safeNavigationMigration(firstPageForm?.controls?.['images'])"
             [isMultiple]="true"
             [isRequired]="true"
             [isLoading]="loading"
@@ -36,19 +36,19 @@
         <div>
           <app-input-text-area
             [preText]="'campsite.amenities' | translate"
-            [control]="fourthPageForm?.controls?.['amenities']"
+            [control]="$safeNavigationMigration(fourthPageForm?.controls?.['amenities'])"
             [loading]="loading"
             class="mb-4"
             />
           <app-input-text-area
             [preText]="'campsite.rules' | translate"
-            [control]="fourthPageForm?.controls?.['rules']"
+            [control]="$safeNavigationMigration(fourthPageForm?.controls?.['rules'])"
             [loading]="loading"
             class="mb-4"
             />
           <app-input-text-area
             [preText]="'campsite.nearestLocations' | translate"
-            [control]="fourthPageForm?.controls?.['nearestLocations']"
+            [control]="$safeNavigationMigration(fourthPageForm?.controls?.['nearestLocations'])"
             [loading]="loading"
             class="mb-4"
             />

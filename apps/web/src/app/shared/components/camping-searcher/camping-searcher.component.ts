@@ -6,6 +6,7 @@ import {
   EventEmitter,
   ViewEncapsulation,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
@@ -25,6 +26,7 @@ import { ErrorService } from '@app/core/services/errors.service';
         ButtonComponent,
         TranslateModule,
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None
 })
 export class CampingSearcherComponent implements OnInit {

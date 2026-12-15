@@ -44,12 +44,12 @@
         <div class="conversation-row">
           <div class="conversation-row--header">
             <app-avatar
-              [title]="getFullName(prevMessage.sender?.attributes)"
+              [title]="getFullName($safeNavigationMigration(prevMessage.sender?.attributes))"
               [size]="40"
-              [src]="prevMessage.sender?.attributes?.avatar?._id"
+              [src]="$safeNavigationMigration(prevMessage.sender?.attributes?.avatar?._id)"
               />
             <div class="d-flex flex-column">
-              {{ getFullName(prevMessage.sender?.attributes) }}
+              {{ getFullName($safeNavigationMigration(prevMessage.sender?.attributes)) }}
               <span class="fs-sm fc-secondary">{{ formatDate(prevMessage.createdAt, 'd/m/Y H:i:s')}}</span>
             </div>
           </div>

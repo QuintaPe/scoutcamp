@@ -1,5 +1,5 @@
 import { CdkDragDrop, moveItemInArray, CdkDropList, CdkDrag } from '@angular/cdk/drag-drop';
-import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DocumentService } from '@core/services/document.service';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import environment from 'src/environments/environment';
@@ -12,6 +12,7 @@ import { NgClass } from '@angular/common';
     selector: 'app-input-file-zone',
     templateUrl: './input-file-zone.component.html',
     styleUrls: ['./input-file-zone.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgClass, FileDragNDropDirective, CdkDropList, CdkDrag, MatIconModule, SkeletonComponent, TranslateModule]
 })
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
 import { SkeletonComponent } from '../skeleton/skeleton.component';
@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'app-button',
     templateUrl: './button.component.html',
     styleUrls: ['./button.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, SkeletonComponent, FormsModule]
 })
 export class ButtonComponent implements OnInit {

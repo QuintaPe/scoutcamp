@@ -1,4 +1,4 @@
-import { Component, Type, inject } from '@angular/core';
+import { Component, Type, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ConversationRowComponent } from '@app/user/pages/user-conversations/conversation-row/conversation-row.component';
 
@@ -6,6 +6,7 @@ import { ConversationRowComponent } from '@app/user/pages/user-conversations/con
     selector: 'app-admin-conversations',
     templateUrl: './admin-conversations.component.html',
     styleUrls: ['./admin-conversations.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

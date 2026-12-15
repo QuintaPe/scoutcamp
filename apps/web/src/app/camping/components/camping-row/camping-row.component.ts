@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Input, Component, OnInit, Output, EventEmitter, inject } from '@angular/core';
+import { Input, Component, OnInit, Output, EventEmitter, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterModule } from '@angular/router';
 import { CampingService } from '@app/camping/services/camping.service';
@@ -14,6 +14,7 @@ import environment from 'src/environments/environment';
     selector: 'app-camping-row',
     templateUrl: './camping-row.component.html',
     styleUrls: ['./camping-row.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         RouterModule,
         CommonModule,

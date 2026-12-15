@@ -47,7 +47,7 @@
           <app-input-select
             icon="nature"
             [preText]="'common.type' | translate"
-            [control]="actualLodging?.controls.type"
+            [control]="$safeNavigationMigration(actualLodging?.controls.type)"
             [options]="[
               { id: 'bungalow', name: 'campsite.bungalow' | translate },
               { id: 'campsite', name: 'campsite.campingArea' | translate },
@@ -58,7 +58,7 @@
         <div class="col-12 col-md-8 mb-4">
           <app-input-text
             [preText]="'common.name' | translate"
-            [control]="actualLodging?.controls.name"
+            [control]="$safeNavigationMigration(actualLodging?.controls.name)"
             />
         </div>
       </div>
@@ -67,14 +67,14 @@
           <app-input-text
             icon="attach_money"
             [preText]="'campsite.feePerNight' | translate"
-            [control]="actualLodging?.controls.feePerNight"
+            [control]="$safeNavigationMigration(actualLodging?.controls.feePerNight)"
             />
         </div>
         <div class="col-12 col-md-4 mb-4">
           <app-input-text
             icon="aspect_ratio"
             [preText]="'campsite.size' | translate"
-            [control]="actualLodging?.controls.size"
+            [control]="$safeNavigationMigration(actualLodging?.controls.size)"
             />
         </div>
         <div class="col-12 col-md-4 mb-4">
@@ -82,7 +82,7 @@
             type="number"
             icon="group"
             [preText]="'campsite.capacity' | translate"
-            [control]="actualLodging?.controls.capacity"
+            [control]="$safeNavigationMigration(actualLodging?.controls.capacity)"
             />
         </div>
       </div>

@@ -36,7 +36,7 @@
           <app-avatar
             [title]="authService.user.attributes.firstname"
             [size]="50"
-            [src]="authService.user.attributes.avatar?._id"
+            [src]="$safeNavigationMigration(authService.user.attributes.avatar?._id)"
             />
         </button>
         <div class="dropdown-content">
