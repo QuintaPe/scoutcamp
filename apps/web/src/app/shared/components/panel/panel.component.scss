@@ -4,47 +4,50 @@
 
 .panel{
   width: 100%;
-  min-height: calc(100vh - 60px);
-  background-color: $bg;
-  overflow: auto;
   .panel-container {
     margin: 25px auto;
-    max-width: 85%;
+    width: min(1200px, 100% - 48px);
     padding: 35px 50px;
     box-shadow: $boxShadowLight;
     background-color: $surface;
     border-radius: $borderRadius;
     overflow: hidden;
-    .panel-title{
+    .panel-title {
+      margin: 0 0 24px;
+      font-size: 26px;
       font-weight: 700;
-      margin-bottom: 30px;
     }
     .panel-breadcrumb {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 30px;
-      .panel-title{
-        flex: 1;
-        margin-bottom: 0;
+      gap: 4px;
+      margin-bottom: 4px;
+      color: $textColorLight;
+      font-size: 14px;
+      a:hover {
+        color: $primary;
+      }
+      mat-icon {
+        font-size: 18px;
       }
     }
   }
   .full {
-    min-height: calc(100vh - 110px);
+    min-height: calc(100dvh - var(--header-height) - 50px);
   }
 }
 
 @media (max-width: $breakpoint-md){
   .panel .panel-container {
-    padding: 35px;
-    max-width: 90%;
+    padding: 28px;
   }
 }
 
 @media (max-width: $breakpoint-sm){
   .panel .panel-container {
-    max-width: 95%;
-    padding: 35px 15px;
+    width: calc(100% - 24px);
+    margin: 12px auto;
+    padding: 24px 16px;
   }
 }

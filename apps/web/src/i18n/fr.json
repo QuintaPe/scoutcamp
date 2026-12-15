@@ -157,6 +157,12 @@
     "de": "Allemand"
   },
   "common": {
+    "mainMenu": "Menu principal",
+    "collapseMenu": "Réduire le menu",
+    "expandMenu": "Déplier le menu",
+    "userMenu": "Menu utilisateur",
+    "footerMenu": "Liens de pied de page",
+    "breadcrumb": "Fil d'Ariane",
     "actions": "Actions",
     "close": "Fermer",
     "loadError": "Impossible de charger les données",

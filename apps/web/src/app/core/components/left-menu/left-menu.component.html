@@ -1,29 +1,33 @@
-<div class="windows-wrapper">
-  <div class="menu-icon">
-    <mat-icon (click)="this.toggleMenu()">menu</mat-icon>
-  </div>
-  <div class="left-menu {{ showAside ? 'show' : '' }}">
-    <div class="left-menu-sections">
-      <ul class="left-menu-nav-items">
-        @for (route of routes; track route) {
-          <li>
-            <a
-              class="nav-item"
-              [class.active]="route.active"
-              [routerLink]="['/', authService.user.role, route.path]"
-              (click)="closeMenu()"
-              >
-              <div class="left-menu-icon" >
-                <span class="material-icons-outlined">{{ route.icon }}</span>
-              </div>
-              <p>{{ route.name }}</p>
-            </a>
-          </li>
-        }
-      </ul>
-    </div>
-  </div>
-  <div class="content-wrapper {{ !showAside ? 'close-menu' : '' }}">
+<div class="role-layout" [class.collapsed]="collapsed">
+  <nav class="side-nav" [attr.aria-label]="'common.mainMenu' | translate">
+    <ul>
+      @for (item of items; track item.path) {
+        <li>
+          <a
+            class="nav-item"
+            [routerLink]="['/', role, item.path]"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [attr.title]="collapsed ? (item.label | translate) : null"
+            >
+            <span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>
+            <span class="nav-label">{{ item.label | translate }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+    <button
+      type="button"
+      class="nav-item toggle"
+      [attr.aria-expanded]="!collapsed"
+      [attr.aria-label]="(collapsed ? 'common.expandMenu' : 'common.collapseMenu') | translate"
+      (click)="toggleMenu()"
+      >
+      <span class="material-icons-outlined" aria-hidden="true">{{ collapsed ? 'chevron_right' : 'chevron_left' }}</span>
+      <span class="nav-label">{{ 'common.collapseMenu' | translate }}</span>
+    </button>
+  </nav>
+  <div class="role-content">
     <router-outlet />
   </div>
 </div>

@@ -157,6 +157,12 @@
     "de": "German"
   },
   "common": {
+    "mainMenu": "Main menu",
+    "collapseMenu": "Collapse menu",
+    "expandMenu": "Expand menu",
+    "userMenu": "User menu",
+    "footerMenu": "Footer links",
+    "breadcrumb": "Breadcrumb",
     "actions": "Actions",
     "close": "Close",
     "loadError": "The data could not be loaded",

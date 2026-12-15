@@ -1,15 +1,23 @@
-<div class="language-selector">
-  @if (lang) {
-    <img [src]="'assets/svg/' + lang + '.svg'" [alt]="lang" (click)="toggleLanguageOptions()">
-  }
-  <div class="language-options" [class.show]="showOptions">
-    @for (auxLang of filteredLangs; track auxLang; let i = $index) {
-      <div class="language-option" (click)="changeLanguage(auxLang)">
-        @if (auxLang) {
-          <img [src]="'assets/svg/' + auxLang + '.svg'" [alt]="auxLang">
-        }
-      </div>
-    }
+<button
+  type="button"
+  class="language-button"
+  [matMenuTriggerFor]="menu"
+  [attr.aria-label]="('user.lang' | translate) + ': ' + names[lang]"
+  >
+  <img [src]="'assets/svg/' + lang + '.svg'" alt="" />
+  <mat-icon aria-hidden="true">expand_more</mat-icon>
+</button>
 
-  </div>
-</div>
+<mat-menu #menu="matMenu" xPosition="before">
+  @for (option of langs; track option) {
+    <button mat-menu-item [attr.lang]="option" [attr.aria-current]="option === lang" (click)="translate.use(option)">
+      <span class="language-option">
+        <img [src]="'assets/svg/' + option + '.svg'" alt="" />
+        {{ names[option] }}
+        @if (option === lang) {
+          <span class="material-icons" aria-hidden="true">check</span>
+        }
+      </span>
+    </button>
+  }
+</mat-menu>

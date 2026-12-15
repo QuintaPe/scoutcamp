@@ -157,6 +157,12 @@
     "de": "Deutsch"
   },
   "common": {
+    "mainMenu": "Hauptmenü",
+    "collapseMenu": "Menü einklappen",
+    "expandMenu": "Menü ausklappen",
+    "userMenu": "Benutzermenü",
+    "footerMenu": "Links in der Fußzeile",
+    "breadcrumb": "Navigationspfad",
     "actions": "Aktionen",
     "close": "Schließen",
     "loadError": "Die Daten konnten nicht geladen werden",

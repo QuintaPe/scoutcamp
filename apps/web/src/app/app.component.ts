@@ -1,11 +1,13 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
+import { FooterComponent } from './shared/components/footer/footer.component';
 import { NavBarComponent } from './shared/components/nav-bar/nav-bar.component';
 import { AuthService } from './auth/services/auth.service';
 import { MatIconModule } from '@angular/material/icon';
 import { ErrorService } from './core/services/errors.service';
-import environment from 'src/environments/environment';
+import { ROLES } from '@utils/constants';
+import { LANGS, pickLang } from '@utils/language';
 
 @Component({
     selector: 'app-root',
@@ -14,29 +16,34 @@ import environment from 'src/environments/environment';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     NavBarComponent,
+    FooterComponent,
     RouterOutlet,
     MatIconModule,
     TranslatePipe
 ]
 })
 export class AppComponent implements OnInit {
-  title = 'ScoutCamp';
-  langs: string[] = ['es', 'en', 'fr', 'de'];
-
   private translate = inject(TranslateService);
   private authService = inject(AuthService);
+  private router = inject(Router);
   protected errorService = inject(ErrorService);
 
   ngOnInit(): void {
+    this.translate.addLangs(LANGS);
+    // El idioma elegido se recuerda entre visitas y se refleja en <html lang>.
+    this.translate.onLangChange.subscribe(({ lang }) => {
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+    });
     this.translate.use(
-      this.authService.user?.lang || this.translate.getBrowserLang() || 'es'
+      pickLang(localStorage.getItem('lang'), this.authService.user?.lang, this.translate.getBrowserLang())
     );
-    this.translate.addLangs(this.langs);
   }
 
-  changeLang = (lang: string) => {
-    this.translate.use(lang);
-  };
+  /** Las zonas con menú propio (usuario, gestor y administrador) no llevan pie. */
+  get showFooter(): boolean {
+    return !ROLES.includes(this.router.url.split(/[/?#]/)[1]);
+  }
 
   getMessageError(error: any) {
     const errName = 'errors.' + error.name;

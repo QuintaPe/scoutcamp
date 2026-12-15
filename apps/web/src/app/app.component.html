@@ -1,6 +1,6 @@
 <app-nav-bar />
 
-<div class="app-container">
+<main class="app-container">
   <router-outlet />
   @if (errorService.getError(); as error) {
     <div class="toast-error" role="alert">
@@ -11,4 +11,8 @@
       </button>
     </div>
   }
-</div>
+</main>
+
+@if (showFooter) {
+  <app-footer />
+}

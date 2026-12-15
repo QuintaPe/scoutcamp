@@ -1,0 +1,49 @@
+@use 'colors' as *;
+@use 'breakpoints' as *;
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 24px;
+  border-top: 1px solid $borderGrey;
+  background-color: $surface;
+  color: $textColorLight;
+  font-size: 14px;
+  p {
+    margin: 0;
+  }
+}
+
+.brand img {
+  height: 40px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  a {
+    display: inline-block;
+    padding: 4px 0;
+    &:hover {
+      color: $primary;
+    }
+  }
+}
+
+.capitalize::first-letter {
+  text-transform: uppercase;
+}
+
+.copyright {
+  width: 100%;
+}
+
+@media (max-width: $breakpoint-sm) {
+  nav {
+    flex-direction: column;
+  }
+}

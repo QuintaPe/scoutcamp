@@ -5,7 +5,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatDateRangePicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { AuthService } from '@app/auth/services/auth.service';
+import { pickLang } from '@utils/language';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { APP_DATE_FORMATS, AppDateAdapter, fromIsoDate, toIsoDate } from './date-adapter';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -40,10 +40,9 @@ export class InputDateRangeComponent {
 
   constructor() {
     const dateAdapter = inject<DateAdapter<Date>>(DateAdapter);
-    const authService = inject(AuthService);
     const translate = inject(TranslateService);
 
-    const lang = authService.user?.lang || translate.getBrowserLang() || 'es';
+    const lang = pickLang(translate.getCurrentLang());
     dateAdapter.setLocale(lang);
     // El calendario sigue al idioma elegido en el selector.
     translate.onLangChange

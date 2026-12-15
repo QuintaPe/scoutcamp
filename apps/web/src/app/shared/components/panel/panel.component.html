@@ -1,23 +1,20 @@
 <div class="panel">
-  <div class="panel-container  {{ class }} {{ fullHeight ? 'full' : '' }}">
+  <div class="panel-container {{ class }} {{ fullHeight ? 'full' : '' }}">
     @if (title) {
-      <h3 class="panel-title">{{ title }}</h3>
+      <h1 class="panel-title">{{ title }}</h1>
     }
-    @if (breadcrumb) {
-      <div class="panel-breadcrumb">
-        @for (path of breadcrumb; track path; let last = $last) {
-          <div
-            (click)="path.route ? router.navigateByUrl(path.route) : null"
-            class="d-flex align-items-center"
-            [class.cursor-pointer]="path.route"
-            >
-            <h3 class="panel-title">{{ path.name }}</h3>
-            @if (!last) {
-              <mat-icon class="mx-1">keyboard_arrow_right</mat-icon>
-            }
-          </div>
+    @if (breadcrumb?.length) {
+      <nav class="panel-breadcrumb" [attr.aria-label]="'common.breadcrumb' | translate">
+        @for (path of breadcrumb.slice(0, -1); track $index) {
+          @if (path.route) {
+            <a [routerLink]="'/' + path.route">{{ path.name }}</a>
+          } @else {
+            <span>{{ path.name }}</span>
+          }
+          <mat-icon aria-hidden="true">chevron_right</mat-icon>
         }
-      </div>
+      </nav>
+      <h1 class="panel-title">{{ breadcrumb.at(-1).name }}</h1>
     }
     <ng-content />
   </div>

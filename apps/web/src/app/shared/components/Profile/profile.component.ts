@@ -1,3 +1,4 @@
+import { ErrorService } from '@app/core/services/errors.service';
 import { Component, inject, Input, ChangeDetectionStrategy, output } from '@angular/core';
 import { InputSelectComponent } from '../inputs/input-select/input-select.component';
 import { ButtonComponent } from '../button/button.component';
@@ -32,6 +33,7 @@ export class ProfileComponent {
   protected translate = inject(TranslateService);
   protected userService = inject(UserService);
   protected authService = inject(AuthService);
+  private errorService = inject(ErrorService);
 
   async ngOnInit(): Promise<void> {
     this.getLangs();
@@ -49,7 +51,7 @@ export class ProfileComponent {
       this.loading = true;
       this.userService.putUser(this.user)
         .then((response) => {
-          if (this.authService.user._id = this.user._id) {
+          if (this.authService.user._id === this.user._id) {
             this.authService.user = response.user;
             this.translate.use(this.user.lang);
           }
@@ -57,7 +59,8 @@ export class ProfileComponent {
           this.userEdited.emit();
         })
         .catch((err) => {
-          throw err;
+          this.loading = false;
+          this.errorService.setError(err);
         });
       }
     }

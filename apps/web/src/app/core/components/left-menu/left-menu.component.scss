@@ -2,133 +2,124 @@
 @use 'variables' as *;
 @use 'breakpoints' as *;
 
-.windows-wrapper  {
-  position: relative;
-  .menu-icon{
-    position: fixed;
+:host {
+  flex: 1;
+}
+
+.role-layout {
+  display: flex;
+}
+
+.role-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.side-nav {
+  position: sticky;
+  top: var(--header-height);
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 240px;
+  height: calc(100dvh - var(--header-height));
+  padding: 16px 12px;
+  overflow: hidden auto;
+  border-right: 1px solid $borderGrey;
+  background-color: $surface;
+  transition: flex-basis 0.2s;
+
+  ul {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    top: 0px;
-    left: 0px;
-    width: 75px;
-    height: 60px;
-    z-index: 12;
-    mat-icon {
-      cursor: pointer;
-      padding: 5px;
-      color: $primary;
-      font-size: 35px;
-      border-radius: $borderRadiusLight;
-      border: 1px solid transparent;
-      font-weight: bold;
-      &:hover {
-          border: 1px solid $primary;
-      }
-    }
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
   }
-  .content-wrapper {
-    padding-left: 250px;
-    transition: padding 0.3s;
-    &.close-menu {
-        padding-left: 75px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: $borderRadiusLight;
+  background: none;
+  color: $textColorLight;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover {
+    background-color: $surfaceMuted;
+    color: $textColor;
+  }
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+  &.active {
+    background-color: $primary-15;
+    color: $primary;
+    font-weight: 600;
+  }
+}
+
+.nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: $breakpoint-md) {
+  .collapsed {
+    .side-nav {
+      flex-basis: 73px;
+    }
+    .nav-label {
+      display: none;
     }
   }
 }
 
-.left-menu {
+// En el móvil, las mismas secciones pasan a una barra inferior.
+@media (max-width: $breakpoint-md - 0.02px) {
+  .role-content {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .side-nav {
     position: fixed;
-    width: 250px;
-    transition: width 0.3s;
-    height: auto;
-    background-color: $surface;
-    box-shadow: $boxShadowLight;
+    inset: auto 0 0;
     z-index: 10;
-    padding: 10px 0;
-    left: 0;
-    bottom: 0;
-    top: 60px;
-    overflow-y: auto;
-    .left-menu-nav-items {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      p{
-        font-size: 17px;
-        line-height: 16px;
-        color: $primary;
-        text-decoration: none;
-      }
-      & > li {
-        margin-top: 20px;
-        width: 100% !important;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-        a.nav-item {
-          display: flex;
-          align-items: center;
-          border-radius: 10px;
-          width: 100% !important;
-          height: 50px !important;
-          text-decoration: none;
-          white-space: nowrap;
-          p {
-            padding: 10px 10px 10px 0;
-            margin-bottom: 0 !important;
-          }
-          .left-menu-icon {
-            flex: 0 1;
-            min-width: 75px;
-            text-align: center;
-            color: $svgColor;
-            span {
-              font-size: 35px;
-              font-weight: lighter;
-            }
-          }
-          &.active, &:hover {
-            span, p {
-              color: $primary-icon;
-            }
-            p {
-              font-weight: 600;
-            }
-          }
-        }
-      }
+    height: auto;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    border-top: 1px solid $borderGrey;
+    border-right: none;
+    ul {
+      flex-direction: row;
+      gap: 0;
     }
-    &:not(.show){
-      width: 75px;
-        p { display: none; }
-      &:hover{
-        width: 250px;
-        p { display: block !important; }
-      }
+    li {
+      flex: 1 1 0;
+      min-width: 0;
     }
   }
 
-  @media (max-width: $breakpoint-md) {
-    .windows-wrapper  {
-      .content-wrapper {
-          padding-left: 0px !important;
-      }
-    }
-    .left-menu {
+  .nav-item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 4px 0;
+    font-size: 11px;
+    text-align: center;
+    &.toggle {
       display: none;
-      width: 50vw;
-      &.show{
-        display: block;
-      }
-      .left-menu-nav-items .startups-select {
-        display: block;
-      }
     }
   }
 
-  @media (max-width: $breakpoint-sm) {
-    .left-menu {
-      width: 75vw;
-    }
+  .nav-label {
+    max-width: 100%;
   }
+}

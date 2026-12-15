@@ -1,14 +1,15 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { AuthService } from '@auth/services/auth.service';
+import { NAV_ITEMS } from '@app/core/navigation';
 import { AUTH_ROUTES } from '@app/core/routes';
-import { TranslatePipe } from '@ngx-translate/core';
+import { USER_ROLE } from '@utils/constants';
 import { LanguageSelectorComponent } from '../language-selector/language-selector.component';
-import { ROLES } from '@utils/constants';
-import { filter } from 'rxjs/operators';
-import { MatIcon, MatIconModule } from '@angular/material/icon';
 
 @Component({
     selector: 'app-nav-bar',
@@ -16,33 +17,26 @@ import { MatIcon, MatIconModule } from '@angular/material/icon';
     styleUrl: './nav-bar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
-    ButtonComponent,
-    AvatarComponent,
-    RouterLink,
-    TranslatePipe,
-    LanguageSelectorComponent,
-    MatIconModule
-]
+      ButtonComponent,
+      AvatarComponent,
+      RouterLink,
+      TranslatePipe,
+      LanguageSelectorComponent,
+      MatIconModule,
+      MatMenuModule,
+    ]
 })
 export class NavBarComponent {
-  protected LOGIN_URL = AUTH_ROUTES.LOGIN.url;
-  protected SIGNUP_URL = AUTH_ROUTES.SIGNUP.url;
+  protected readonly LOGIN_URL = AUTH_ROUTES.LOGIN.url;
+  protected readonly SIGNUP_URL = AUTH_ROUTES.SIGNUP.url;
+  protected readonly navItems = NAV_ITEMS;
 
   protected router = inject(Router);
   protected authService = inject(AuthService);
-  protected isRole = false;
 
-  ngOnInit(): void {
-    this.router.events.pipe(
-      filter((event: any) => event instanceof NavigationEnd)
-    ).subscribe((event: NavigationEnd) => {
-      const firstParam = event.urlAfterRedirects.split('/')?.[1] || '';
-      this.isRole = ROLES.includes(firstParam);
-    });
+  /** La portada es para invitados y usuarios; el resto vuelve a sus campamentos. */
+  get homeUrl(): string {
+    const role = this.authService.user?.role;
+    return !role || role === USER_ROLE ? '/' : `/${role}/campings`;
   }
-
-  logout = () => {
-    this.authService.logout();
-    this.router.navigateByUrl(this.LOGIN_URL);
-  };
 }

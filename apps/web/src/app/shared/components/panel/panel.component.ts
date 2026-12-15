@@ -1,5 +1,6 @@
-import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
@@ -7,11 +8,9 @@ import { MatIconModule } from '@angular/material/icon';
     templateUrl: './panel.component.html',
     styleUrl: './panel.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule]
+    imports: [MatIconModule, RouterLink, TranslatePipe]
 })
 export class PanelComponent {
-  router = inject(Router);
-
   @Input() title: string = '';
   @Input() breadcrumb: any = null;
   @Input() class: string = '';

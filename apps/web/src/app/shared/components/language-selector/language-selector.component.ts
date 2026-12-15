@@ -1,49 +1,28 @@
-import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
-import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { LANGS, pickLang } from '@utils/language';
 
 @Component({
     selector: 'app-language-selector',
     templateUrl: './language-selector.component.html',
     styleUrl: './language-selector.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatIconModule, MatMenuModule, TranslatePipe]
 })
+export class LanguageSelectorComponent {
+  protected readonly translate = inject(TranslateService);
+  protected readonly langs = LANGS;
+  // Cada idioma con su propio nombre, para encontrarlo sin entender el actual.
+  protected readonly names: Record<string, string> = {
+    es: 'Español',
+    en: 'English',
+    fr: 'Français',
+    de: 'Deutsch',
+  };
 
-export class LanguageSelectorComponent implements OnInit {
-  showOptions = false;
-  lang: string = ''
-  langs: readonly string[] = [];
-  timeoutRef: any;
-
-  protected translate = inject(TranslateService);
-
-  ngOnInit(): void {
-    this.langs = this.translate.getLangs();
-    this.translate.onLangChange.subscribe((event: LangChangeEvent) => {
-      this.lang = event.lang;
-    });
+  get lang(): string {
+    return pickLang(this.translate.getCurrentLang());
   }
-
-  get filteredLangs() {
-    return this.langs.filter((l: string) => l !== this.lang);
-  }
-
-  toggleLanguageOptions() {
-    clearTimeout(this.timeoutRef);
-    if (this.showOptions) {
-      this.showOptions = false;
-    } else {
-      this.showOptions = true;
-      this.timeoutRef = setTimeout(() => {
-        this.showOptions = false;
-      }, 5000);
-    }
-  }
-
-  changeLanguage(lang: string) {
-    this.translate.use(lang);
-    this.lang = lang;
-    this.showOptions = false;
-    clearTimeout(this.timeoutRef);
-  }
-
 }

@@ -28,6 +28,10 @@
   }
 }
 
+.mat-mdc-menu-item:is(:hover, :focus) {
+  text-decoration: none;
+}
+
 .cursor-pointer {
   cursor: pointer;
 }
