@@ -8,7 +8,7 @@ import { Component, HostBinding, Input } from '@angular/core';
 })
 export class SvgIconComponent {
   @HostBinding('style.-webkit-mask-image')
-  private _path!: string;
+  protected _path!: string;
 
   @Input()
   public set path(filePath: string) {

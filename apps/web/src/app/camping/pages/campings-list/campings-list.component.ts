@@ -37,7 +37,7 @@ export class CampingsListComponent {
   private campingService = inject(CampingService);
   private _location = inject(Location);
 
-  @HostListener('window:popstate', ['$event'])
+  @HostListener('window:popstate')
   onPopState() {
     this.forceFetch += 1;
   }
