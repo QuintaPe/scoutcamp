@@ -22,7 +22,7 @@
     "@angular/material": "18.0.0",
     "@angular/material-moment-adapter": "18.0.0",
     "@angular/platform-browser": "18.0.0",
-    "@angular/platform-browser-dynamic": "18.0.0",
+    "@angular/platform-browser-dynamic": "22.3.3",
     "@angular/router": "18.0.0",
     "@auth0/angular-jwt": "5.2.0",
     "@ngx-translate/core": "15.0.0",
