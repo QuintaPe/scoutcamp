@@ -1,17 +1,21 @@
-import nodemailer from "nodemailer";
+import nodemailer from 'nodemailer';
 import i18n from 'i18n';
+import { config } from './config.js';
 
 const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
+  host: 'smtp.gmail.com',
   port: 465,
   secure: true,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASSWORD,
-  },
+  auth: { user: config.email.user, pass: config.email.password },
 });
 
-transporter.verify().then(() => console.log("Mailer: Ready for send emails"));
+// Un fallo del correo no debe tumbar la API: se avisa y se sigue.
+export function verifyMailer() {
+  transporter
+    .verify()
+    .then(() => console.log('Mailer: Ready for send emails'))
+    .catch((err) => console.error('Mailer: no disponible:', err.message));
+}
 
 const emailTemplate = `
   <!DOCTYPE html>

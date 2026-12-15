@@ -1,7 +1,7 @@
 import { Schema, model } from 'mongoose';
 import databaseSchema from './database.js';
 import CampingUnit from './campingUnit.js';
-import { Unauthorized } from '../errors/Unauthorized.js';
+import { Unauthorized } from '../errors.js';
 
 const campingLodgingSchema = databaseSchema.clone();
 campingLodgingSchema.add({
@@ -106,7 +106,7 @@ campingLodgingSchema.statics.getAvailableLodgings = async function (
   opts
 ) {
   const CampingLodging = this;
-  const { page = 0, size = 0, filters = {}, sort = '' } = opts;
+  const { page = 0, size = 0, filters = {}, sort = '' } = opts ?? {};
 
   const lodgings = await CampingLodging.search(['_id'], { camping });
   const availableUnits = await CampingUnit.getAvailableUnits(

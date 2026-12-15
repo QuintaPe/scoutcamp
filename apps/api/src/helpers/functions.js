@@ -1,37 +1,16 @@
-export function formatDate(dateString, format = 'd/m/Y') {
-  const date = dateString instanceof Date ? dateString : new Date(dateString);
-  const year = date.getFullYear();
-  const month = ('0' + (date.getMonth() + 1)).slice(-2);
-  const day = ('0' + date.getDate()).slice(-2);
-  const hours = ('0' + date.getHours()).slice(-2);
-  const minutes = ('0' + date.getMinutes()).slice(-2);
-  const seconds = ('0' + date.getSeconds()).slice(-2);
+const pad = (n) => String(n).padStart(2, '0');
 
-  switch (format) {
-  case 'Y-m-d H:i:s':
-    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
-  case 'd/m/Y H:i:s':
-    return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
-  case 'Y-m-d':
-    return `${year}-${month}-${day}`;
-  case 'd/m/Y':
-    return `${day}/${month}/${year}`;
-  case 'H:i:s':
-    return `${hours}:${minutes}:${seconds}`;
-  default:
-    throw new Error(`Formato no válido: ${format}`);
-  }
+// Fecha en formato dd/mm/aaaa, para los correos.
+export function formatDate(value) {
+  const date = new Date(value);
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
 }
 
+// Indexa una lista por una de sus claves.
 export function arrayToObj(arr, key = '_id') {
-  return arr.reduce((obj, item) => ({ ...obj, [item[key]]: item }), {});
+  return Object.fromEntries(arr.map((item) => [item[key], item]));
 }
 
-export function daysBetweenDates(auxExitDate, auxEntryDate) {
-  const exitDate = new Date(auxExitDate);
-  const entryDate = new Date(auxEntryDate);
-
-  const diff = exitDate.getTime() - entryDate.getTime();
-  return Math.floor(diff / 86400000);
+export function daysBetweenDates(exitDate, entryDate) {
+  return Math.floor((new Date(exitDate) - new Date(entryDate)) / 86_400_000);
 }
-

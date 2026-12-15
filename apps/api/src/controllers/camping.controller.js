@@ -3,131 +3,82 @@ import Camping from '../models/camping.js';
 import CampingUnit from '../models/campingUnit.js';
 import CampingLodging from '../models/campingLodging.js';
 import CampingRelation from '../models/campingRelation.js';
-import { NotFound } from '../errors/NotFound.js';
-import { Unauthorized } from '../errors/Unauthorized.js';
+import { NotFound, Unauthorized } from '../errors.js';
 
 const campingController = {};
 
-// Get all campings
+const findCamping = async (id) => {
+  const camping = await Camping.findById(id).populate('images').lean();
+  if (!camping) {
+    throw new NotFound(id, 'Camping');
+  }
+  return camping;
+};
+
+// Campamentos del gestor (todos, si es admin).
 campingController.getOwnCampings = async (req, res) => {
-  const { page, size, filters, sort } = req.query.opts;
-
-  const auxFilters = { ...filters };
-  if (req.user.role !== 'admin') {
-    auxFilters.owner = req.user._id;
-  }
-  const response = await Camping.search(null, auxFilters, size, page, sort);
-  res.json(response);
+  const { page, size, filters, sort } = req.query.opts ?? {};
+  const query = req.user.role === 'admin' ? { ...filters } : { ...filters, owner: req.user._id };
+  res.json(await Camping.search(null, query, size, page, sort));
 };
 
-campingController.getFavoriteCampings = async (req, res, next) => {
-  const { page, size } = req.query.opts;
+campingController.getFavoriteCampings = async (req, res) => {
+  const { page, size } = req.query.opts ?? {};
   const user = req.user._id;
-
-  try {
-    const campingIds = await CampingRelation.search(['camping'], { user, favorite: true }, size, page);
-    const campings = await Camping.getCampings(page, size, user, { campings: campingIds.items });
-
-    res.json(campings);
-  } catch (error) {
-    next(error);
-  }
+  const favorites = await CampingRelation.search(['camping'], { user, favorite: true }, size, page);
+  res.json(await Camping.getCampings(page, size, user, { campings: favorites.items }));
 };
 
-campingController.getAvailableCampings = async (req, res, ) => {
+campingController.getAvailableCampings = async (req, res) => {
   const { lat, lng, entryDate, exitDate, capacity } = req.query;
-  const { page = 0, size = 10000 } = req.query.opts;
-  const user = req.user?.id;
-
-  const campings = await Camping.getCampings(page, size, user, { lat, lng, entryDate, exitDate, capacity })
-  res.json(campings);
+  const { page = 0, size = 10000 } = req.query.opts ?? {};
+  res.json(await Camping.getCampings(page, size, req.user?._id, { lat, lng, entryDate, exitDate, capacity }));
 };
 
-// Get single camping
-campingController.getCamping = async (req, res, ) => {
-  const id = req.params.id;
-  try {
-    const camping = await Camping.findById(id).populate('images').lean();
-    if (!camping) {
-      throw NotFound(id, 'Camping');
-    }
-    res.status(200).json(camping);
-  } catch (error) {
-    res.status(500).json({ error });
-  }
+campingController.getCamping = async (req, res) => {
+  res.json(await findCamping(req.params.id));
 };
 
-// Get single camping with his lodgings and their units
-campingController.getFullCamping = async (req, res, ) => {
-  const id = req.params.id;
-  try {
-    const camping = await Camping.findById(id).populate('images').lean();
-    if (!camping) {
-      return res.status(404).json({ message: 'Camping not found' });
-    }
-    const lodgings = await CampingLodging.find({ camping: camping._id });
-    const lodgingsWithUnits = lodgings.map(async (lodging) => {
-      lodging.units = await CampingUnit.find({ lodging: lodging._id });
-      return lodging;
-    });
-    camping.lodgings = await Promise.all(lodgingsWithUnits);
-    res.status(200).json(camping);
-  } catch (error) {
-    res.status(500).json({ error });
-  }
+// Campamento con sus alojamientos y las unidades de cada uno.
+campingController.getFullCamping = async (req, res) => {
+  const camping = await findCamping(req.params.id);
+  const lodgings = await CampingLodging.find({ camping: camping._id });
+  const units = await CampingUnit.find({ lodging: { $in: lodgings.map((l) => l._id) } });
+  // toJSON para conservar los virtuals (id) igual que antes.
+  camping.lodgings = lodgings.map((lodging) => ({
+    ...lodging.toJSON(),
+    units: units.filter((unit) => unit.lodging.equals(lodging._id)).map((unit) => unit.toJSON()),
+  }));
+  res.json(camping);
 };
 
-// Create or update a camping
-campingController.createCamping = async (req, res, next) => {
-  const session = await mongoose.startSession();
-  try {
-    delete req.body.owner;
-    session.startTransaction();
-
-    const camping = await Camping.createOrUpdate(
-      req.body,
-      req.user._id,
-      session
-    );
-
-    await CampingLodging.createOrUpdate(
-      camping._id,
-      req.body.lodgings,
-      session
-    );
-    await session.commitTransaction();
-
-    res.status(201).json({ camping });
-  } catch (error) {
-    await session.abortTransaction();
-    return next(error);
-  }
-  session.endSession();
+// Crea o actualiza un campamento junto a sus alojamientos.
+campingController.createCamping = async (req, res) => {
+  const { owner, ...data } = req.body;
+  const camping = await mongoose.connection.transaction(async (session) => {
+    const saved = await Camping.createOrUpdate(data, req.user._id, session);
+    await CampingLodging.createOrUpdate(saved._id, data.lodgings, session);
+    return saved;
+  });
+  res.status(201).json({ camping });
 };
 
-// Delete a Camping
-campingController.deleteCamping = async (req, res, next) => {
-  try {
-    const camping = await Camping.findById(req.params.id).lean();
-    if (!camping) {
-      return res.status(404).json({ message: 'Camping not found' });
-    }
-    if (req.user.role !== 'admin' && !camping.owner?.equals(req.user._id)) {
-      throw new Unauthorized();
-    }
-    await Camping.findByIdAndDelete(camping._id);
-
-    await Promise.all([
-      CampingUnit.deleteMany({
-        lodging: { $in: await CampingLodging.find({ camping: camping._id }) },
-      }),
-      CampingLodging.deleteMany({ camping: camping._id }),
-    ]);
-
-    return res.status(200).json({ message: 'Camping deleted successfully' });
-  } catch (error) {
-    return next(error);
+campingController.deleteCamping = async (req, res) => {
+  const camping = await Camping.findById(req.params.id).lean();
+  if (!camping) {
+    throw new NotFound(req.params.id, 'Camping');
   }
+  if (req.user.role !== 'admin' && !camping.owner?.equals(req.user._id)) {
+    throw new Unauthorized();
+  }
+
+  const lodgings = await CampingLodging.find({ camping: camping._id }, '_id').lean();
+  await Promise.all([
+    Camping.deleteOne({ _id: camping._id }),
+    CampingUnit.deleteMany({ lodging: { $in: lodgings.map((l) => l._id) } }),
+    CampingLodging.deleteMany({ camping: camping._id }),
+  ]);
+  res.json({ message: 'Camping deleted successfully' });
 };
 
 export default campingController;

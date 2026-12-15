@@ -2,7 +2,7 @@ import { Schema, model } from 'mongoose';
 import databaseSchema from './database.js';
 import CampingRelation from './campingRelation.js';
 import { arrayToObj } from '../helpers/functions.js';
-import { Unauthorized } from '../errors/Unauthorized.js';
+import { Unauthorized } from '../errors.js';
 const campingSchema = databaseSchema.clone();
 
 const location = {

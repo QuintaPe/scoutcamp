@@ -31,7 +31,7 @@ BookingSchema.statics.getCampingBookings = async function (
   opts
 ) {
   const Booking = this;
-  const { page, size, filters, sort, fields, populate } = opts;
+  const { page, size, filters, sort, fields, populate } = opts ?? {};
 
   const searchFilters = { ...filters, camping };
 
@@ -52,7 +52,7 @@ BookingSchema.statics.getCampingBookings = async function (
 
 BookingSchema.statics.getUserBookings = async function (user, opts) {
   const Booking = this;
-  const { page, size, filters, sort, fields, populate } = opts;
+  const { page, size, filters = {}, sort, fields, populate } = opts ?? {};
   if (user) {
     filters.user = user;
   }
