@@ -1,4 +1,4 @@
-import { Component, Inject, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { NgTemplateOutlet } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,14 +12,15 @@ import { MatIconModule } from '@angular/material/icon';
 })
 
 export class PopupComponent {
-  constructor(
-    public dialogRef: MatDialogRef<PopupComponent>,
-    @Inject(MAT_DIALOG_DATA)
-    public data: {
-      headerText: string;
-      template: TemplateRef<any>;
-    }
-  ) {
+  dialogRef = inject<MatDialogRef<PopupComponent>>(MatDialogRef);
+  data = inject<{
+    headerText: string;
+    template: TemplateRef<any>;
+}>(MAT_DIALOG_DATA);
+
+  constructor() {
+    const dialogRef = this.dialogRef;
+
     dialogRef.disableClose = true;
   }
 

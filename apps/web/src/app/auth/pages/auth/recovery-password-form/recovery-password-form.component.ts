@@ -1,18 +1,20 @@
 import { Component, OnInit, inject, Input, ChangeDetectionStrategy } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '@auth/services/auth.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { ErrorService } from '@app/core/services/errors.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { Router } from '@angular/router';
 import { AUTH_ROUTES } from '@app/core/routes';
+import { InputTextComponent } from '../../../../shared/components/inputs/input-text/input-text.component';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
 
 @Component({
     selector: 'app-recovery-password-form',
     templateUrl: './recovery-password-form.component.html',
     styleUrls: ['./recovery-password-form.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, InputTextComponent, ButtonComponent, TranslatePipe]
 })
 export class RecoveryPasswordFormComponent implements OnInit {
   @Input() token = '';

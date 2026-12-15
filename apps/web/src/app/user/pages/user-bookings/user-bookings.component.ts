@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ViewChild, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, inject, TemplateRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
@@ -9,15 +9,22 @@ import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { daysBetweenDates, formatDate, formatNumber } from '@utils/functions';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
+import { CampingRowComponent } from '../../../camping/components/camping-row/camping-row.component';
+import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
+import { InputStarsComponent } from '../../../shared/components/inputs/input-stars/input-stars.component';
+import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 @Component({
     selector: 'app-user-bookings',
     templateUrl: './user-bookings.component.html',
     styleUrls: ['./user-bookings.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, TableComponent, CampingRowComponent, InputTextComponent, InputStarsComponent, InputTextAreaComponent, ButtonComponent, TranslatePipe]
 })
 
 export class UserBookingsComponent implements OnInit {
@@ -41,8 +48,8 @@ export class UserBookingsComponent implements OnInit {
   protected loading = false;
   protected tableFlagRefresh: number = 0;
 
-  @ViewChild('popupInfoTemplate') popupInfoTemplate!: TemplateRef<any>;
-  @ViewChild('popupRatingTemplate') popupRatingTemplate!: TemplateRef<any>;
+  readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
+  readonly popupRatingTemplate = viewChild<TemplateRef<any>>('popupRatingTemplate');
 
   setColumns = () => {
     this.columns = [
@@ -135,7 +142,7 @@ export class UserBookingsComponent implements OnInit {
     this.dialog.open(PopupComponent, {
       data: {
         headerText: this.translate.instant('campsite.viewBooking'),
-        template: this.popupInfoTemplate,
+        template: this.popupInfoTemplate(),
       },
       width: '80vw',
     });
@@ -162,7 +169,7 @@ export class UserBookingsComponent implements OnInit {
     this.popupRef = this.dialog.open(PopupComponent, {
       data: {
         headerText: this.translate.instant(row?.relation?.review ? 'campsite.yourReview' : 'campsite.addReview'),
-        template: this.popupRatingTemplate,
+        template: this.popupRatingTemplate(),
       },
       width: '80vw',
     });

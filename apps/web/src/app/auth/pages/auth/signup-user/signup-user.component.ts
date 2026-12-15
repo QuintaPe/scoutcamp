@@ -1,17 +1,19 @@
 import { Component, OnInit, inject, Input, ChangeDetectionStrategy } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
+import { UntypedFormControl, UntypedFormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@auth/services/auth.service';
 import { User } from '@models/user';
 import { ErrorService } from '@app/core/services/errors.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { InputTextComponent } from '../../../../shared/components/inputs/input-text/input-text.component';
+import { ButtonComponent } from '../../../../shared/components/button/button.component';
 
 @Component({
     selector: 'app-signup-user',
     templateUrl: './signup-user.component.html',
     styleUrls: ['./signup-user.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, FormsModule, InputTextComponent, RouterLink, ButtonComponent, TranslatePipe]
 })
 export class SignupUserComponent implements OnInit{
   @Input() redirectTo = '';

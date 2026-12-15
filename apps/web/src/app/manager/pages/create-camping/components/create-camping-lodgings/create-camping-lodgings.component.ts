@@ -3,10 +3,10 @@ import {
   Input,
   inject,
   TemplateRef,
-  ViewChild,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  viewChild
 } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from '@shared/components/popup/popup.component';
 import { CampingUnit } from '@app/core/models/campingUnit';
@@ -18,13 +18,19 @@ import {
 } from '@angular/forms';
 import { ErrorService } from '@app/core/services/errors.service';
 import { InputTextComponent } from '@app/shared/components/inputs/input-text/input-text.component';
+import { ButtonComponent } from '../../../../../shared/components/button/button.component';
+import { MatIcon } from '@angular/material/icon';
+import { InputSelectComponent } from '../../../../../shared/components/inputs/input-select/input-select.component';
+import { InputTextComponent as InputTextComponent_1 } from '../../../../../shared/components/inputs/input-text/input-text.component';
+import { TableComponent } from '../../../../../shared/components/table/table.component';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
     selector: 'app-create-camping-lodgings',
     templateUrl: './create-camping-lodgings.component.html',
     styleUrls: ['../../create-camping.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ButtonComponent, MatIcon, InputSelectComponent, InputTextComponent_1, TableComponent, TranslatePipe, CurrencyPipe]
 })
 export class CreateCampingLodgingsComponent {
   @Input() camping: string = '';
@@ -33,8 +39,7 @@ export class CreateCampingLodgingsComponent {
   page = 0;
   tableRefreshFlag = 0;
 
-  @ViewChild('popupTemplate')
-  popupTemplate!: TemplateRef<any>;
+  readonly popupTemplate = viewChild<TemplateRef<any>>('popupTemplate');
 
   protected translate = inject(TranslateService);
   protected dialog = inject(MatDialog);
@@ -99,7 +104,7 @@ export class CreateCampingLodgingsComponent {
     this.dialog.open(PopupComponent, {
       data: {
         headerText: this.translate.instant('campsite.addLodging'),
-        template: this.popupTemplate,
+        template: this.popupTemplate(),
       },
       width: '80vw',
     });

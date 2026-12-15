@@ -1,7 +1,7 @@
 <app-nav-bar />
 
 <div class="app-container">
-  <router-outlet></router-outlet>
+  <router-outlet />
   @if (errorService.getError(); as error) {
     <div class="alert" [ngClass]="['alert-danger']" role="alert">
       <strong>{{ getMessageError(error) }}</strong>

@@ -4,14 +4,16 @@ import { CampingService } from '@app/camping/services/camping.service';
 import { ADMIN_ROUTES } from '@app/core/routes';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
 
 @Component({
     selector: 'app-admin-campings',
     templateUrl: './admin-campings.component.html',
     styleUrls: ['./admin-campings.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, TableComponent, TranslatePipe]
 })
 
 export class AdminCampingsComponent {

@@ -1,5 +1,5 @@
-import { Component, Input, OnInit, TemplateRef, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component, Input, OnInit, TemplateRef, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { daysBetweenDates, formatDate, formatNumber, getFullName } from '@utils/functions';
 import { CampingService } from '@app/camping/services/camping.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
@@ -8,13 +8,16 @@ import { User } from '@app/core/models/user';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { Router } from '@angular/router';
 import { MANAGER_ROUTES } from '@app/core/routes';
+import { TableComponent } from '../../../../../shared/components/table/table.component';
+import { AvatarComponent } from '../../../../../shared/components/Avatar/avatar.component';
+import { InputTextComponent } from '../../../../../shared/components/inputs/input-text/input-text.component';
 
 @Component({
     selector: 'app-camping-management-table',
     templateUrl: './camping-management-table.component.html',
     styleUrls: ['./camping-management-table.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [TableComponent, AvatarComponent, InputTextComponent, TranslatePipe]
 })
 export class CampingManagementTableComponent implements OnInit {
   @Input() id: string = '';
@@ -34,7 +37,7 @@ export class CampingManagementTableComponent implements OnInit {
   protected daysBetweenDates = daysBetweenDates;
   protected getFullName = getFullName;
 
-  @ViewChild('popupInfoTemplate') popupInfoTemplate!: TemplateRef<any>;
+  readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
 
   setColumns = () => {
     this.columns = [
@@ -144,7 +147,7 @@ export class CampingManagementTableComponent implements OnInit {
   showBookInfo = (id: string, row: any) => {
     this.actualBooking = row;
     const title = this.translate.instant('campsite.viewBooking')
-    this.popupService.open(title, this.popupInfoTemplate);
+    this.popupService.open(title, this.popupInfoTemplate());
   }
 
   changeBookingStatus = async (id: string, status: string) => {

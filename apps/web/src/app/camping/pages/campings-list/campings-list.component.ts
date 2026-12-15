@@ -12,6 +12,10 @@ import { CampingService } from '@app/camping/services/camping.service';
 import { CAMPINGS_ROUTES } from '@app/core/routes';
 import { Camping } from '@models/camping';
 import { CampingRowComponent } from '../../components/camping-row/camping-row.component';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { CampingSearcherComponent } from '../../../shared/components/camping-searcher/camping-searcher.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-campings-list',
@@ -19,7 +23,7 @@ import { CampingRowComponent } from '../../components/camping-row/camping-row.co
     styleUrls: ['./campings-list.component.scss'],
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, CampingSearcherComponent, TableComponent, TranslatePipe]
 })
 export class CampingsListComponent {
   @Input() lat: string = '';

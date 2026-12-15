@@ -5,13 +5,18 @@ import { ConversationRowComponent } from '@app/user/pages/user-conversations/con
 import { MANAGER_ROUTES } from '@app/core/routes';
 import { AuthService } from '@app/auth/services/auth.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
+import { AlertComponent } from '../../../shared/components/Alert/alert.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-manager-conversations',
     templateUrl: './manager-conversations.component.html',
     styleUrls: ['./manager-conversations.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, ButtonComponent, TableComponent, AlertComponent, TranslatePipe]
 })
 
 export class ManagerConversationsComponent {

@@ -1,9 +1,9 @@
 import { Injectable, inject } from '@angular/core';
-import { JwtHelperService } from '@auth0/angular-jwt';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { User } from '@models/user';
 import { fetch } from '@utils/api';
+import { decodeToken, isTokenExpired } from '@utils/jwt';
 import { ErrorService } from '@app/core/services/errors.service';
 
 @Injectable({
@@ -14,7 +14,6 @@ export class AuthService {
   public loading: boolean = true;
   timeoutRef: any;
 
-  private jwtHelper = inject(JwtHelperService);
   public translate = inject(TranslateService);
   public router = inject(Router);
   public errorService = inject(ErrorService);
@@ -75,7 +74,7 @@ export class AuthService {
   async setLoggedUser() {
     this.loading = true;
     const token = localStorage.getItem('token');
-    const decoded = token ? this.jwtHelper.decodeToken(token) : null;
+    const decoded = token ? decodeToken(token) : null;
     try {
       this.user = decoded ? await fetch('GET', `users/${decoded.user._id}`) : null;
       this.loading = false;
@@ -86,7 +85,7 @@ export class AuthService {
 
   get userToken(): string | null {
     const token = localStorage.getItem('token');
-    if (!token || this.jwtHelper.isTokenExpired(token)) {
+    if (!token || isTokenExpired(token)) {
       return null;
     }
 

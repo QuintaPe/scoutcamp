@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { NgClass, UpperCasePipe } from '@angular/common';
 import { CdkPortal } from '@angular/cdk/portal';
@@ -27,5 +27,5 @@ export class AvatarComponent {
   @Input() loading: boolean = false;
   FILES_BASE_URL = environment.api.FILES_BASE_URL;
 
-  @ViewChild(CdkPortal) public contentTemplate!: CdkPortal;
+  public readonly contentTemplate = viewChild(CdkPortal);
 }

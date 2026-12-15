@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Input, Component, OnInit, Output, EventEmitter, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterModule } from '@angular/router';
@@ -16,13 +16,13 @@ import environment from 'src/environments/environment';
     styleUrls: ['./camping-row.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
-        RouterModule,
-        CommonModule,
-        SvgIconComponent,
-        MatIconModule,
-        TranslatePipe,
-        SkeletonComponent,
-    ]
+    RouterModule,
+    SvgIconComponent,
+    MatIconModule,
+    TranslatePipe,
+    SkeletonComponent,
+    NgClass
+]
 })
 export class CampingRowComponent implements OnInit{
   @Input() _id = '';

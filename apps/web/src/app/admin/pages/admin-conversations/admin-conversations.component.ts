@@ -1,13 +1,16 @@
 import { Component, Type, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ConversationRowComponent } from '@app/user/pages/user-conversations/conversation-row/conversation-row.component';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-admin-conversations',
     templateUrl: './admin-conversations.component.html',
     styleUrls: ['./admin-conversations.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, TableComponent, TranslatePipe]
 })
 
 export class AdminConversationsComponent {

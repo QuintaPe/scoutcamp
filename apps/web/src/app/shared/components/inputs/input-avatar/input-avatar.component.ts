@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy, inject } from '@angular/core';
 import { DocumentService } from '@core/services/document.service';
 import environment from 'src/environments/environment';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,6 +13,8 @@ import { MatIconModule } from '@angular/material/icon';
 })
 
 export class InputAvatarComponent implements OnChanges {
+  documentService = inject(DocumentService);
+
   @Input() class:string = '';
   @Input() type:string = 'user';
   @Input() preText:string = '';
@@ -26,8 +28,6 @@ export class InputAvatarComponent implements OnChanges {
   uploading = false;
   file: any = null
   FILES_BASE_URL = environment.api.FILES_BASE_URL
-
-  constructor(public documentService: DocumentService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['value'] && this.value && !this.file) {

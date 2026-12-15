@@ -1,13 +1,17 @@
 import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MANAGER_ROUTES } from '@app/core/routes';
 import { TranslateService } from '@ngx-translate/core';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { TabsComponent } from '../../../shared/components/tabs/tabs.component';
+import { CampingManagementTableComponent } from './components/camping-management-table/camping-management-table.component';
+import { CampingConversationsComponent } from '../camping-conversations/camping-conversations.component.';
 
 @Component({
     selector: 'app-camping-management',
     templateUrl: './camping-management.component.html',
     styleUrls: ['./camping-management.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, TabsComponent, CampingManagementTableComponent, CampingConversationsComponent]
 })
 export class CampingManagementComponent implements OnInit {
   @Input() id: string = '';

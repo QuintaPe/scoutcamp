@@ -14,25 +14,25 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'auth',
-    loadChildren: () => import('./auth/auth.module').then((m) => m.AuthModule)
+    loadChildren: () => import('./auth/auth.routes').then((m) => m.routes)
   },
   {
     path: 'campings',
-    loadChildren: () => import('./camping/camping.module').then((m) => m.CampingModule),
+    loadChildren: () => import('./camping/camping.routes').then((m) => m.routes),
   },
   {
     path: 'user',
-    loadChildren: () => import('./user/user.module').then((m) => m.UserModule),
+    loadChildren: () => import('./user/user.routes').then((m) => m.routes),
     canActivate: [() => allowedRole('user')]
   },
   {
     path: 'manager',
-    loadChildren: () => import('./manager/manager.module').then((m) => m.ManagerModule),
+    loadChildren: () => import('./manager/manager.routes').then((m) => m.routes),
     canActivate: [() => allowedRole('manager')]
   },
   {
     path: 'admin',
-    loadChildren: () => import('./admin/admin.module').then((m) => m.AdminModule),
+    loadChildren: () => import('./admin/admin.routes').then((m) => m.routes),
     canActivate: [() => allowedRole('admin')]
   },
   {

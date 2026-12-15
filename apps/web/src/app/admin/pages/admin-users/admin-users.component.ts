@@ -1,4 +1,4 @@
-import { Component, inject, ViewChild, TemplateRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, TemplateRef, OnInit, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { User } from '@app/core/models/user';
@@ -7,14 +7,17 @@ import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
+import { ProfileComponent } from '../../../shared/components/Profile/profile.component';
 
 @Component({
     selector: 'app-admin-users',
     templateUrl: './admin-users.component.html',
     styleUrls: ['./admin-users.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, TableComponent, ProfileComponent, TranslatePipe]
 })
 
 export class AdminUsersComponent implements OnInit {
@@ -30,7 +33,7 @@ export class AdminUsersComponent implements OnInit {
   public dialogRef: MatDialogRef<PopupComponent>;
   private router = inject(Router);
 
-  @ViewChild('editUserTemplate') editUserTemplate!: TemplateRef<any>;
+  readonly editUserTemplate = viewChild<TemplateRef<any>>('editUserTemplate');
 
   setColumns = () => {
     this.columns = [
@@ -114,7 +117,7 @@ export class AdminUsersComponent implements OnInit {
     this.dialogRef = this.dialog.open(PopupComponent, {
       data: {
         headerText: this.translate.instant('campsite.addLodging'),
-        template: this.editUserTemplate,
+        template: this.editUserTemplate(),
       },
       width: '80vw',
     });

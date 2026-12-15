@@ -1,8 +1,4 @@
-import {
-  Component, Input, Output,
-  ElementRef, EventEmitter, ViewChild, HostListener,
-  ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, Input, Output, ElementRef, EventEmitter, HostListener, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
 
@@ -21,6 +17,8 @@ interface Option {
     imports: [PortalModule, SkeletonComponent, MatIconModule]
 })
 export class InputSelectComponent {
+  private overlay = inject(Overlay);
+
   @Input() class: string = '';
   @Input() icon: string = '';
   @Input() preText: string = '';
@@ -43,11 +41,9 @@ export class InputSelectComponent {
   }
   selectedIndex= 0;
 
-  @ViewChild('select') public select!: ElementRef;
-  @ViewChild(CdkPortal) public contentTemplate!: CdkPortal;
+  public readonly select = viewChild<ElementRef>('select');
+  public readonly contentTemplate = viewChild(CdkPortal);
   private overlayRef!: OverlayRef;
-
-  constructor(private overlay: Overlay) {}
 
   @HostListener('window:resize')
   onResize() {
@@ -84,7 +80,7 @@ export class InputSelectComponent {
 
   public showDropdown(): void {
     this.overlayRef = this.overlay.create(this.getOverlayConfig());
-    this.overlayRef.attach(this.contentTemplate);
+    this.overlayRef.attach(this.contentTemplate());
     this.syncWidth();
     this.overlayRef.backdropClick().subscribe(() => this.hide());
     this.overlayRef.keydownEvents().subscribe((event: KeyboardEvent) => {
@@ -103,7 +99,7 @@ export class InputSelectComponent {
   private syncWidth(): void {
     if (this.overlayRef) {
       const refRectWidth =
-        this.select.nativeElement.getBoundingClientRect().width;
+        this.select().nativeElement.getBoundingClientRect().width;
       this.overlayRef.updateSize({ width: refRectWidth });
     }
   }
@@ -111,7 +107,7 @@ export class InputSelectComponent {
   private getOverlayConfig(): OverlayConfig {
     const positionStrategy = this.overlay
       .position()
-      .flexibleConnectedTo(this.select.nativeElement)
+      .flexibleConnectedTo(this.select().nativeElement)
       .withPush(true)
       .withPositions([
         {

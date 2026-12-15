@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Output, Input, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -7,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
     templateUrl: './input-stars.component.html',
     styleUrls: ['./input-stars.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule, CommonModule]
+    imports: [MatIconModule]
 })
 export class InputStarsComponent {
   @Input() disabled = false;
