@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { GoogleMapsModule } from '@angular/google-maps';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 // Shared
 import { InputSelectComponent } from '@shared/components/inputs/input-select/input-select.component';
@@ -56,7 +56,7 @@ import { AlertComponent } from '@app/shared/components/Alert/alert.component';
     ManagerRoutingModule,
     ReactiveFormsModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     GoogleMapsModule,
     MatDialogModule,
     MatIconModule,

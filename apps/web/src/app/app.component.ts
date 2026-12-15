@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { RouterOutlet } from '@angular/router';
 import { NavBarComponent } from './shared/components/nav-bar/nav-bar.component';
 import { AuthService } from './auth/services/auth.service';
@@ -18,7 +18,7 @@ import environment from 'src/environments/environment';
     RouterOutlet,
     NgClass,
     MatIconModule,
-    TranslateModule
+    TranslatePipe
 ]
 })
 export class AppComponent implements OnInit {
@@ -30,7 +30,6 @@ export class AppComponent implements OnInit {
   protected errorService = inject(ErrorService);
 
   ngOnInit(): void {
-    this.translate.setDefaultLang('en');
     this.translate.use(
       this.authService.user?.lang || this.translate.getBrowserLang() || 'es'
     );

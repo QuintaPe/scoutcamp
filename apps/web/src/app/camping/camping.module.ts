@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { GoogleMapsModule } from '@angular/google-maps';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { GalleryModule } from 'ng-gallery';
 
 // Shared
@@ -54,7 +54,7 @@ import { CampingRoutingModule } from './camping-routing.module';
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     OverlayModule,
     MatIconModule,
     GoogleMapsModule,

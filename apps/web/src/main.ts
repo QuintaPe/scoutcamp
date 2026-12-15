@@ -1,12 +1,12 @@
 import { enableProdMode, APP_INITIALIZER, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
-import { withInterceptorsFromDi, provideHttpClient, HttpClient, withXhr } from '@angular/common/http';
+import { withInterceptorsFromDi, provideHttpClient, withXhr } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import environment from './environments/environment';
 
 // Modules
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateService } from '@ngx-translate/core';
 import { JwtModule } from '@auth0/angular-jwt';
 
 // App
@@ -41,13 +41,6 @@ bootstrapApplication(AppComponent, {
         },
       }),
 
-      TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useFactory: (http: HttpClient) => new TranslateHttpLoader(http, './i18n/', '.json'),
-          deps: [HttpClient],
-        },
-      }),
     ),
     {
       provide: APP_INITIALIZER,
@@ -62,6 +55,10 @@ bootstrapApplication(AppComponent, {
         imageSize: 'cover'
       }
     },
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' }),
+      fallbackLang: 'en',
+    }),
     provideAnimations(),
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideRouter(APP_ROUTES, withComponentInputBinding()),

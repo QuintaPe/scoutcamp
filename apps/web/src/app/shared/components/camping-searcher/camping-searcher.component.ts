@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { InputDateRangeComponent } from '../inputs/input-date-range/input-date-range.component';
 import { InputCitiesComponent } from '../inputs/input-cities/input-cities.component';
 import { ErrorService } from '@app/core/services/errors.service';
@@ -24,7 +24,7 @@ import { ErrorService } from '@app/core/services/errors.service';
         InputCitiesComponent,
         InputDateRangeComponent,
         ButtonComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None

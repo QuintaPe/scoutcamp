@@ -7,7 +7,7 @@ import { MANAGER_ROUTES } from '@app/core/routes';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { SkeletonComponent } from '@app/shared/components/skeleton/skeleton.component';
 import { SvgIconComponent } from '@app/shared/components/svg-icon/svg-icon.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import environment from 'src/environments/environment';
 
 @Component({
@@ -20,7 +20,7 @@ import environment from 'src/environments/environment';
         CommonModule,
         SvgIconComponent,
         MatIconModule,
-        TranslateModule,
+        TranslatePipe,
         SkeletonComponent,
     ]
 })

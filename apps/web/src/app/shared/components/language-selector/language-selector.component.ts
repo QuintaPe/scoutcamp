@@ -13,7 +13,7 @@ import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 export class LanguageSelectorComponent implements OnInit {
   showOptions = false;
   lang: string = ''
-  langs: string[] = [];
+  langs: readonly string[] = [];
   timeoutRef: any;
 
   protected translate = inject(TranslateService);

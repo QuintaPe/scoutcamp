@@ -21,7 +21,7 @@ import { InputSelectComponent } from '../inputs/input-select/input-select.compon
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { DynamicIoModule } from 'ng-dynamic-component';
 import { AvatarComponent } from '../Avatar/avatar.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-table',
@@ -36,7 +36,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         InputSelectComponent,
         MatPaginatorModule,
         DynamicIoModule,
-        TranslateModule,
+        TranslatePipe,
     ]
 })
 export class TableComponent implements OnInit, AfterViewInit, OnChanges {

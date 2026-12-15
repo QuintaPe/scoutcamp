@@ -5,9 +5,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatDateRangePicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import moment from 'moment';
 // Locales de moment para los idiomas de la app (en viene incluido).
 import 'moment/locale/es';
@@ -29,7 +30,7 @@ const MY_FORMAT = {
     templateUrl: './input-date-range.component.html',
     styleUrls: ['./input-date-range.component.scss'],
     imports: [
-    TranslateModule,
+    TranslatePipe,
     ReactiveFormsModule,
     MatDatepickerModule,
     MatFormFieldModule,
@@ -59,6 +60,10 @@ export class InputDateRangeComponent {
   ) {
     const lang = authService.user?.lang || translate.getBrowserLang() || 'es';
     dateAdapter.setLocale(lang);
+    // El calendario sigue al idioma elegido en el selector.
+    translate.onLangChange
+      .pipe(takeUntilDestroyed())
+      .subscribe(({ lang }) => dateAdapter.setLocale(lang));
   }
 
   ngOnInit(): void {

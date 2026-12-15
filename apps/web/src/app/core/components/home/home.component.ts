@@ -3,13 +3,13 @@ import { Router } from '@angular/router';
 import { CAMPINGS_ROUTES } from '@app/core/routes';
 import { CampingSearcherComponent } from '@app/shared/components/camping-searcher/camping-searcher.component';
 import { PanelComponent } from '@app/shared/components/panel/panel.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-home',
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.scss'],
-    imports: [PanelComponent, CampingSearcherComponent, TranslateModule],
+    imports: [PanelComponent, CampingSearcherComponent, TranslatePipe],
     changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None
 })

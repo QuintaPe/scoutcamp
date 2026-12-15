@@ -4,7 +4,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 // Shared
 import { PanelComponent } from '@shared/components/panel/panel.component';
@@ -44,7 +44,7 @@ import { SkeletonComponent } from '@app/shared/components/skeleton/skeleton.comp
     UserRoutingModule,
     ReactiveFormsModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     OverlayModule,
     MatIconModule,
     MatDialogModule,

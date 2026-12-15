@@ -3,7 +3,7 @@ import { InputSelectComponent } from '../inputs/input-select/input-select.compon
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
 import { InputAvatarComponent } from '../inputs/input-avatar/input-avatar.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { User } from '@app/core/models/user';
 import { UserService } from '@app/user/services/user.service';
 import { AuthService } from '@app/auth/services/auth.service';
@@ -18,7 +18,7 @@ import { AuthService } from '@app/auth/services/auth.service';
         InputTextComponent,
         InputSelectComponent,
         ButtonComponent,
-        TranslateModule,
+        TranslatePipe,
     ]
 })
 
