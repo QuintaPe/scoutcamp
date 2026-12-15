@@ -39,7 +39,7 @@ campingUnitSchema.statics.createOrUpdate = async function (
       }
       campingUnitsOperations.push({
         updateOne: {
-          filter: { _id: unit._id },
+          filter: { _id: unit._id, lodging },
           update: { $set: unit },
         },
       });

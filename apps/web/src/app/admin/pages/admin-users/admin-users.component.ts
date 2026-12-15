@@ -46,17 +46,13 @@ export class AdminUsersComponent implements OnInit {
       },
       {
         field: 'attributes',
-        name: 'Nombre',
-        type: 'html',
-        preRender: (v: any, row: any) => `
-          <div>${v.firstname} ${v.lastname}</div>
-          <div class='fs-sm fc-secondary'>${row.email}</div>
-        `,
+        name: this.translate.instant('common.name'),
+        type: 'lines',
+        preRender: (v: any, row: any) => [`${v.firstname} ${v.lastname}`, row.email],
       },
       {
         field: 'role',
         name: this.translate.instant('user.role'),
-        type: 'html',
         width: '100',
         preRender: (v: string) => this.translate.instant(`user.roles.${v}`),
       },
@@ -93,18 +89,10 @@ export class AdminUsersComponent implements OnInit {
 
   handleDeleteUser = async (id: string) => {
     const confirmed = await this.dialogService.open(
-      'confirmDanger', 'Estas seguro?'
+      'confirmDanger', this.translate.instant('user.deleteQuestion')
     );
-    if (confirmed) {
-      const ref = this.dialogService.openLoading();
-      try {
-        await this.userService.deleteUser(id);
-        ref.close();
-        this.tableFlagRefresh += 1;
-      } catch (err) {
-        ref.close();
-        await this.dialogService.open('danger', 'Error');
-      }
+    if (confirmed && await this.dialogService.withLoading(() => this.userService.deleteUser(id))) {
+      this.tableFlagRefresh += 1;
     }
   };
 
@@ -129,15 +117,9 @@ export class AdminUsersComponent implements OnInit {
   }
 
   openChat = async (id: string) => {
-    const ref = this.dialogService.openLoading();
-
-    try {
-      const conversation = await this.conversationService.createConversation('User', id);
+    const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('User', id));
+    if (conversation) {
       this.router.navigateByUrl(ADMIN_ROUTES.setConversation(conversation._id));
-    } catch (err) {
-      await this.dialogService.open('danger', 'Error');
     }
-
-    ref.close();
   }
 }

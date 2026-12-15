@@ -3,8 +3,72 @@
 @use 'breakpoints' as *;
 @use 'mixins' as *;
 
-.create-camping {
-  position: relative;
+h2 {
+  font-size: 18px;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+  li {
+    flex: 1;
+    border-top: 4px solid $borderGrey;
+    &.done,
+    &.current {
+      border-color: $primary;
+    }
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    background: none;
+    color: $textColorLight;
+    text-align: left;
+    cursor: pointer;
+    &:disabled {
+      cursor: default;
+    }
+  }
+  .number {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: $surfaceDisabled;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .done .number,
+  .current .number {
+    background-color: $primary;
+    color: $onPrimary;
+  }
+  .current button {
+    color: $textColor;
+    font-weight: 600;
+  }
+  mat-icon {
+    font-size: 16px;
+  }
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 0;
+  color: $textColorLight;
 }
 
 .map-container {
@@ -25,57 +89,50 @@
   }
 }
 
-.location-preText {
-  display: inline-block;
-  position: relative;
-  top: 10px;
-  left: 14px;
-  font-size: 14px;
-  color: $primary;
-  font-weight: 700;
-  background-color: $surface;
-  z-index: 1;
-  padding: 0 10px;
-  height: 18px;
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 24px 16px;
+  margin-top: 24px;
 }
 
 .camping-lodgings {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  .camping-lodging {
-    width: calc(100% / 3 - 7px);
-    border: 1px solid $borderGrey;
-    border-radius: $borderRadiusLight;
-    padding: 15px;
-    min-height: 150px;
-    cursor: pointer;
-    .camping-lodging--type {
-      display: flex;
-      align-items: center;
-    }
-    .camping-lodging--info {
-      margin-top: 15px;
-      div {
-        display: flex;
-        align-items: center;
-        font-size: 14px;
-        margin-bottom: 5px;
-        span {
-          font-size: 14px;
-          color: $textColorLight;
-        }
-      }
-    }
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
 
-    mat-icon {
-      font-size: 16px;
-      margin-right: 8px;
-    }
-    &:hover {
-      background-color: $primary-15;
-    }
+.camping-lodging {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  &:hover {
+    box-shadow: $boxShadowMedium;
   }
+  strong {
+    font-size: 17px;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: $textColorLight;
+    font-size: 14px;
+  }
+  mat-icon {
+    font-size: 18px;
+  }
+}
+
+.no-lodgings {
+  color: $textColorLight;
 }
 
 .units-table {
@@ -86,18 +143,16 @@
   }
 }
 
-@media (max-width: $breakpoint-md) {
-  .camping-lodgings{
-    .camping-lodging {
-      width: calc(100% / 2 - 5px);
-    }
-  }
-}
-
 @media (max-width: $breakpoint-sm) {
-  .camping-lodgings{
-    .camping-lodging {
-      width: 100%;
-    }
+  // En el móvil solo se lee el paso actual.
+  .steps li:not(.current) .step-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .steps .current {
+    flex: 2;
   }
 }

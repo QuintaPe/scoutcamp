@@ -1,6 +1,8 @@
 import { Component, Input, OnInit, TemplateRef, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { daysBetweenDates, formatDate, formatNumber, getFullName } from '@utils/functions';
+import { bookingColumns } from '@app/camping/components/booking-columns';
+import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
+import { TranslateService } from '@ngx-translate/core';
+import { daysBetweenDates, getFullName } from '@utils/functions';
 import { CampingService } from '@app/camping/services/camping.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupService } from '@app/shared/components/popup/popup.service';
@@ -9,15 +11,13 @@ import { ConversationService } from '@app/core/services/conversation.service';
 import { Router } from '@angular/router';
 import { MANAGER_ROUTES } from '@app/core/routes';
 import { TableComponent } from '../../../../../shared/components/table/table.component';
-import { AvatarComponent } from '../../../../../shared/components/Avatar/avatar.component';
-import { InputTextComponent } from '../../../../../shared/components/inputs/input-text/input-text.component';
 
 @Component({
     selector: 'app-camping-management-table',
     templateUrl: './camping-management-table.component.html',
     styleUrl: './camping-management-table.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [TableComponent, AvatarComponent, InputTextComponent, TranslatePipe]
+    imports: [BookingDetailComponent, TableComponent]
 })
 export class CampingManagementTableComponent implements OnInit {
   @Input() id: string = '';
@@ -33,9 +33,6 @@ export class CampingManagementTableComponent implements OnInit {
   protected actualBooking: any = null;
   protected columns:any;
 
-  protected formatDate = formatDate;
-  protected daysBetweenDates = daysBetweenDates;
-  protected getFullName = getFullName;
 
   readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
 
@@ -45,44 +42,15 @@ export class CampingManagementTableComponent implements OnInit {
         field: 'user',
         type: 'avatar',
         width: 35,
-        fieldName: (row: any) => getFullName(row.user.attributes),
-        preRender: (user: User) => user.attributes?.avatar?._id,
+        fieldName: (row: any) => getFullName(row.user?.attributes),
+        preRender: (user: User) => user?.attributes?.avatar?._id,
       },
       {
         field: 'user',
         name: this.translate.instant('user.roles.user'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (user: User) => getFullName(user.attributes),
+        preRender: (user: User) => getFullName(user?.attributes),
       },
-      {
-        field: 'entryDate',
-        name: this.translate.instant('campsite.entryDate'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (entryDate: Date) => formatDate(entryDate),
-      },
-      {
-        field: 'exitDate',
-        name: this.translate.instant('campsite.exitDate'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (exitDate: Date) => formatDate(exitDate),
-      },
-      {
-        field: 'totalCost',
-        name: this.translate.instant('campsite.price'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (price: number) => formatNumber(price, { currency: '€' }),
-      },
-      {
-        field: 'status',
-        name: this.translate.instant('campsite.status'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (status: string) => this.translate.instant('campsite.' + status),
-      },
+      ...bookingColumns(this.translate),
       {
         type: 'menu',
         width: 40,
@@ -130,20 +98,6 @@ export class CampingManagementTableComponent implements OnInit {
     return this.campingService.getCampingBookings(this.id, page, size, search, filters, sort || '-entryDate')
   }
 
-  async handleDeleteBooking(booking: string) {
-    const confirmed = await this.dialogService.open('confirmDanger', this.translate.instant('campsite.confirmDeleteBooking'));
-    if (confirmed) {
-      const ref = this.dialogService.openLoading();
-      try {
-        await this.campingService.deleteCampingBooking(this.id, booking);
-        ref.close();
-        this.tableFlagRefresh += 1;
-      } catch (err) {
-        ref.close();
-      }
-    }
-  }
-
   showBookInfo = (id: string, row: any) => {
     this.actualBooking = row;
     const title = this.translate.instant('campsite.viewBooking')
@@ -170,28 +124,16 @@ export class CampingManagementTableComponent implements OnInit {
     }
     const confirmed = await this.dialogService.open(type, this.translate.instant(message));
     if (confirmed) {
-      const ref = this.dialogService.openLoading();
-      try {
-        await this.campingService.changeBookingStatus(this.id, id, status);
-        ref.close();
+      if (await this.dialogService.withLoading(() => this.campingService.changeBookingStatus(this.id, id, status))) {
         this.tableFlagRefresh += 1;
-      } catch (err) {
-        await this.dialogService.open('danger', 'Error');
-        ref.close();
       }
     }
   }
 
   openChat = async (row: any) => {
-    const ref = this.dialogService.openLoading();
-
-    try {
-      const conversation = await this.conversationService.createConversation('User', row.user.id, this.id);
+    const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('User', row.user._id, this.id));
+    if (conversation) {
       this.router.navigateByUrl(MANAGER_ROUTES.setConversation(conversation._id));
-    } catch (err) {
-      await this.dialogService.open('danger', 'Error');
     }
-
-    ref.close();
   }
 }

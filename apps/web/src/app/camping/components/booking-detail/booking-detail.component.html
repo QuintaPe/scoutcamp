@@ -1,0 +1,61 @@
+<div class="heading">
+  @if (showUser) {
+    <app-avatar
+      [size]="44"
+      [title]="getFullName(booking.user?.attributes)"
+      [src]="booking.user?.attributes?.avatar?._id ?? ''"
+    />
+  }
+  <div class="names">
+    @if (showUser) {
+      <strong>{{ getFullName(booking.user?.attributes) }}</strong>
+    }
+    @if (booking.camping?.name) {
+      <a [routerLink]="['/campings', booking.camping._id]" mat-dialog-close>{{ booking.camping.name }}</a>
+      <span class="muted">{{ booking.camping.location?.locality }}</span>
+    }
+  </div>
+  <app-booking-status [status]="booking.status" />
+</div>
+
+<h3>{{ 'campsite.bookingData' | translate }}</h3>
+<dl>
+  <div>
+    <dt>{{ 'campsite.entryDate' | translate }}</dt>
+    <dd>{{ formatDate(booking.entryDate) }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'campsite.exitDate' | translate }}</dt>
+    <dd>{{ formatDate(booking.exitDate) }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'campsite.totalNights' | translate }}</dt>
+    <dd>{{ nights }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'campsite.price' | translate }}</dt>
+    <dd>{{ price }}</dd>
+  </div>
+  @if (units) {
+    <div class="wide">
+      <dt>{{ 'campsite.units' | translate }}</dt>
+      <dd>{{ units }}</dd>
+    </div>
+  }
+</dl>
+
+<h3>{{ 'campsite.leaderData' | translate }}</h3>
+<dl>
+  <div class="wide">
+    <dt>{{ 'common.name' | translate }}</dt>
+    <dd>{{ getFullName(booking.manager) }}</dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'common.email' | translate }}</dt>
+    <dd><a [href]="'mailto:' + booking.manager?.email">{{ booking.manager?.email }}</a></dd>
+  </div>
+  <div class="wide">
+    <dt>{{ 'user.phone' | translate }}</dt>
+    <dd><a [href]="'tel:' + booking.manager?.phone">{{ booking.manager?.phone }}</a></dd>
+  </div>
+</dl>

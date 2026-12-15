@@ -22,7 +22,7 @@ export class AdminConversationsComponent {
 
   getConversations = async (page:any, size:any, search:any, filters:any, sort:any) => {
     return await this.conversationService.getConversations('User', null, 'opened',{
-      page, size, search, filters, sort,
+      page, size, search, filters, sort: sort || '-lastMessage',
     })
   }
 }

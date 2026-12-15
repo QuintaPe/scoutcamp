@@ -52,7 +52,7 @@
             @for (row of rows().items; track row; let i = $index) {
               <tr (click)="onClickRow.emit(row)" [class.cursor-pointer]="clickableRows">
                 @for (column of columns; track column) {
-                  <td>
+                  <td [attr.data-label]="column.name">
                     <div class="d-flex align-items-center">
                       @switch (column.type) {
                         @case ('menu') {
@@ -68,8 +68,12 @@
                             [ndcDynamicOutputs]="column.componentOutputs(row)"
                             />
                         }
-                        @case ('html') {
-                          <div [innerHTML]="renderField(row, column)"></div>
+                        @case ('lines') {
+                          <div class="lines">
+                            @for (line of renderField(row, column); track $index) {
+                              <div>{{ line }}</div>
+                            }
+                          </div>
                         }
                         @case ('avatar') {
                           <app-avatar [title]="renderAvatar(row, column)" [size]="45" [src]="renderField(row, column)" />

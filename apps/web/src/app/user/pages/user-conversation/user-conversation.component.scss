@@ -1,26 +1,101 @@
 @use 'colors' as *;
 @use 'variables' as *;
 @use 'breakpoints' as *;
+@use 'mixins' as *;
 
+.subject {
+  margin: -16px 0 16px;
+  color: $textColorLight;
+}
 
-.conversation-row {
-  gap: 20px;
-  padding: 10px;
-  margin-bottom: 20px;
-  border: 1px solid $primary-50;
-  border-radius: $borderRadiusLight;
-  overflow: hidden;
-  .conversation-row--header {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    margin-bottom: 10px;
-    font-weight: bold;
-    app-skeleton:not(:first-child) {
-      flex: auto;
-    }
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: max(260px, 100dvh - 440px);
+  padding: 20px;
+  overflow-y: auto;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  background-color: var(--color-bg);
+  @include simpleScrollbar;
+  // Con pocos mensajes, quedan junto al campo de escribir.
+  > :first-child {
+    margin-top: auto;
   }
-  .conversation-row--message {
+}
 
+.bubble {
+  align-self: flex-start;
+  max-width: min(75%, 60ch);
+  padding: 10px 14px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  border-bottom-left-radius: 4px;
+  background-color: $surface;
+  strong {
+    font-size: 14px;
+  }
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  time {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    text-align: right;
+    opacity: 0.8;
+  }
+  &.own {
+    align-self: flex-end;
+    border-color: transparent;
+    border-radius: $borderRadiusMedium;
+    border-bottom-right-radius: 4px;
+    background-color: $primary;
+    color: $onPrimary;
+  }
+}
+
+.empty {
+  margin: auto !important;
+  color: $textColorLight;
+}
+
+.composer {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.row-send {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  app-input-text-area {
+    flex: 1;
+  }
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  color: $textColorLight;
+}
+
+@media (max-width: $breakpoint-sm) {
+  .messages {
+    padding: 12px;
+  }
+  .bubble {
+    max-width: 88%;
+  }
+  .row-send {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

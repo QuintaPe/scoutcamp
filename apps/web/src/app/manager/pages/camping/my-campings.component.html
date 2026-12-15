@@ -4,14 +4,12 @@
       icon="add"
       [text]="'campsite.createCampsite' | translate"
       (onClick)="handleNewCamping()"
-      color="secondary"
     />
   </div>
   <app-table
     mode="component"
     [rowComponent]="campingRowType"
     [componentInputs]="componentInputs"
-    [externalInputs]="{ canEdit: true }"
     [fetch]="getCampings"
     [pageSize]="10"
   />

@@ -3,102 +3,92 @@
 @use 'breakpoints' as *;
 
 .camping-row {
+  position: relative;
   display: flex;
   gap: 20px;
-  padding: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  padding: 12px;
   border: 1px solid $borderGrey;
-  border-radius: $borderRadiusLight;
-  overflow: hidden;
-  cursor: pointer;
+  border-radius: $borderRadiusMedium;
+  transition: box-shadow 0.2s;
   &:hover {
-    background-color: $primary-15;
+    box-shadow: $boxShadowMedium;
   }
+}
 
-  .camping-row--img {
-    flex:  0 0 180px;
-    position: relative;
-    .favorite-icon {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-    }
-
-    img {
-      border-radius: $borderRadiusLight;
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-    }
-  }
-
-  .camping-row--data {
+.photo {
+  display: flex;
+  flex: 0 0 170px;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  overflow: hidden;
+  border-radius: $borderRadiusLight;
+  background-color: $surfaceMuted;
+  img {
     width: 100%;
-    .camping-row--header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      .camping-row--name {
-        font-size: 18px;
-        font-weight: 700;
-      }
-      .camping-row--location,
-      .camping-row--capacity {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        color: $textColorLight;
-        span, .mat-icon {
-          font-size: 14px;
-        }
-      }
-      .camping-row--ratings {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 5px 10px;
-        border-radius: $borderRadiusLight;
-        background-color: $primary-15;
-      }
-      .camping-row--actions {
-        display: flex;
-        align-items: flex-start;
-        button {
-          display: flex;
-          padding: 8px;
-          border: none;
-          border-radius: 50%;
-          background: none;
-          color: $svgColor;
-          cursor: pointer;
-          &:hover {
-            background-color: $primary-15;
-            color: $textColor;
-          }
-        }
-      }
-    }
-
-    .camping-row--description {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-    }
+    height: 100%;
+    object-fit: cover;
   }
-
+  mat-icon {
+    color: $borderStrong;
+    font-size: 44px;
+  }
 }
 
-@media (max-width: $breakpoint-md) {
+.data {
+  flex: 1;
+  min-width: 0;
+  h2 {
+    margin: 4px 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  p {
+    margin: 0;
+    color: $textColorLight;
+    font-size: 14px;
+  }
+  .description {
+    display: -webkit-box;
+    margin-top: 8px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+.actions {
+  z-index: 1; // por encima del enlace que cubre la fila
+  display: flex;
+  align-items: flex-start;
+  button {
+    display: flex;
+    padding: 10px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: $svgColor;
+    cursor: pointer;
+    &:hover {
+      background-color: $primary-15;
+      color: $textColor;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
   .camping-row {
-    flex-direction: column;
-    .camping-row--img {
-      flex: auto;
-      img {
-        width: 100%;
-      }
-    }
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .photo {
+    flex-basis: 100%;
+    height: 150px;
   }
 }
-

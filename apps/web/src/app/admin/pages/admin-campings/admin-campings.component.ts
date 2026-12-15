@@ -56,16 +56,10 @@ export class AdminCampingsComponent {
   }
 
   openChat = async (id: string) => {
-    const ref = this.dialogService.openLoading();
-
-    try {
-      const conversation = await this.conversationService.createConversation('Camping', id);
+    const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('Camping', id));
+    if (conversation) {
       this.router.navigateByUrl(ADMIN_ROUTES.setConversation(conversation._id));
-    } catch (err) {
-      await this.dialogService.open('danger', 'Error');
     }
-
-    ref.close();
   }
 
 }

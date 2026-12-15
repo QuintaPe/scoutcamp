@@ -1,72 +1,111 @@
-import { Component, OnInit, Input, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, Input, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { ConversationService } from '@app/core/services/conversation.service';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { formatDate, getFullName } from '@utils/functions';
-import { PanelComponent } from '../../../shared/components/panel/panel.component';
-import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
-import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
-import { ButtonComponent } from '../../../shared/components/button/button.component';
-import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
-import { AvatarComponent } from '../../../shared/components/Avatar/avatar.component';
+import { ErrorService } from '@app/core/services/errors.service';
+import { ButtonComponent } from '@shared/components/button/button.component';
+import { InputTextComponent } from '@shared/components/inputs/input-text/input-text.component';
+import { InputTextAreaComponent } from '@shared/components/inputs/input-text-area/input-text-area.component';
+import { PanelComponent } from '@shared/components/panel/panel.component';
+import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
+import { getFullName } from '@utils/functions';
 
 @Component({
     selector: 'app-user-conversation',
     templateUrl: './user-conversation.component.html',
     styleUrl: './user-conversation.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [PanelComponent, InputTextComponent, InputTextAreaComponent, ButtonComponent, SkeletonComponent, AvatarComponent, TranslatePipe]
+    imports: [FormsModule, DatePipe, PanelComponent, InputTextComponent, InputTextAreaComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
 })
-
 export class UserConversationComponent implements OnInit {
   @Input() id = '';
-  protected conversation: any;
-  protected messages:any = Array(10).fill({ sender: null, loading: true });
+
+  protected conversation: any = null;
+  /** Del más antiguo al más reciente. */
+  protected messages: any[] = [];
   protected subject = '';
   protected message = '';
-  protected receiver: any;
   protected loading = true;
+  protected failed = false;
   protected sending = false;
-  protected disabledSubject = false
-  protected breadcrumb: any;
+  protected breadcrumb: any[] = [];
+  protected readonly getFullName = getFullName;
 
+  private readonly log = viewChild<ElementRef<HTMLElement>>('log');
   private translate = inject(TranslateService);
   private conversationService = inject(ConversationService);
+  private errorService = inject(ErrorService);
   private authService = inject(AuthService);
-  protected getFullName = getFullName;
-  protected formatDate = formatDate;
+  private destroyRef = inject(DestroyRef);
 
-  private setBreadcrumb(receiverName: string) {
-    this.breadcrumb = [
-      { name: this.translate.instant('internalMail.internalMail'), route: `${this.authService.user.role}/conversations` },
-      { name: receiverName },
-    ];
+  ngOnInit() {
+    this.setBreadcrumb();
+    this.translate.onLangChange.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.setBreadcrumb());
+    this.load();
   }
 
-  async ngOnInit() {
-   this.setBreadcrumb('')
-   const { messages, conversation } = await this.conversationService.getConversation(this.id);
-   this.conversation = conversation;
-   this.messages = messages;
-   this.subject = conversation.subject;
-   this.receiver = conversation.participants.find((p: any) => p?.id?._id !== conversation?.participant?._id).id;
-   this.loading = false;
-   this.disabledSubject = conversation?.status !== 'pending';
-   const receiverName = this.receiver
-    ? this.receiver.name || getFullName(this.receiver.attributes)
-    : this.translate.instant('user.roles.admin');
-   this.setBreadcrumb(receiverName)
-   this.translate.onLangChange.subscribe(() => this.setBreadcrumb(receiverName));
+  async load() {
+    this.loading = true;
+    this.failed = false;
+    try {
+      const { messages, conversation } = await this.conversationService.getConversation(this.id);
+      this.conversation = conversation;
+      this.messages = messages.reverse(); // la API los da del más reciente al más antiguo
+      this.subject = conversation.subject ?? '';
+    } catch {
+      this.failed = true;
+    }
+    this.loading = false;
+    this.setBreadcrumb();
+    this.scrollToEnd();
+  }
 
+  isOwn(message: any): boolean {
+    return message.sender?._id === this.authService.user._id;
   }
 
   async sendMessage() {
+    if (this.sending || !this.message.trim() || !this.subject?.trim()) {
+      return;
+    }
     this.sending = true;
-    const auxMessage = await this.conversationService.sendMessage(this.id, this.subject, this.message);
-    this.messages.unshift(auxMessage);
-    this.message = '';
+    try {
+      this.messages.push(await this.conversationService.sendMessage(this.id, this.subject, this.message.trim()));
+      this.message = '';
+      this.conversation.status = 'opened';
+      this.scrollToEnd();
+    } catch (error: any) {
+      this.errorService.setError(error);
+    }
     this.sending = false;
-    this.disabledSubject = true;
+  }
+
+  private setBreadcrumb() {
+    this.breadcrumb = [
+      { name: this.translate.instant('internalMail.internalMail'), route: `${this.authService.user.role}/conversations` },
+      { name: this.receiverName },
+    ];
+  }
+
+  private get receiverName(): string {
+    if (!this.conversation) {
+      return '';
+    }
+    // `participant` es el id con el que participa el usuario; la administración no tiene.
+    const { participants, participant } = this.conversation;
+    const receiver = participants.find((item: any) => (item.id?._id ?? null) !== (participant ?? null))?.id;
+    return receiver
+      ? receiver.name || getFullName(receiver.attributes)
+      : this.translate.instant('user.roles.admin');
+  }
+
+  private scrollToEnd() {
+    setTimeout(() => {
+      const log = this.log()?.nativeElement;
+      log?.scrollTo({ top: log.scrollHeight });
+    });
   }
 }
-

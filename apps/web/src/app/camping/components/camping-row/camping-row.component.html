@@ -1,64 +1,32 @@
-@if (!loading) {
-  <div class="camping-row" [routerLink]="[canEdit ? '/manager' : '/', 'campings', _id]" [queryParams]="getQueryParams()">
-    @if (image) {
-      <div class="camping-row--img">
-        @if (!canEdit) {
-          <app-favorite-button class="favorite-icon" [camping]="_id" [relation]="relation" />
-        }
-        <img [src]="image" alt="" />
-      </div>
-    }
-    <div class="camping-row--data">
-      <div class="camping-row--header">
-        <div>
-          <div class="camping-row--name">{{ name }}</div>
-          <div class="camping-row--location">
-            <mat-icon>location_on</mat-icon>
-            <span>{{ location?.locality }}</span>
-            @if (distance) {
-              <span> - {{ 'common.at' | translate }} {{ (+distance).toFixed(2) }} km</span>
-            }
-          </div>
-          @if (totalCapacity) {
-            <div class="camping-row--capacity">
-              <mat-icon>person</mat-icon>
-              @if (availableCapacity) {
-                <span>{{ availableCapacity }} /</span>
-              }
-              <span>{{ totalCapacity }}</span>
-            </div>
-          }
-        </div>
-        @if (ratings?.amount) {
-          <div class="camping-row--ratings">
-            <div class="text-center fs-lg fw-b">{{ ratings.averageRatings | number: '1.0-1' }} / 5</div>
-            <div class="fs-xs fc-secondary">{{ ratings.amount }} {{ 'campsite.reviews' | translate }}</div>
-          </div>
-        }
-        @if (canEdit) {
-          <div class="camping-row--actions">
-            <button type="button" [attr.aria-label]="'common.edit' | translate" (click)="handleEditCamping($event)">
-              <mat-icon>edit</mat-icon>
-            </button>
-            <button type="button" [attr.aria-label]="'common.delete' | translate" (click)="handleDeleteCamping($event)">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </div>
-        }
-      </div>
-      <div class="camping-row--description">{{ description }}</div>
-    </div>
-  </div>
-}
-
 @if (loading) {
-  <div class="camping-row">
-    <div class="camping-row--img">
-      <app-skeleton width="100%" height="140px" />
-    </div>
-    <div class="camping-row--data">
+  <div class="camping-row" aria-hidden="true">
+    <div class="photo"><app-skeleton height="100%" /></div>
+    <div class="data">
       <app-skeleton class="mb-2" width="180px" />
-      <app-skeleton class="mb-2" width="240px" />
+      <app-skeleton width="80%" />
     </div>
   </div>
+} @else {
+  <article class="camping-row">
+    <div class="photo">
+      @if (image && !imageFailed) {
+        <img [src]="image" alt="" loading="lazy" (error)="imageFailed = true" />
+      } @else {
+        <mat-icon aria-hidden="true">forest</mat-icon>
+      }
+    </div>
+    <div class="data">
+      <h2><a [routerLink]="['/manager/campings', _id]">{{ name }}</a></h2>
+      <p class="place">{{ location?.locality }}</p>
+      <p class="description">{{ description }}</p>
+    </div>
+    <div class="actions">
+      <button type="button" [attr.aria-label]="('common.edit' | translate) + ' ' + name" (click)="edit()">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button type="button" [attr.aria-label]="('common.delete' | translate) + ' ' + name" (click)="remove()">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </article>
 }

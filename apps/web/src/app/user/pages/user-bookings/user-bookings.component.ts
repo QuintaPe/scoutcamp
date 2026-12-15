@@ -5,16 +5,17 @@ import { AuthService } from '@app/auth/services/auth.service';
 import { CampingService } from '@app/camping/services/camping.service';
 import { Camping } from '@app/core/models/camping';
 import { USER_ROUTES } from '@app/core/routes';
+import { ErrorService } from '@app/core/services/errors.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
+import { bookingColumns } from '@app/camping/components/booking-columns';
+import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { daysBetweenDates, formatDate, formatNumber } from '@utils/functions';
+import { daysBetweenDates } from '@utils/functions';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
 import { TableComponent } from '../../../shared/components/table/table.component';
-import { CampingRowComponent } from '../../../camping/components/camping-row/camping-row.component';
-import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
 import { InputStarsComponent } from '../../../shared/components/inputs/input-stars/input-stars.component';
 import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
@@ -24,7 +25,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     templateUrl: './user-bookings.component.html',
     styleUrl: './user-bookings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [PanelComponent, TableComponent, CampingRowComponent, InputTextComponent, InputStarsComponent, InputTextAreaComponent, ButtonComponent, TranslatePipe]
+    imports: [BookingDetailComponent, PanelComponent, TableComponent, InputStarsComponent, InputTextAreaComponent, ButtonComponent, TranslatePipe]
 })
 
 export class UserBookingsComponent implements OnInit {
@@ -37,10 +38,9 @@ export class UserBookingsComponent implements OnInit {
   protected campingService = inject(CampingService);
   private conversationService = inject(ConversationService);
   private router = inject(Router);
+  private errorService = inject(ErrorService);
 
   protected actualBooking: any = null;
-  protected formatDate = formatDate;
-  protected daysBetweenDates = daysBetweenDates;
 
   protected rating = 0;
   protected review = '';
@@ -55,39 +55,10 @@ export class UserBookingsComponent implements OnInit {
     this.columns = [
       {
         field: 'camping',
-        name: this.translate.instant('campsite.lodging'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (camping: Camping) => camping.name,
+        name: this.translate.instant('campsite.campsite'),
+        preRender: (camping: Camping) => camping?.name ?? '—',
       },
-      {
-        field: 'entryDate',
-        name: this.translate.instant('campsite.entryDate'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (entryDate: Date) => formatDate(entryDate),
-      },
-      {
-        field: 'exitDate',
-        name: this.translate.instant('campsite.exitDate'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (exitDate: Date) => formatDate(exitDate),
-      },
-      {
-        field: 'totalCost',
-        name: this.translate.instant('campsite.price'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (price: number) => formatNumber(price, { currency: '€' }),
-      },
-      {
-        field: 'status',
-        name: this.translate.instant('campsite.status'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (status: string) => this.translate.instant('campsite.' + status),
-      },
+      ...bookingColumns(this.translate),
       {
         type: 'menu',
         width: 40,
@@ -101,7 +72,7 @@ export class UserBookingsComponent implements OnInit {
             icon: 'cancel',
             text: this.translate.instant('campsite.cancelBooking'),
             onClick: this.cancelBooking,
-            hidden: (row: any) => row.status === 'cancelled' || daysBetweenDates(new Date(), row.entryDate) > 0
+            hidden: (row: any) => !['pending', 'accepted'].includes(row.status) || daysBetweenDates(new Date(), row.entryDate) > 0
           },
           {
             icon: 'star_outline',
@@ -150,15 +121,9 @@ export class UserBookingsComponent implements OnInit {
 
   cancelBooking = async (id: string, row: any) => {
     const confirmed = await this.dialogService.open('confirmDanger', this.translate.instant('campsite.confirmCancelBooking'));
-    if (confirmed) {
-      const ref = this.dialogService.openLoading();
-      try {
-        await this.campingService.changeBookingStatus(row.camping._id, id, 'cancelled');
-        ref.close();
-        this.tableFlagRefresh += 1;
-      } catch (err) {
-        ref.close();
-      }
+    if (confirmed
+      && await this.dialogService.withLoading(() => this.campingService.changeBookingStatus(row.camping._id, id, 'cancelled'))) {
+      this.tableFlagRefresh += 1;
     }
   }
 
@@ -177,24 +142,23 @@ export class UserBookingsComponent implements OnInit {
 
   async sendReview() {
     this.loading = true;
-    await this.campingService.createCampingRelation(this.actualBooking.camping._id, {
-      review: { rating: this.rating, review: this.review }
-    });
+    try {
+      await this.campingService.createCampingRelation(this.actualBooking.camping._id, {
+        review: { rating: this.rating, review: this.review }
+      });
+      this.popupRef.close();
+      this.tableFlagRefresh += 1;
+    } catch (error: any) {
+      this.errorService.setError(error);
+    }
     this.loading = false;
-    this.popupRef.close();
   }
 
   openChat = async (row: any) => {
-    const ref = this.dialogService.openLoading();
-
-    try {
-      const conversation = await this.conversationService.createConversation('Camping', row.camping._id);
+    const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('Camping', row.camping._id));
+    if (conversation) {
       this.router.navigateByUrl(USER_ROUTES.setConversation(conversation._id));
-    } catch (err) {
-      await this.dialogService.open('danger', 'Error');
     }
-
-    ref.close();
   }
 }
 

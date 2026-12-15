@@ -25,7 +25,7 @@ export class CampingConversationsComponent implements OnInit {
 
   getConversations = async (page:any, size:any, search:any, filters:any, sort:any) => {
     return await this.conversationService.getConversations('Camping', this.id, 'opened', {
-      page, size, search, filters, sort,
+      page, size, search, filters, sort: sort || '-lastMessage',
     })
   }
 }

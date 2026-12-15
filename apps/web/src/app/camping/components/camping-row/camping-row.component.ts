@@ -1,89 +1,53 @@
-import { Input, Component, OnInit, inject, ChangeDetectionStrategy, Output, EventEmitter } from '@angular/core';
+import { Input, Component, inject, ChangeDetectionStrategy, Output, EventEmitter } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { Router, RouterModule } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CampingService } from '@app/camping/services/camping.service';
 import { MANAGER_ROUTES } from '@app/core/routes';
-import { DialogService } from '@app/shared/components/dialog/dialog.service';
-import { SkeletonComponent } from '@app/shared/components/skeleton/skeleton.component';
-import { DecimalPipe } from '@angular/common';
-import { FavoriteButtonComponent } from '../favorite-button/favorite-button.component';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { DialogService } from '@shared/components/dialog/dialog.service';
+import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
 import environment from 'src/environments/environment';
 
+/** Campamento en la lista de su gestor. */
 @Component({
     selector: 'app-camping-row',
     templateUrl: './camping-row.component.html',
     styleUrl: './camping-row.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [
-    RouterModule,
-    FavoriteButtonComponent,
-    DecimalPipe,
-    MatIconModule,
-    TranslatePipe,
-    SkeletonComponent
-]
+    imports: [RouterLink, MatIconModule, TranslatePipe, SkeletonComponent]
 })
-export class CampingRowComponent implements OnInit{
+export class CampingRowComponent {
   @Input() _id = '';
   @Input() name = '';
   @Input() description = '';
-  @Input() images: any = [];
-  @Input() location: any = {}
-  @Input() createdAt = '';
-  @Input() distance = '';
-  @Input() ratings:any = null;
-  @Input() relation:any = null;
-  @Input() entryDate:string = '';
-  @Input() exitDate:string = '';
-  @Input() totalCapacity:number = 0;
-  @Input() availableCapacity:number = 0;
+  @Input() images: string[] | null = [];
+  @Input() location: any = null;
   @Input() loading = false;
-  @Input() canEdit = false;
   // EventEmitter y no output(): esta fila la crea ng-dynamic-component (tabla),
   // que solo reconoce las salidas clásicas.
   @Output() onChange = new EventEmitter<void>();
 
-  protected image = ''
+  protected imageFailed = false;
   private campingService = inject(CampingService);
   private dialogService = inject(DialogService);
   private translate = inject(TranslateService);
   private router = inject(Router);
 
-
-  ngOnInit() {
-    if (this.images.length) {
-      this.image = environment.api.FILES_BASE_URL + this.images[0];
-    }
+  get image(): string {
+    return this.images?.length ? environment.api.FILES_BASE_URL + this.images[0] : '';
   }
 
-  async handleDeleteCamping(event: Event) {
-    event.stopPropagation();
-    const deleteLiteral = this.translate.instant('campsite.deleteQuestion')
-    const confirmed = await this.dialogService.open('confirmDanger', deleteLiteral);
-    if (confirmed) {
-      try {
-        const ref = this.dialogService.openLoading();
-        await this.campingService.deleteCamping(this._id);
-        ref.close();
-        this.onChange.emit();
-      } catch (err) {}
-    }
-  }
-
-  handleEditCamping(event: Event) {
-    event.stopPropagation();
+  edit() {
     this.router.navigateByUrl(MANAGER_ROUTES.setEditCamping(this._id));
   }
 
-  getQueryParams(): any[] {
-    let queryParams: any = {};
-    if (this.entryDate) {
-      queryParams.entryDate = this.entryDate;
+  async remove() {
+    const question = this.translate.instant('campsite.deleteQuestion');
+    if (!(await this.dialogService.open('confirmDanger', question))) {
+      return;
     }
-    if (this.exitDate) {
-      queryParams.exitDate = this.exitDate;
+    if (await this.dialogService.withLoading(() => this.campingService.deleteCamping(this._id))) {
+      this.onChange.emit();
     }
-    return queryParams;
   }
 }

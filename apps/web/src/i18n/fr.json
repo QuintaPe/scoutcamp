@@ -1,5 +1,6 @@
 {
   "user": {
+    "deleteQuestion": "Voulez-vous vraiment supprimer cet utilisateur ?",
     "firstname": "Prénom",
     "lastname": "Nom de famille",
     "birthDate": "Date de naissance",
@@ -17,6 +18,11 @@
     }
   },
   "campsite": {
+    "type": "Type",
+    "streetNumber": "Numéro",
+    "community": "Région",
+    "coords": "point sur la carte",
+    "addFirstLodging": "Il n'y a pas encore d'hébergements. Ajoutez le premier pour permettre les réservations.",
     "changeSelection": "Modifier les dates ou les hébergements",
     "bookingInfo": "Le camp doit accepter la réservation. Rien n'est débité maintenant.",
     "people": "Personnes",
@@ -160,6 +166,9 @@
     "enterYourAvatar": "Entrez votre avatar"
   },
   "internalMail": {
+    "messages": "Messages",
+    "unread": "Non lu",
+    "firstMessage": "Écrivez le premier message.",
     "internalMail": "Courrier interne",
     "chatWithAdmin": "Discussion avec un administrateur",
     "subject": "Sujet",

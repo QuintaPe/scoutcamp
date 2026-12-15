@@ -59,12 +59,12 @@ BookingSchema.statics.getUserBookings = async function (user, opts) {
 
   const bookings = await Booking.search(fields || null, filters, size, page, sort, populate, true);
   const relationFilters = {
-    camping: bookings.items.map(book => book.camping._id),
+    camping: bookings.items.map(book => book.camping?._id).filter(Boolean),
     user
   };
   let campingRelations = await CampingRelation.search(['camping', 'favorite', 'review'], relationFilters, 0);
   campingRelations = arrayToObj(campingRelations.items, 'camping');
-  bookings.items = bookings.items.map(book => ({ ...book, relation: campingRelations[book.camping._id]}));
+  bookings.items = bookings.items.map(book => ({ ...book, relation: campingRelations[book.camping?._id]}));
   return bookings;
 };
 

@@ -9,12 +9,11 @@ import {
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from '@shared/components/popup/popup.component';
-import { CampingUnit } from '@app/core/models/campingUnit';
 import {
   FormArray,
   FormBuilder,
   FormControl,
-  Validators,
+  FormGroup,
 } from '@angular/forms';
 import { ErrorService } from '@app/core/services/errors.service';
 import { InputTextComponent } from '@app/shared/components/inputs/input-text/input-text.component';
@@ -23,20 +22,26 @@ import { MatIcon } from '@angular/material/icon';
 import { InputSelectComponent } from '../../../../../shared/components/inputs/input-select/input-select.component';
 import { InputTextComponent as InputTextComponent_1 } from '../../../../../shared/components/inputs/input-text/input-text.component';
 import { TableComponent } from '../../../../../shared/components/table/table.component';
-import { CurrencyPipe } from '@angular/common';
+import { lodgingForm, unitForm } from '../../lodging-form';
 
 @Component({
     selector: 'app-create-camping-lodgings',
     templateUrl: './create-camping-lodgings.component.html',
     styleUrl: '../../create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ButtonComponent, MatIcon, InputSelectComponent, InputTextComponent_1, TableComponent, TranslatePipe, CurrencyPipe]
+    imports: [ButtonComponent, MatIcon, InputSelectComponent, InputTextComponent_1, TableComponent, TranslatePipe]
 })
 export class CreateCampingLodgingsComponent {
   @Input() camping: string = '';
   @Input() formArray!: FormArray;
   actualLodging!: any;
   page = 0;
+  private saved = false;
+  protected readonly lodgingTypes: Record<string, string> = {
+    bungalow: 'campsite.bungalow',
+    campsite: 'campsite.campingArea',
+    other: 'common.other',
+  };
   tableRefreshFlag = 0;
 
   readonly popupTemplate = viewChild<TemplateRef<any>>('popupTemplate');
@@ -51,7 +56,7 @@ export class CreateCampingLodgingsComponent {
       name: this.translate.instant('common.name'),
       type: 'component',
       component: InputTextComponent,
-      componentOutputs: () => {},
+      componentOutputs: () => ({}),
       componentInputs: (row: any) => ({
         control: row?.controls?.name,
       }),
@@ -63,7 +68,7 @@ export class CreateCampingLodgingsComponent {
         {
           icon: 'delete',
           text: this.translate.instant('common.delete'),
-          onClick: (id: string) => this.handleRemoveUnit(id),
+          onClick: (_id: string, unit: FormGroup) => this.handleRemoveUnit(unit),
         },
       ],
     },
@@ -74,40 +79,28 @@ export class CreateCampingLodgingsComponent {
     const lodging = id
       ? this.formArray.controls.find((lod) => lod.get('_id').value === id)
       : null;
-    this.actualLodging = lodging || this.formBuilder.group({
-      _id: [''],
-      camping: [this.camping],
-      type: ['', Validators.required],
-      name: ['', Validators.required],
-      feePerNight: ['', Validators.required],
-      size: ['', Validators.required,],
-      capacity: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
-      beds: this.formBuilder.group({
-        single: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
-        double: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
-        bunk: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
-      }),
-      bathroom: this.formBuilder.group({
-        toilets: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
-        showers: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
-        private: ['', Validators.required],
-      }),
-      units: [[
-        this.formBuilder.group({
-          name: [`${this.translate.instant('campsite.unit')} 1`],
-          notes: [''],
-          disabled: [false],
-        })
-      ], Validators.required],
-    });
+    this.actualLodging = lodging || lodgingForm(this.formBuilder, this.camping, { units: [this.newUnit(1)] });
 
+    const { units, ...values } = this.actualLodging.getRawValue();
+    const unitValues = units.map((unit: FormGroup) => unit.getRawValue());
+    const edited = this.actualLodging;
+    this.saved = false;
     this.dialog.open(PopupComponent, {
       data: {
-        headerText: this.translate.instant('campsite.addLodging'),
+        headerText: this.translate.instant(id ? 'campsite.editLodging' : 'campsite.addLodging'),
         template: this.popupTemplate(),
       },
       width: '80vw',
+    }).afterClosed().subscribe(() => {
+      // Al cerrar sin guardar se deshace lo que se haya tocado.
+      if (lodging && !this.saved) {
+        edited.setValue({ ...values, units: unitValues.map((unit: any) => unitForm(this.formBuilder, unit)) });
+      }
     });
+  }
+
+  private newUnit(number: number) {
+    return { name: `${this.translate.instant('campsite.unit')} ${number}` };
   }
 
   checkPageErrors() {
@@ -145,6 +138,7 @@ export class CreateCampingLodgingsComponent {
 
   addCampingLodging() {
     if (this.checkPageErrors()) {
+      this.saved = true;
       const lodgingIndex = this.formArray.controls.findIndex(
         (control) => control.value._id === this.actualLodging.get('_id').value
       );
@@ -159,6 +153,7 @@ export class CreateCampingLodgingsComponent {
   }
 
   deleteCampingLodging() {
+    this.saved = true;
     const lodging = this.formArray.controls.findIndex(
       (control) => control.value._id === this.actualLodging.get('_id').value
     );
@@ -170,26 +165,16 @@ export class CreateCampingLodgingsComponent {
     const unitsFormControl = this.actualLodging.get('units') as FormControl;
     const unitsArray = unitsFormControl.value;
     for (let i = 0; i < number; i++) {
-      unitsArray.push(
-        this.formBuilder.group({
-          name: [`${this.translate.instant('campsite.unit')} ${unitsArray.length + 1}`],
-          notes: [''],
-          disabled: [false],
-        })
-      );
-      unitsFormControl.setValue(unitsArray);
-    }
-  }
-
-  handleRemoveUnit(id: string) {
-    const unitsFormControl = this.actualLodging.get('units') as FormControl;
-    const unitsArray = unitsFormControl.value as CampingUnit[];
-    const indexToRemove = unitsArray.findIndex((unit) => unit._id === id);
-
-    if (indexToRemove !== -1) {
-      unitsArray.splice(indexToRemove, 1);
+      unitsArray.push(unitForm(this.formBuilder, this.newUnit(unitsArray.length + 1)));
     }
     unitsFormControl.setValue(unitsArray);
+    this.tableRefreshFlag += 1;
+  }
+
+  handleRemoveUnit(unit: FormGroup) {
+    const unitsFormControl = this.actualLodging.get('units') as FormControl;
+    unitsFormControl.setValue(unitsFormControl.value.filter((item: FormGroup) => item !== unit));
+    this.tableRefreshFlag += 1;
   }
 
   handleGetUnits = () => ({

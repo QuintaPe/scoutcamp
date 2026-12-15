@@ -1,3 +1,4 @@
+@use 'breakpoints' as *;
 @use 'colors' as *;
 @use 'variables' as *;
 @use 'mixins' as *;
@@ -69,6 +70,45 @@
   }
   &:hover {
     color: $textColor;
+  }
+}
+
+.lines div:not(:first-child) {
+  color: $textColorLight;
+  font-size: 14px;
+}
+
+// En el móvil cada fila es una ficha, con el nombre de la columna en cada dato.
+@media (max-width: $breakpoint-sm) {
+  .table-responsive {
+    thead {
+      display: none;
+    }
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+    tbody tr {
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border: 1px solid $borderGrey;
+      border-radius: $borderRadiusMedium;
+    }
+    tbody td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+      border: none;
+      &::before {
+        content: attr(data-label);
+        color: $textColorLight;
+        font-size: 14px;
+      }
+    }
   }
 }
 

@@ -1,0 +1,61 @@
+@use 'breakpoints' as *;
+@use 'colors' as *;
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+a {
+  color: $primary;
+  font-weight: 600;
+}
+
+.muted {
+  color: $textColorLight;
+  font-size: 14px;
+}
+
+h3 {
+  margin: 28px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid $borderGrey;
+  font-size: 18px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+dt {
+  color: $textColorLight;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+@media (max-width: $breakpoint-sm) {
+  dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}

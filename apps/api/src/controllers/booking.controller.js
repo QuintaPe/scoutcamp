@@ -73,7 +73,7 @@ bookingController.getCampingBookings = async (req, res) => {
   }
 
   const populate = [
-    { path: 'user', select: 'attributes.firstname attributes.lastname' },
+    { path: 'user', select: 'attributes.firstname attributes.lastname attributes.avatar' },
     { path: 'units', select: 'name' },
   ];
   res.json(await Booking.getCampingBookings(id, null, null, { page, size, search, filters, sort, populate }));

@@ -30,19 +30,15 @@ export class UserConversationsComponent {
   protected externalInputs = { modelId: this.authService.user._id};
 
   startChatWithAdmin = async () => {
-    const ref = this.dialogService.openLoading();
-      try {
-        const conversation =  await this.conversationService.createConversation('User');
-        this.router.navigateByUrl(USER_ROUTES.setConversation(conversation._id))
-      } catch (err) {
-        await this.dialogService.open('danger', 'Error');
-      }
-      ref.close();
+    const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('User'));
+    if (conversation) {
+      this.router.navigateByUrl(USER_ROUTES.setConversation(conversation._id));
+    }
   }
 
   getConversations = async (page:any, size:any, search:any, filters:any, sort:any) => {
     return await this.conversationService.getConversations('User', this.authService.user._id, 'opened', {
-      page, size, search, filters, sort,
+      page, size, search, filters, sort: sort || '-lastMessage',
     })
   }
 }
