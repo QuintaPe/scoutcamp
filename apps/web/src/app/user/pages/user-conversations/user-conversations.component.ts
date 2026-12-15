@@ -8,9 +8,10 @@ import { DialogService } from '@app/shared/components/dialog/dialog.service';
 
 
 @Component({
-  selector: 'app-user-conversations',
-  templateUrl: './user-conversations.component.html',
-  styleUrls: ['./user-conversations.component.scss']
+    selector: 'app-user-conversations',
+    templateUrl: './user-conversations.component.html',
+    styleUrls: ['./user-conversations.component.scss'],
+    standalone: false
 })
 
 export class UserConversationsComponent {

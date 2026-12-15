@@ -2,11 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component, Input ,Output, EventEmitter } from '@angular/core';
 
 @Component({
-  selector: 'app-tabs',
-  templateUrl: './tabs.component.html',
-  styleUrls: ['./tabs.component.scss'],
-  standalone: true,
-  imports: [CommonModule]
+    selector: 'app-tabs',
+    templateUrl: './tabs.component.html',
+    styleUrls: ['./tabs.component.scss'],
+    imports: [CommonModule]
 })
 export class TabsComponent {
   @Input() tabs: string[] = [];

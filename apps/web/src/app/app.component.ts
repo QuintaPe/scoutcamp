@@ -9,18 +9,17 @@ import { ErrorService } from './core/services/errors.service';
 import environment from 'src/environments/environment';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  standalone: true,
-  imports: [
-    NavBarComponent,
-    RouterOutlet,
-    NgIf,
-    NgClass,
-    MatIconModule,
-    TranslateModule,
-  ],
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    imports: [
+        NavBarComponent,
+        RouterOutlet,
+        NgIf,
+        NgClass,
+        MatIconModule,
+        TranslateModule,
+    ]
 })
 export class AppComponent implements OnInit {
   title = 'ScoutCamp';

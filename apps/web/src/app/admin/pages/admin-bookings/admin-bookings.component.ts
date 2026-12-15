@@ -8,9 +8,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { daysBetweenDates, formatDate, formatNumber, getFullName } from '@utils/functions';
 
 @Component({
-  selector: 'app-admin-bookings',
-  templateUrl: './admin-bookings.component.html',
-  styleUrls: ['./admin-bookings.component.scss']
+    selector: 'app-admin-bookings',
+    templateUrl: './admin-bookings.component.html',
+    styleUrls: ['./admin-bookings.component.scss'],
+    standalone: false
 })
 
 export class AdminBookingsComponent implements OnInit {

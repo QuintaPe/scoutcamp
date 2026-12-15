@@ -7,9 +7,10 @@ import { AuthService } from '@app/auth/services/auth.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 
 @Component({
-  selector: 'app-manager-conversations',
-  templateUrl: './manager-conversations.component.html',
-  styleUrls: ['./manager-conversations.component.scss']
+    selector: 'app-manager-conversations',
+    templateUrl: './manager-conversations.component.html',
+    styleUrls: ['./manager-conversations.component.scss'],
+    standalone: false
 })
 
 export class ManagerConversationsComponent {

@@ -11,18 +11,17 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import environment from 'src/environments/environment';
 
 @Component({
-  selector: 'app-camping-row',
-  templateUrl: './camping-row.component.html',
-  styleUrls: ['./camping-row.component.scss'],
-  standalone: true,
-  imports: [
-    RouterModule,
-    CommonModule,
-    SvgIconComponent,
-    MatIconModule,
-    TranslateModule,
-    SkeletonComponent,
-  ]
+    selector: 'app-camping-row',
+    templateUrl: './camping-row.component.html',
+    styleUrls: ['./camping-row.component.scss'],
+    imports: [
+        RouterModule,
+        CommonModule,
+        SvgIconComponent,
+        MatIconModule,
+        TranslateModule,
+        SkeletonComponent,
+    ]
 })
 export class CampingRowComponent implements OnInit{
   @Input() _id = '';

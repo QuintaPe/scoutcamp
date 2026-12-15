@@ -3,9 +3,10 @@ import { MANAGER_ROUTES } from '@app/core/routes';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-camping-management',
-  templateUrl: './camping-management.component.html',
-  styleUrls: ['./camping-management.component.scss']
+    selector: 'app-camping-management',
+    templateUrl: './camping-management.component.html',
+    styleUrls: ['./camping-management.component.scss'],
+    standalone: false
 })
 export class CampingManagementComponent implements OnInit {
   @Input() id: string = '';

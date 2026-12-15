@@ -7,18 +7,17 @@ import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { TruncatePipe } from '@app/shared/pipes/truncate.pipe';
 
 @Component({
-  selector: 'app-alert',
-  templateUrl: './alert.component.html',
-  styleUrls: ['./alert.component.scss'],
-  standalone: true,
-  imports: [
-    NgClass,
-    NgIf,
-    MatIconModule,
-    SkeletonComponent,
-    UpperCasePipe,
-    TruncatePipe,
-  ],
+    selector: 'app-alert',
+    templateUrl: './alert.component.html',
+    styleUrls: ['./alert.component.scss'],
+    imports: [
+        NgClass,
+        NgIf,
+        MatIconModule,
+        SkeletonComponent,
+        UpperCasePipe,
+        TruncatePipe,
+    ]
 })
 export class AlertComponent {
   @Input() message: string = '';

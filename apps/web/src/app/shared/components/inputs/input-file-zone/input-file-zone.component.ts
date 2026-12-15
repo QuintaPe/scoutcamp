@@ -12,7 +12,6 @@ import { NgClass, NgIf, NgFor } from '@angular/common';
     selector: 'app-input-file-zone',
     templateUrl: './input-file-zone.component.html',
     styleUrls: ['./input-file-zone.component.scss'],
-    standalone: true,
     imports: [NgClass, FileDragNDropDirective, NgIf, CdkDropList, NgFor, CdkDrag, MatIconModule, SkeletonComponent, TranslateModule]
 })
 

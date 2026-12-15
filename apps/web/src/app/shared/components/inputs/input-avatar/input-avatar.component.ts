@@ -8,7 +8,6 @@ import { NgIf } from '@angular/common';
     selector: 'app-input-avatar',
     templateUrl: './input-avatar.component.html',
     styleUrls: ['./input-avatar.component.scss'],
-    standalone: true,
     imports: [NgIf, MatIconModule]
 })
 

@@ -2,9 +2,10 @@ import { Input, Component, ViewChild } from '@angular/core';
 import { MapInfoWindow, MapMarker } from '@angular/google-maps';
 
 @Component({
-  selector: 'app-camping-view-location',
-  templateUrl: './camping-view-location.component.html',
-  styleUrls: ['./camping-view-location.component.scss'],
+    selector: 'app-camping-view-location',
+    templateUrl: './camping-view-location.component.html',
+    styleUrls: ['./camping-view-location.component.scss'],
+    standalone: false
 })
 export class CampingViewLocationComponent {
   @Input() name?: string = '';

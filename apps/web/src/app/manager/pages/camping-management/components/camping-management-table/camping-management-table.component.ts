@@ -10,9 +10,10 @@ import { Router } from '@angular/router';
 import { MANAGER_ROUTES } from '@app/core/routes';
 
 @Component({
-  selector: 'app-camping-management-table',
-  templateUrl: './camping-management-table.component.html',
-  styleUrls: ['./camping-management-table.component.scss']
+    selector: 'app-camping-management-table',
+    templateUrl: './camping-management-table.component.html',
+    styleUrls: ['./camping-management-table.component.scss'],
+    standalone: false
 })
 export class CampingManagementTableComponent implements OnInit {
   @Input() id: string = '';

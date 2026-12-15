@@ -15,9 +15,10 @@ import {
 } from '@utils/functions';
 
 @Component({
-  selector: 'app-camping-view-booking',
-  templateUrl: './camping-view-booking.component.html',
-  styleUrls: ['./camping-view-booking.component.scss'],
+    selector: 'app-camping-view-booking',
+    templateUrl: './camping-view-booking.component.html',
+    styleUrls: ['./camping-view-booking.component.scss'],
+    standalone: false
 })
 export class CampingViewBookingComponent implements OnInit {
   @Input() camping: string = '';

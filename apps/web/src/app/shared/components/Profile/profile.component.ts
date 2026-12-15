@@ -9,17 +9,16 @@ import { UserService } from '@app/user/services/user.service';
 import { AuthService } from '@app/auth/services/auth.service';
 
 @Component({
-  selector: 'app-profile',
-  templateUrl: 'profile.component.html',
-  styleUrls: ['profile.component.scss'],
-  standalone: true,
-  imports: [
-    InputAvatarComponent,
-    InputTextComponent,
-    InputSelectComponent,
-    ButtonComponent,
-    TranslateModule,
-  ],
+    selector: 'app-profile',
+    templateUrl: 'profile.component.html',
+    styleUrls: ['profile.component.scss'],
+    imports: [
+        InputAvatarComponent,
+        InputTextComponent,
+        InputSelectComponent,
+        ButtonComponent,
+        TranslateModule,
+    ]
 })
 
 export class ProfileComponent {

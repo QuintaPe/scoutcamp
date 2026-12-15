@@ -10,7 +10,6 @@ import { LoaderComponent } from '../loader/loader.component';
     selector: 'app-dialog',
     templateUrl: 'dialog.component.html',
     styleUrls: ['dialog.component.scss'],
-    standalone: true,
     imports: [ButtonComponent, TranslateModule, NgIf, LoaderComponent]
 })
 

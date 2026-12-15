@@ -5,7 +5,6 @@ import { NgClass } from '@angular/common';
     selector: 'app-skeleton',
     templateUrl: './skeleton.component.html',
     styleUrls: ['./skeleton.component.scss'],
-    standalone: true,
     imports: [NgClass]
 })
 export class SkeletonComponent {

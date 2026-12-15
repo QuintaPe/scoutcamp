@@ -8,7 +8,6 @@ import { CommonModule } from '@angular/common';
     selector: 'app-input-text',
     templateUrl: './input-text.component.html',
     styleUrls: ['../inputs.component.scss'],
-    standalone: true,
     imports: [CommonModule, SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
 })
 

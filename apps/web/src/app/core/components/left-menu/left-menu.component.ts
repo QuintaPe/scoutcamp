@@ -17,7 +17,6 @@ interface Route {
     selector: 'app-left-menu',
     templateUrl: './left-menu.component.html',
     styleUrls: ['./left-menu.component.scss'],
-    standalone: true,
     imports: [MatIconModule, NgFor, NgClass, RouterLink, RouterOutlet]
 })
 

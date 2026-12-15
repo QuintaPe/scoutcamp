@@ -13,9 +13,10 @@ import { Gallery, GalleryItem, ImageItem, GalleryRef } from 'ng-gallery';
 import environment from 'src/environments/environment';
 
 @Component({
-  selector: 'app-camping-view-gallery',
-  templateUrl: './camping-view-gallery.component.html',
-  styleUrls: ['./camping-view-gallery.component.scss'],
+    selector: 'app-camping-view-gallery',
+    templateUrl: './camping-view-gallery.component.html',
+    styleUrls: ['./camping-view-gallery.component.scss'],
+    standalone: false
 })
 export class CampingViewGalleyComponent implements OnInit {
   @Input() images!: any[];

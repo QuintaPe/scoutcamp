@@ -12,20 +12,19 @@ import { filter } from 'rxjs/operators';
 import { MatIcon, MatIconModule } from '@angular/material/icon';
 
 @Component({
-  selector: 'app-nav-bar',
-  templateUrl: './nav-bar.component.html',
-  styleUrls: ['./nav-bar.component.scss'],
-  standalone: true,
-  imports: [
-    ButtonComponent,
-    AvatarComponent,
-    RouterLink,
-    NgIf,
-    NgClass,
-    TranslateModule,
-    LanguageSelectorComponent,
-    MatIconModule,
-  ],
+    selector: 'app-nav-bar',
+    templateUrl: './nav-bar.component.html',
+    styleUrls: ['./nav-bar.component.scss'],
+    imports: [
+        ButtonComponent,
+        AvatarComponent,
+        RouterLink,
+        NgIf,
+        NgClass,
+        TranslateModule,
+        LanguageSelectorComponent,
+        MatIconModule,
+    ]
 })
 export class NavBarComponent {
   protected LOGIN_URL = AUTH_ROUTES.LOGIN.url;

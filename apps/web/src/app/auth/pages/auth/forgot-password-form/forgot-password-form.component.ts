@@ -7,29 +7,24 @@ import { ErrorService } from '@app/core/services/errors.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 
 @Component({
-  selector: 'app-forgot-password-form',
-  templateUrl: './forgot-password-form.component.html',
-  styleUrls: ['./forgot-password-form.component.scss'],
-  animations: [
-    trigger('enterState', [
-      state(
-        'void',
-        style({
-          transform: 'translateY(-100%)',
-          opacity: 0,
-        })
-      ),
-      transition(':enter', [
-        animate(
-          300,
-          style({
-            transform: 'translateY(0)',
-            opacity: 1,
-          })
-        ),
-      ]),
-    ]),
-  ],
+    selector: 'app-forgot-password-form',
+    templateUrl: './forgot-password-form.component.html',
+    styleUrls: ['./forgot-password-form.component.scss'],
+    animations: [
+        trigger('enterState', [
+            state('void', style({
+                transform: 'translateY(-100%)',
+                opacity: 0,
+            })),
+            transition(':enter', [
+                animate(300, style({
+                    transform: 'translateY(0)',
+                    opacity: 1,
+                })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class ForgotPasswordFormComponent implements OnInit {
   public loginForm: UntypedFormGroup;

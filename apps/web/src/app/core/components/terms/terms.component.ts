@@ -5,11 +5,10 @@ import { TranslateModule } from '@ngx-translate/core';
 
 
 @Component({
-  selector: 'app-terms',
-  templateUrl: './terms.component.html',
-  styleUrls: ['./terms.component.scss'],
-  standalone: true,
-  imports: [PanelComponent, TranslateModule, TitleCasePipe],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-terms',
+    templateUrl: './terms.component.html',
+    styleUrls: ['./terms.component.scss'],
+    imports: [PanelComponent, TranslateModule, TitleCasePipe],
+    encapsulation: ViewEncapsulation.None
 })
 export class TermsComponent {}

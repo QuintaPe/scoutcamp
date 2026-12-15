@@ -8,29 +8,24 @@ import { ErrorService } from '@app/core/services/errors.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-signup-manager',
-  templateUrl: './signup-manager.component.html',
-  styleUrls: ['./signup-manager.component.scss'],
-  animations: [
-    trigger('enterState', [
-      state(
-        'void',
-        style({
-          transform: 'translateY(-100%)',
-          opacity: 0,
-        })
-      ),
-      transition(':enter', [
-        animate(
-          300,
-          style({
-            transform: 'translateY(0)',
-            opacity: 1,
-          })
-        ),
-      ]),
-    ]),
-  ],
+    selector: 'app-signup-manager',
+    templateUrl: './signup-manager.component.html',
+    styleUrls: ['./signup-manager.component.scss'],
+    animations: [
+        trigger('enterState', [
+            state('void', style({
+                transform: 'translateY(-100%)',
+                opacity: 0,
+            })),
+            transition(':enter', [
+                animate(300, style({
+                    transform: 'translateY(0)',
+                    opacity: 1,
+                })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class SignupManagerComponent implements OnInit{
   @Input() redirectTo = '';

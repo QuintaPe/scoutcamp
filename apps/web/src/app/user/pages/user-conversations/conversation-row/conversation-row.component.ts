@@ -9,11 +9,10 @@ import { getFullName } from '@utils/functions';
 
 
 @Component({
-  selector: 'app-conversation-row',
-  templateUrl: './conversation-row.component.html',
-  styleUrls: ['./conversation-row.component.scss'],
-  standalone: true,
-  imports: [SkeletonComponent, NgIf, AvatarComponent, RouterModule],
+    selector: 'app-conversation-row',
+    templateUrl: './conversation-row.component.html',
+    styleUrls: ['./conversation-row.component.scss'],
+    imports: [SkeletonComponent, NgIf, AvatarComponent, RouterModule]
 })
 
 export class ConversationRowComponent implements OnInit {

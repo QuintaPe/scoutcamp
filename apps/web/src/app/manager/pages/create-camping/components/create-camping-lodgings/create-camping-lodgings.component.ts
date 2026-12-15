@@ -19,9 +19,10 @@ import { ErrorService } from '@app/core/services/errors.service';
 import { InputTextComponent } from '@app/shared/components/inputs/input-text/input-text.component';
 
 @Component({
-  selector: 'app-create-camping-lodgings',
-  templateUrl: './create-camping-lodgings.component.html',
-  styleUrls: ['../../create-camping.component.scss'],
+    selector: 'app-create-camping-lodgings',
+    templateUrl: './create-camping-lodgings.component.html',
+    styleUrls: ['../../create-camping.component.scss'],
+    standalone: false
 })
 export class CreateCampingLodgingsComponent {
   @Input() camping: string = '';

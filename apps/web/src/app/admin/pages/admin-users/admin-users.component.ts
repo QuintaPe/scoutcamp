@@ -10,9 +10,10 @@ import { UserService } from '@app/user/services/user.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-admin-users',
-  templateUrl: './admin-users.component.html',
-  styleUrls: ['./admin-users.component.scss'],
+    selector: 'app-admin-users',
+    templateUrl: './admin-users.component.html',
+    styleUrls: ['./admin-users.component.scss'],
+    standalone: false
 })
 
 export class AdminUsersComponent implements OnInit {

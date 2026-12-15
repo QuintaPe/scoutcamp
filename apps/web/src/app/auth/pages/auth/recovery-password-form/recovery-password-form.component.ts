@@ -9,29 +9,24 @@ import { Router } from '@angular/router';
 import { AUTH_ROUTES } from '@app/core/routes';
 
 @Component({
-  selector: 'app-recovery-password-form',
-  templateUrl: './recovery-password-form.component.html',
-  styleUrls: ['./recovery-password-form.component.scss'],
-  animations: [
-    trigger('enterState', [
-      state(
-        'void',
-        style({
-          transform: 'translateY(-100%)',
-          opacity: 0,
-        })
-      ),
-      transition(':enter', [
-        animate(
-          300,
-          style({
-            transform: 'translateY(0)',
-            opacity: 1,
-          })
-        ),
-      ]),
-    ]),
-  ],
+    selector: 'app-recovery-password-form',
+    templateUrl: './recovery-password-form.component.html',
+    styleUrls: ['./recovery-password-form.component.scss'],
+    animations: [
+        trigger('enterState', [
+            state('void', style({
+                transform: 'translateY(-100%)',
+                opacity: 0,
+            })),
+            transition(':enter', [
+                animate(300, style({
+                    transform: 'translateY(0)',
+                    opacity: 1,
+                })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class RecoveryPasswordFormComponent implements OnInit {
   @Input() token = '';

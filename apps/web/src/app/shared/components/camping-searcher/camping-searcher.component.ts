@@ -15,18 +15,17 @@ import { InputCitiesComponent } from '../inputs/input-cities/input-cities.compon
 import { ErrorService } from '@app/core/services/errors.service';
 
 @Component({
-  selector: 'app-camping-searcher',
-  templateUrl: 'camping-searcher.component.html',
-  styleUrls: ['camping-searcher.component.scss'],
-  standalone: true,
-  imports: [
-    InputTextComponent,
-    InputCitiesComponent,
-    InputDateRangeComponent,
-    ButtonComponent,
-    TranslateModule,
-  ],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-camping-searcher',
+    templateUrl: 'camping-searcher.component.html',
+    styleUrls: ['camping-searcher.component.scss'],
+    imports: [
+        InputTextComponent,
+        InputCitiesComponent,
+        InputDateRangeComponent,
+        ButtonComponent,
+        TranslateModule,
+    ],
+    encapsulation: ViewEncapsulation.None
 })
 export class CampingSearcherComponent implements OnInit {
   @Input() lat: string = '';

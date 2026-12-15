@@ -5,17 +5,16 @@ import { SkeletonComponent } from '../../skeleton/skeleton.component';
 import { NgIf } from '@angular/common';
 
 @Component({
-  selector: 'app-input-cities',
-  templateUrl: './input-cities.component.html',
-  styleUrls: ['../inputs.component.scss'],
-  standalone: true,
-  imports: [
-    NgIf,
-    SkeletonComponent,
-    MatIconModule,
-    ReactiveFormsModule,
-    FormsModule,
-  ],
+    selector: 'app-input-cities',
+    templateUrl: './input-cities.component.html',
+    styleUrls: ['../inputs.component.scss'],
+    imports: [
+        NgIf,
+        SkeletonComponent,
+        MatIconModule,
+        ReactiveFormsModule,
+        FormsModule,
+    ]
 })
 export class InputCitiesComponent implements OnInit {
   @Input() class: string = '';

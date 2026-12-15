@@ -3,9 +3,10 @@ import { ConversationService } from '@app/core/services/conversation.service';
 import { ConversationRowComponent } from '@app/user/pages/user-conversations/conversation-row/conversation-row.component';
 
 @Component({
-  selector: 'app-admin-conversations',
-  templateUrl: './admin-conversations.component.html',
-  styleUrls: ['./admin-conversations.component.scss']
+    selector: 'app-admin-conversations',
+    templateUrl: './admin-conversations.component.html',
+    styleUrls: ['./admin-conversations.component.scss'],
+    standalone: false
 })
 
 export class AdminConversationsComponent {

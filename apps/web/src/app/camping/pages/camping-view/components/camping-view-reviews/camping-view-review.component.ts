@@ -12,9 +12,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { CampingService } from '@app/camping/services/camping.service';
 
 @Component({
-  selector: 'app-camping-view-review',
-  templateUrl: './camping-view-review.component.html',
-  styleUrls: ['./camping-view-review.component.scss'],
+    selector: 'app-camping-view-review',
+    templateUrl: './camping-view-review.component.html',
+    styleUrls: ['./camping-view-review.component.scss'],
+    standalone: false
 })
 export class CampingViewReviewsComponent implements OnInit {
   @Input() camping: string = '';

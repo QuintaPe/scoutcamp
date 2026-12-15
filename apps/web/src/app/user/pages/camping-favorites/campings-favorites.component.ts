@@ -10,10 +10,11 @@ import { Camping } from '@models/camping';
 import { CampingRowComponent } from '../../../camping/components/camping-row/camping-row.component';
 
 @Component({
-  selector: 'app-campings-favorites',
-  templateUrl: './campings-favorites.component.html',
-  styleUrls: ['./campings-favorites.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-campings-favorites',
+    templateUrl: './campings-favorites.component.html',
+    styleUrls: ['./campings-favorites.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class CampingsFavoritesComponent {
   @Input() lat: string = '';

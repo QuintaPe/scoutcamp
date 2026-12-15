@@ -3,11 +3,10 @@ import { Component, Output, Input, EventEmitter } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  selector: 'app-input-stars',
-  templateUrl: './input-stars.component.html',
-  styleUrls: ['./input-stars.component.scss'],
-  standalone: true,
-  imports: [MatIconModule, CommonModule]
+    selector: 'app-input-stars',
+    templateUrl: './input-stars.component.html',
+    styleUrls: ['./input-stars.component.scss'],
+    imports: [MatIconModule, CommonModule]
 })
 export class InputStarsComponent {
   @Input() disabled = false;

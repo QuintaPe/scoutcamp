@@ -23,20 +23,19 @@ import { AvatarComponent } from '../Avatar/avatar.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-table',
-  templateUrl: './table.component.html',
-  styleUrls: ['./table.component.scss'],
-  standalone: true,
-  imports: [
-    CommonModule,
-    RowMenuComponent,
-    SkeletonComponent,
-    AvatarComponent,
-    InputSelectComponent,
-    MatPaginatorModule,
-    DynamicIoModule,
-    TranslateModule,
-  ],
+    selector: 'app-table',
+    templateUrl: './table.component.html',
+    styleUrls: ['./table.component.scss'],
+    imports: [
+        CommonModule,
+        RowMenuComponent,
+        SkeletonComponent,
+        AvatarComponent,
+        InputSelectComponent,
+        MatPaginatorModule,
+        DynamicIoModule,
+        TranslateModule,
+    ]
 })
 export class TableComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() columns: any[] = [];

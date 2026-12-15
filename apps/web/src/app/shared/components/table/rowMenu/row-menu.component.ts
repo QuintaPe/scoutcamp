@@ -9,7 +9,6 @@ import { MatIconModule } from '@angular/material/icon';
     selector: 'app-table-row-menu',
     templateUrl: './row-menu.component.html',
     styleUrls: ['./row-menu.component.scss'],
-    standalone: true,
     imports: [MatIconModule, PortalModule, NgFor, NgIf]
 })
 export class RowMenuComponent {

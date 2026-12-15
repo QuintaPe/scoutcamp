@@ -16,7 +16,6 @@ interface Option {
     selector: 'app-input-select',
     templateUrl: './input-select.component.html',
     styleUrls: ['../inputs.component.scss'],
-    standalone: true,
     imports: [NgIf, NgFor, PortalModule, SkeletonComponent, MatIconModule]
 })
 export class InputSelectComponent {

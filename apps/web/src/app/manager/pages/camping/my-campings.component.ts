@@ -5,9 +5,10 @@ import { CampingService } from '@app/camping/services/camping.service';
 import { CampingRowComponent } from '@app/camping/components/camping-row/camping-row.component';
 
 @Component({
-  selector: 'app-my-campings',
-  templateUrl: './my-campings.component.html',
-  styleUrls: ['./my-campings.component.scss']
+    selector: 'app-my-campings',
+    templateUrl: './my-campings.component.html',
+    styleUrls: ['./my-campings.component.scss'],
+    standalone: false
 })
 
 export class MyCampingsComponent {

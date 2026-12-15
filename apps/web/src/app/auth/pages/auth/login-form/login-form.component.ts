@@ -7,29 +7,24 @@ import { ErrorService } from '@app/core/services/errors.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-login-form',
-  templateUrl: './login-form.component.html',
-  styleUrls: ['./login-form.component.scss'],
-  animations: [
-    trigger('enterState', [
-      state(
-        'void',
-        style({
-          transform: 'translateY(-100%)',
-          opacity: 0,
-        })
-      ),
-      transition(':enter', [
-        animate(
-          300,
-          style({
-            transform: 'translateY(0)',
-            opacity: 1,
-          })
-        ),
-      ]),
-    ]),
-  ],
+    selector: 'app-login-form',
+    templateUrl: './login-form.component.html',
+    styleUrls: ['./login-form.component.scss'],
+    animations: [
+        trigger('enterState', [
+            state('void', style({
+                transform: 'translateY(-100%)',
+                opacity: 0,
+            })),
+            transition(':enter', [
+                animate(300, style({
+                    transform: 'translateY(0)',
+                    opacity: 1,
+                })),
+            ]),
+        ]),
+    ],
+    standalone: false
 })
 export class LoginFormComponent implements OnInit {
   @Input() redirectTo = '';

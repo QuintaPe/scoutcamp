@@ -13,9 +13,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { daysBetweenDates, formatDate, formatNumber } from '@utils/functions';
 
 @Component({
-  selector: 'app-user-bookings',
-  templateUrl: './user-bookings.component.html',
-  styleUrls: ['./user-bookings.component.scss']
+    selector: 'app-user-bookings',
+    templateUrl: './user-bookings.component.html',
+    styleUrls: ['./user-bookings.component.scss'],
+    standalone: false
 })
 
 export class UserBookingsComponent implements OnInit {

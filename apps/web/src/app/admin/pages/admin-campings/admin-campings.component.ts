@@ -7,9 +7,10 @@ import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-admin-campings',
-  templateUrl: './admin-campings.component.html',
-  styleUrls: ['./admin-campings.component.scss']
+    selector: 'app-admin-campings',
+    templateUrl: './admin-campings.component.html',
+    styleUrls: ['./admin-campings.component.scss'],
+    standalone: false
 })
 
 export class AdminCampingsComponent {

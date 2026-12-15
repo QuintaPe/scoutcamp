@@ -22,22 +22,21 @@ const MY_FORMAT = {
 };
 
 @Component({
-  selector: 'app-input-date-range',
-  templateUrl: './input-date-range.component.html',
-  styleUrls: ['./input-date-range.component.scss'],
-  standalone: true,
-  imports: [
-    TranslateModule,
-    ReactiveFormsModule,
-    MatDatepickerModule,
-    MatFormFieldModule,
-    MatMomentDateModule,
-    CommonModule,
-  ],
-  encapsulation: ViewEncapsulation.None,
-  providers: [
-    { provide: MAT_DATE_FORMATS, useValue: MY_FORMAT }
-  ]
+    selector: 'app-input-date-range',
+    templateUrl: './input-date-range.component.html',
+    styleUrls: ['./input-date-range.component.scss'],
+    imports: [
+        TranslateModule,
+        ReactiveFormsModule,
+        MatDatepickerModule,
+        MatFormFieldModule,
+        MatMomentDateModule,
+        CommonModule,
+    ],
+    encapsulation: ViewEncapsulation.None,
+    providers: [
+        { provide: MAT_DATE_FORMATS, useValue: MY_FORMAT }
+    ]
 })
 export class InputDateRangeComponent {
   @Input() class: string = '';

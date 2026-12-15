@@ -5,9 +5,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { formatDate, getFullName } from '@utils/functions';
 
 @Component({
-  selector: 'app-user-conversation',
-  templateUrl: './user-conversation.component.html',
-  styleUrls: ['./user-conversation.component.scss']
+    selector: 'app-user-conversation',
+    templateUrl: './user-conversation.component.html',
+    styleUrls: ['./user-conversation.component.scss'],
+    standalone: false
 })
 
 export class UserConversationComponent implements OnInit {

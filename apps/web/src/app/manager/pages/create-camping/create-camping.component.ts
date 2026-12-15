@@ -10,9 +10,10 @@ import { ErrorService } from '@app/core/services/errors.service';
 import { CampingLodging } from '@app/core/models/campingLodging';
 
 @Component({
-  selector: 'app-create-camping',
-  templateUrl: './create-camping.component.html',
-  styleUrls: ['./create-camping.component.scss']
+    selector: 'app-create-camping',
+    templateUrl: './create-camping.component.html',
+    styleUrls: ['./create-camping.component.scss'],
+    standalone: false
 })
 
 export class CreateCampingComponent implements OnInit {

@@ -7,8 +7,7 @@ import { NgIf, NgFor, NgClass } from '@angular/common';
     selector: 'app-panel',
     templateUrl: './panel.component.html',
     styleUrls: ['./panel.component.scss'],
-    standalone: true,
-    imports: [NgIf, NgFor, NgClass, MatIconModule],
+    imports: [NgIf, NgFor, NgClass, MatIconModule]
 })
 export class PanelComponent implements OnInit {
   @Input() title: string = '';

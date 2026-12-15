@@ -13,10 +13,11 @@ import { Camping } from '@models/camping';
 import { CampingRowComponent } from '../../components/camping-row/camping-row.component';
 
 @Component({
-  selector: 'app-campings-list',
-  templateUrl: './campings-list.component.html',
-  styleUrls: ['./campings-list.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-campings-list',
+    templateUrl: './campings-list.component.html',
+    styleUrls: ['./campings-list.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class CampingsListComponent {
   @Input() lat: string = '';

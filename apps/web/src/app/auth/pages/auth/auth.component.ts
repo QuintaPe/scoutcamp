@@ -4,10 +4,11 @@ import { ErrorService } from '@app/core/services/errors.service';
 import { AUTH_ROUTES } from '@app/core/routes';
 
 @Component({
-  selector: 'app-auth',
-  templateUrl: './auth.component.html',
-  styleUrls: ['./auth.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-auth',
+    templateUrl: './auth.component.html',
+    styleUrls: ['./auth.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AuthComponent {
   @Input() token = '';

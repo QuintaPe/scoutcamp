@@ -8,7 +8,6 @@ import { FormsModule } from '@angular/forms';
     selector: 'app-button',
     templateUrl: './button.component.html',
     styleUrls: ['./button.component.scss'],
-    standalone: true,
     imports: [NgIf, MatIconModule, SkeletonComponent, FormsModule]
 })
 export class ButtonComponent implements OnInit {

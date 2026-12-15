@@ -7,18 +7,17 @@ import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { TruncatePipe } from '@app/shared/pipes/truncate.pipe';
 
 @Component({
-  selector: 'app-avatar',
-  templateUrl: './avatar.component.html',
-  styleUrls: ['./avatar.component.scss'],
-  standalone: true,
-  imports: [
-    NgClass,
-    NgIf,
-    MatIconModule,
-    SkeletonComponent,
-    UpperCasePipe,
-    TruncatePipe,
-  ],
+    selector: 'app-avatar',
+    templateUrl: './avatar.component.html',
+    styleUrls: ['./avatar.component.scss'],
+    imports: [
+        NgClass,
+        NgIf,
+        MatIconModule,
+        SkeletonComponent,
+        UpperCasePipe,
+        TruncatePipe,
+    ]
 })
 export class AvatarComponent {
   @Input() class: string = '';

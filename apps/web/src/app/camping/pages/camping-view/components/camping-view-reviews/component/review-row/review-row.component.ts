@@ -1,9 +1,10 @@
 import { Component, Input } from '@angular/core';
 
 @Component({
-  selector: 'app-review-row',
-  templateUrl: './review-row.component.html',
-  styleUrls: ['./review-row.component.scss'],
+    selector: 'app-review-row',
+    templateUrl: './review-row.component.html',
+    styleUrls: ['./review-row.component.scss'],
+    standalone: false
 })
 
 export class ReviewRowComponent {
