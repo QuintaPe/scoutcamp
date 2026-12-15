@@ -5,6 +5,10 @@ import { ConversationRowComponent } from './conversation-row/conversation-row.co
 import { USER_ROUTES } from '@app/core/routes';
 import { AuthService } from '@app/auth/services/auth.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 @Component({
@@ -12,7 +16,7 @@ import { DialogService } from '@app/shared/components/dialog/dialog.service';
     templateUrl: './user-conversations.component.html',
     styleUrls: ['./user-conversations.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, ButtonComponent, TableComponent, TranslatePipe]
 })
 
 export class UserConversationsComponent {

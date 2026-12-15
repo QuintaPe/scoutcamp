@@ -12,9 +12,4 @@ DocumentSchema.add({
   owner: { type: String, required: true },
 });
 
-DocumentSchema.getMinInfo = () => ({
-  _id: this._id,
-  name: this.name,
-});
-
 export default model('Document', DocumentSchema);

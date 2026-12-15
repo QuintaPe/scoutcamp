@@ -1,23 +1,25 @@
 import {
   Component,
-  ViewChild,
   inject,
   TemplateRef,
   Input,
   OnInit,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  viewChild
 } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { MatDialog } from '@angular/material/dialog';
 import { CampingService } from '@app/camping/services/camping.service';
+import { ReviewRowComponent } from './component/review-row/review-row.component';
+import { ButtonComponent } from '../../../../../shared/components/button/button.component';
 
 @Component({
     selector: 'app-camping-view-review',
     templateUrl: './camping-view-review.component.html',
     styleUrls: ['./camping-view-review.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReviewRowComponent, ButtonComponent, TranslatePipe]
 })
 export class CampingViewReviewsComponent implements OnInit {
   @Input() camping: string = '';
@@ -34,7 +36,7 @@ export class CampingViewReviewsComponent implements OnInit {
   protected reviews: any = { items: [], total: 2 };
   protected loadingPopup = true;
   protected reviewsPopup: any = [];
-  @ViewChild('reviewsTemplate') reviewsTemplate!: TemplateRef<any>;
+  readonly reviewsTemplate = viewChild<TemplateRef<any>>('reviewsTemplate');
 
   async ngOnInit() {
     this.reviews = await this.campingService.getCampingReviews(this.camping, {
@@ -60,7 +62,7 @@ export class CampingViewReviewsComponent implements OnInit {
     this.dialog.open(PopupComponent, {
       data: {
         headerText: this.translate.instant('campsite.reviews'),
-        template: this.reviewsTemplate,
+        template: this.reviewsTemplate(),
       },
       width: '80vw',
     });

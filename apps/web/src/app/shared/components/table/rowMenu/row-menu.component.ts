@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, Input, inject, ChangeDetectorRef, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, Input, inject, ChangeDetectorRef, Output, EventEmitter, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
 import { Button } from '../table.interface';
@@ -13,15 +13,15 @@ import { MatIconModule } from '@angular/material/icon';
     imports: [MatIconModule, PortalModule]
 })
 export class RowMenuComponent {
+  private overlay = inject(Overlay);
+
   @Input() buttons?: Button[] = [];
   @Input() row: any = null;
   @Output() onClick = new EventEmitter<String>();
 
-  @ViewChild('menuBtn') public menuBtn!: ElementRef;
-  @ViewChild(CdkPortal) public contentTemplate!: CdkPortal;
+  public readonly menuBtn = viewChild<ElementRef>('menuBtn');
+  public readonly contentTemplate = viewChild(CdkPortal);
   private overlayRef!: OverlayRef;
-
-  constructor(private overlay: Overlay) {}
 
 
   handleClick(btn: Button) {
@@ -34,7 +34,7 @@ export class RowMenuComponent {
   public showDropdown(e: Event): void {
     e.stopPropagation();
     this.overlayRef = this.overlay.create(this.getOverlayConfig());
-    this.overlayRef.attach(this.contentTemplate);
+    this.overlayRef.attach(this.contentTemplate());
     this.overlayRef.backdropClick().subscribe(() => this.hide());
   }
 
@@ -45,7 +45,7 @@ export class RowMenuComponent {
   private getOverlayConfig(): OverlayConfig {
     const positionStrategy = this.overlay
       .position()
-      .flexibleConnectedTo(this.menuBtn.nativeElement)
+      .flexibleConnectedTo(this.menuBtn().nativeElement)
       .withPush(true)
       .withPositions([
         {

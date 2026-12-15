@@ -9,6 +9,9 @@ import {
 import { CampingService } from '@app/camping/services/camping.service';
 import { Camping } from '@models/camping';
 import { CampingRowComponent } from '../../../camping/components/camping-row/camping-row.component';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-campings-favorites',
@@ -16,7 +19,7 @@ import { CampingRowComponent } from '../../../camping/components/camping-row/cam
     styleUrls: ['./campings-favorites.component.scss'],
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, TableComponent, TranslatePipe]
 })
 export class CampingsFavoritesComponent {
   @Input() lat: string = '';

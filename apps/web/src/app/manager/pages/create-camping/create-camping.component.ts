@@ -3,18 +3,25 @@ import { Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { Camping } from '@models/camping';
 import { MANAGER_ROUTES } from '@app/core/routes';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { CampingService } from '@app/camping/services/camping.service';
-import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators, FormArray, ReactiveFormsModule } from '@angular/forms';
 import { ErrorService } from '@app/core/services/errors.service';
 import { CampingLodging } from '@app/core/models/campingLodging';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
+import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
+import { InputFileZoneComponent } from '../../../shared/components/inputs/input-file-zone/input-file-zone.component';
+import { CreateCampingLocationComponent } from './components/create-camping-location/create-camping-location.component';
+import { CreateCampingLodgingsComponent } from './components/create-camping-lodgings/create-camping-lodgings.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 @Component({
     selector: 'app-create-camping',
     templateUrl: './create-camping.component.html',
     styleUrls: ['./create-camping.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, InputTextComponent, InputTextAreaComponent, InputFileZoneComponent, CreateCampingLocationComponent, ReactiveFormsModule, CreateCampingLodgingsComponent, ButtonComponent, TranslatePipe]
 })
 
 export class CreateCampingComponent implements OnInit {

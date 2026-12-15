@@ -6,14 +6,14 @@ import {
   AfterViewInit,
   OnInit,
   Type,
-  ViewChild,
   SimpleChanges,
   OnChanges,
   signal,
   inject,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  viewChild
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgClass, NgStyle, NgComponentOutlet } from '@angular/common';
 import { MatPaginator, MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
 import { tap } from 'rxjs';
 import { RowMenuComponent } from './rowMenu/row-menu.component';
@@ -28,14 +28,16 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     styleUrls: ['./table.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
-        CommonModule,
-        RowMenuComponent,
-        SkeletonComponent,
-        AvatarComponent,
-        MatPaginatorModule,
-        DynamicIoModule,
-        TranslatePipe,
-    ]
+    RowMenuComponent,
+    SkeletonComponent,
+    AvatarComponent,
+    MatPaginatorModule,
+    DynamicIoModule,
+    TranslatePipe,
+    NgClass,
+    NgComponentOutlet,
+    NgStyle
+]
 })
 export class TableComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() columns: any[] = [];
@@ -49,8 +51,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() showPagination: boolean = true;
   @Output() onClickRow = new EventEmitter<any>();
 
-  @ViewChild(MatPaginator)
-  paginator!: MatPaginator;
+  readonly paginator = viewChild(MatPaginator);
 
   search: string = '';
   filtersValue: any = {};
@@ -73,8 +74,8 @@ export class TableComponent implements OnInit, AfterViewInit, OnChanges {
 
       this.rows.set(
         await this.fetch(
-          this.paginator?.pageIndex || this.actualPage,
-          this.paginator?.pageSize || this.pageSize,
+          this.paginator()?.pageIndex || this.actualPage,
+          this.paginator()?.pageSize || this.pageSize,
           this.search,
           this.filtersValue,
           sort
@@ -90,7 +91,7 @@ export class TableComponent implements OnInit, AfterViewInit, OnChanges {
   }
 
   ngAfterViewInit(): void {
-    this.paginator.page.pipe(tap(() => this.fetchPage())).subscribe();
+    this.paginator().page.pipe(tap(() => this.fetchPage())).subscribe();
   }
 
   ngOnChanges(changes: SimpleChanges) {

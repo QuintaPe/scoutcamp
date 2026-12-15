@@ -1,6 +1,5 @@
 import User from '../models/user.js';
-import { Unauthorized } from '../errors/Unauthorized.js';
-import { NotFound } from '../errors/NotFound.js';
+import { NotFound, Unauthorized } from '../errors.js';
 
 const isAdmin = (req) => req.user.role === 'admin';
 const isSelfOrAdmin = (req, id) => isAdmin(req) || String(req.user._id) === String(id);

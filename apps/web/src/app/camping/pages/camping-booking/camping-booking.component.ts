@@ -13,14 +13,18 @@ import { CAMPINGS_ROUTES, USER_ROUTES } from '@app/core/routes';
 import { daysBetweenDates, formatDate } from '@utils/functions';
 import { AuthService } from '@app/auth/services/auth.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { AvatarComponent } from '../../../shared/components/Avatar/avatar.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 @Component({
     selector: 'app-camping-booking',
     templateUrl: './camping-booking.component.html',
     styleUrls: ['./camping-booking.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [AvatarComponent, SkeletonComponent, InputTextComponent, ButtonComponent, TranslatePipe]
 })
 export class CampingBookingComponent implements OnInit {
   @Input() id: string = '';

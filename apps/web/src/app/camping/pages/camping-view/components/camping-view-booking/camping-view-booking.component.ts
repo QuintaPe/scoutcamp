@@ -5,7 +5,7 @@ import { BookingService } from '@app/camping/services/booking.service';
 import { CampingService } from '@app/camping/services/camping.service';
 import { AUTH_ROUTES, CAMPINGS_ROUTES } from '@app/core/routes';
 import { InputSelectComponent } from '@app/shared/components/inputs/input-select/input-select.component';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {
   convertArrayToObject,
   daysBetweenDates,
@@ -13,13 +13,17 @@ import {
   formatNumber,
   isEmptyObject,
 } from '@utils/functions';
+import { InputDateRangeComponent } from '../../../../../shared/components/inputs/input-date-range/input-date-range.component';
+import { ButtonComponent } from '../../../../../shared/components/button/button.component';
+import { TableComponent } from '../../../../../shared/components/table/table.component';
+import { KeyValuePipe } from '@angular/common';
 
 @Component({
     selector: 'app-camping-view-booking',
     templateUrl: './camping-view-booking.component.html',
     styleUrls: ['./camping-view-booking.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [InputDateRangeComponent, ButtonComponent, TableComponent, KeyValuePipe, TranslatePipe]
 })
 export class CampingViewBookingComponent implements OnInit {
   @Input() camping: string = '';

@@ -3,7 +3,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 import { DialogComponent } from './dialog.component';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DialogService {
   dialog = inject(MatDialog);
 

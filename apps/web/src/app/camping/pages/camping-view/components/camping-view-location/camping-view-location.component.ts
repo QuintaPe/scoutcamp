@@ -1,18 +1,20 @@
-import { Input, Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { MapInfoWindow, MapMarker } from '@angular/google-maps';
+import { Input, Component, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { MapInfoWindow, MapMarker, GoogleMap } from '@angular/google-maps';
+import { MatIcon } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-camping-view-location',
     templateUrl: './camping-view-location.component.html',
     styleUrls: ['./camping-view-location.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatIcon, GoogleMap, MapMarker, MapInfoWindow, TranslatePipe]
 })
 export class CampingViewLocationComponent {
   @Input() name?: string = '';
   @Input() location!: any;
 
-  @ViewChild(MapInfoWindow) infoWindow!: MapInfoWindow;
+  readonly infoWindow = viewChild(MapInfoWindow);
   markerOptions: google.maps.MarkerOptions = { draggable: false };
   markerPosition!: google.maps.LatLngLiteral;
   options!: google.maps.MapOptions;
@@ -34,6 +36,6 @@ export class CampingViewLocationComponent {
   }
 
   openInfoWindow(marker: MapMarker) {
-    this.infoWindow.open(marker);
+    this.infoWindow().open(marker);
   }
 }

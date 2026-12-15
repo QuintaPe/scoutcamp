@@ -10,7 +10,7 @@ import {
   validateAvailableLodgings,
   validateCreateBooking,
   validateCampingBookings, 
-} from "../validators/camping.js";
+} from "../validators/index.js";
 
 export const campingRouter = express.Router();
 campingRouter.get("/availables", campingCtrl.getAvailableCampings);

@@ -1,19 +1,21 @@
-import { AfterViewInit, Component, ElementRef, Input, ViewChild, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
-import { GoogleMap } from '@angular/google-maps';
+import { AfterViewInit, Component, ElementRef, Input, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { GoogleMap, MapMarker } from '@angular/google-maps';
 import {  FormGroup } from '@angular/forms';
+import { InputTextComponent } from '../../../../../shared/components/inputs/input-text/input-text.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-create-camping-location',
     templateUrl: './create-camping-location.component.html',
     styleUrls: ['../../create-camping.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [GoogleMap, MapMarker, InputTextComponent, TranslatePipe]
 })
 
 export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy {
   @Input() formGroup!: FormGroup;
-  @ViewChild('mapSearchField') searchField !: ElementRef;
-  @ViewChild(GoogleMap) map !: GoogleMap;
+  readonly searchField = viewChild<ElementRef>('mapSearchField');
+  readonly map = viewChild(GoogleMap);
 
   mapConfigurations= { disableDefaultUI: true };
 
@@ -41,11 +43,11 @@ export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy 
     }
 
     const searchBox = new google.maps.places.SearchBox(
-      this.searchField.nativeElement,
+      this.searchField().nativeElement,
     );
 
-    this.map.controls[google.maps.ControlPosition.TOP_LEFT].push(
-      this.searchField.nativeElement,
+    this.map().controls[google.maps.ControlPosition.TOP_LEFT].push(
+      this.searchField().nativeElement,
     )
 
     searchBox.addListener('places_changed', () => {
@@ -63,11 +65,11 @@ export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy 
         } else {
           bounds.extend(place.geometry.location);
         }
-        this.map.fitBounds(bounds);
+        this.map().fitBounds(bounds);
       })
     })
 
-    this.map.googleMap?.addListener('click', (event: any) => {
+    this.map().googleMap?.addListener('click', (event: any) => {
       this.addMarker(event.latLng);
     });
 

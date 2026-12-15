@@ -2,6 +2,12 @@ import { Component, inject, ViewEncapsulation, Input, ChangeDetectionStrategy } 
 import { Router } from '@angular/router';
 import { ErrorService } from '@app/core/services/errors.service';
 import { AUTH_ROUTES } from '@app/core/routes';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { LoginFormComponent } from './login-form/login-form.component';
+import { SignupUserComponent } from './signup-user/signup-user.component';
+import { SignupManagerComponent } from './signup-manager/signup-manager.component';
+import { ForgotPasswordFormComponent } from './forgot-password-form/forgot-password-form.component';
+import { RecoveryPasswordFormComponent } from './recovery-password-form/recovery-password-form.component';
 
 @Component({
     selector: 'app-auth',
@@ -9,7 +15,7 @@ import { AUTH_ROUTES } from '@app/core/routes';
     styleUrls: ['./auth.component.scss'],
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, LoginFormComponent, SignupUserComponent, SignupManagerComponent, ForgotPasswordFormComponent, RecoveryPasswordFormComponent]
 })
 export class AuthComponent {
   @Input() token = '';

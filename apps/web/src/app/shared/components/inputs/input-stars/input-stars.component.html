@@ -5,9 +5,9 @@
       (click)="!disabled ? valueChange.emit(i + 1) : null"
       >
       @if (value > i) {
-        <mat-icon class="filled" [ngStyle]="{ 'font-size': size + 'px' }">star</mat-icon>
+        <mat-icon class="filled" [style.font-size]="size + 'px'">star</mat-icon>
       } @else {
-        <mat-icon class="empty" [ngStyle]="{ 'font-size': size + 'px' }">star_outline</mat-icon>
+        <mat-icon class="empty" [style.font-size]="size + 'px'">star_outline</mat-icon>
       }
     </div>
   }

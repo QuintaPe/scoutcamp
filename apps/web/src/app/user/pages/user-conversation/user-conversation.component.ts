@@ -1,15 +1,21 @@
 import { Component, OnInit, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { ConversationService } from '@app/core/services/conversation.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { formatDate, getFullName } from '@utils/functions';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
+import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { AvatarComponent } from '../../../shared/components/Avatar/avatar.component';
 
 @Component({
     selector: 'app-user-conversation',
     templateUrl: './user-conversation.component.html',
     styleUrls: ['./user-conversation.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, InputTextComponent, InputTextAreaComponent, ButtonComponent, SkeletonComponent, AvatarComponent, TranslatePipe]
 })
 
 export class UserConversationComponent implements OnInit {

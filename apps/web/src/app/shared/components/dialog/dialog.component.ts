@@ -1,4 +1,4 @@
-import { Inject, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, inject } from '@angular/core';
 import { Component } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -15,10 +15,12 @@ import { LoaderComponent } from '../loader/loader.component';
 })
 
 export class DialogComponent {
-  constructor(
-    public dialogRef: MatDialogRef<DialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
-  ) {
+  dialogRef = inject<MatDialogRef<DialogComponent>>(MatDialogRef);
+  data = inject(MAT_DIALOG_DATA);
+
+  constructor() {
+    const dialogRef = this.dialogRef;
+
     dialogRef.backdropClick().subscribe(() => {
       dialogRef.close(false);
     })

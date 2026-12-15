@@ -1,18 +1,23 @@
-import { Component, OnInit, inject, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, inject, TemplateRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '@app/auth/services/auth.service';
 import { Camping } from '@app/core/models/camping';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { daysBetweenDates, formatDate, formatNumber, getFullName } from '@utils/functions';
+import { PanelComponent } from '../../../shared/components/panel/panel.component';
+import { TableComponent } from '../../../shared/components/table/table.component';
+import { AvatarComponent } from '../../../shared/components/Avatar/avatar.component';
+import { CampingRowComponent } from '../../../camping/components/camping-row/camping-row.component';
+import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
 
 @Component({
     selector: 'app-admin-bookings',
     templateUrl: './admin-bookings.component.html',
     styleUrls: ['./admin-bookings.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [PanelComponent, TableComponent, AvatarComponent, CampingRowComponent, InputTextComponent, TranslatePipe]
 })
 
 export class AdminBookingsComponent implements OnInit {
@@ -22,7 +27,7 @@ export class AdminBookingsComponent implements OnInit {
   protected authService = inject(AuthService);
   protected dialog = inject(MatDialog);
   protected actualBooking: any = null;
-  @ViewChild('popupInfoTemplate') popupInfoTemplate!: TemplateRef<any>;
+  readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
 
   protected formatDate = formatDate;
   protected daysBetweenDates = daysBetweenDates;
@@ -107,7 +112,7 @@ export class AdminBookingsComponent implements OnInit {
     this.dialog.open(PopupComponent, {
       data: {
         headerText: this.translate.instant('campsite.viewBooking'),
-        template: this.popupInfoTemplate,
+        template: this.popupInfoTemplate(),
       },
       width: '80vw',
     });
