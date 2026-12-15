@@ -2,12 +2,12 @@
 @use 'breakpoints' as *;
 
 footer {
-  padding-top: 64px;
-  // Hilera de pinos sobre el borde superior. El suelo es del degradado, no de la
-  // imagen: así no se ven juntas con el zoom del navegador.
+  padding-top: 84px;
+  // Hilera de pinos sobre el borde superior. La ondulación baja hasta el suelo
+  // del degradado en los extremos: así no se ven juntas con el zoom del navegador.
   background:
     url('/assets/svg/pines.svg') repeat-x center top,
-    linear-gradient($bg 52px, var(--color-primary-deep) 52px);
+    linear-gradient($bg 72px, var(--color-primary-deep) 72px);
   color: $onPrimary;
 }
 
