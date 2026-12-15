@@ -1,13 +1,13 @@
-<app-panel [fullHeight]="true" class="auth-page">
+<div class="auth-page">
   <div class="auth-form">
     @if (isLogin) {
       <app-login-form [redirectTo]="redirectTo" />
     }
     @if (isUserSignup) {
-      <app-signup-user [redirectTo]="redirectTo" />
+      <app-signup-form role="user" [redirectTo]="redirectTo" />
     }
     @if (isManagerSignup) {
-      <app-signup-manager />
+      <app-signup-form role="manager" />
     }
     @if (isForgotPassword) {
       <app-forgot-password-form />
@@ -17,11 +17,8 @@
     }
   </div>
 
-  <div class="app-logo">
-    <img
-      src="assets/svg/logo-no-text.svg"
-      class="login-img"
-      alt="ScoutCamp-logo"
-      />
+  <div class="auth-aside">
+    <img src="assets/img/camp.webp" alt="" width="760" height="760" />
+    <p>{{ 'campsite.heroTitle' | translate }}</p>
   </div>
-</app-panel>
+</div>

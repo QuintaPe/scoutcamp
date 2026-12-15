@@ -24,6 +24,10 @@ bookingController.createBooking = async (req, res) => {
   const { id } = req.params;
   const { entryDate, exitDate, lodgings, manager, paymentMethod } = req.body;
   const totalDays = daysBetweenDates(exitDate, entryDate);
+  const amounts = Object.values(lodgings);
+  if (totalDays < 1 || !amounts.length || !amounts.every((amount) => Number.isInteger(amount) && amount > 0)) {
+    throw new HandledError('invalid_booking', 'Invalid dates or lodgings');
+  }
 
   const available = arrayToObj(
     (await CampingLodging.getAvailableLodgings(id, entryDate, exitDate, {})).items,
@@ -33,7 +37,7 @@ bookingController.createBooking = async (req, res) => {
   const units = await Promise.all(
     Object.entries(lodgings).map(([lodging, amount]) => {
       if (!available[lodging] || available[lodging].availables < amount) {
-        throw new Unauthorized();
+        throw new HandledError('lodgings_unavailable', 'Lodgings no longer available', 409);
       }
       totalCost += totalDays * available[lodging].feePerNight * amount;
       return CampingUnit.getAvailableUnits(id, [lodging], entryDate, exitDate, { size: amount, fields: ['_id'] });

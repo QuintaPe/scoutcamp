@@ -17,6 +17,8 @@
     }
   },
   "campsite": {
+    "changeSelection": "Daten oder Unterkünfte ändern",
+    "bookingInfo": "Der Lagerplatz muss die Buchung annehmen. Es wird jetzt nichts berechnet.",
     "people": "Personen",
     "dates": "Daten",
     "from": "Ab",
@@ -121,6 +123,11 @@
     "campingManagement": "Campingplatzverwaltung"
   },
   "auth": {
+    "step": "Schritt {{ current }} von {{ total }}",
+    "newPassword": "Neues Passwort wählen",
+    "requestNewLink": "Neuen Link anfordern",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
     "login": "Anmelden",
     "createAccount": "Konto erstellen",
     "createManagerAccount": "Managerkonto erstellen",
@@ -160,6 +167,8 @@
     "campingConversationsInfo": "Die Gespräche mit den Benutzern befinden sich in jedem Campingplatz"
   },
   "errors": {
+    "lodgings_unavailable": "Deine Auswahl ist nicht mehr frei. Geh zurück zum Lagerplatz und wähle etwas anderes.",
+    "invalid_token": "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
     "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es in einigen Minuten erneut.",
     "required": "Das Feld {{ field }} darf nicht leer sein",
     "requiredTerms": "Sie müssen die Nutzungsbedingungen akzeptieren",

@@ -17,6 +17,8 @@
     }
   },
   "campsite": {
+    "changeSelection": "Change dates or lodgings",
+    "bookingInfo": "The campsite has to accept the booking. Nothing is charged now.",
     "people": "People",
     "dates": "Dates",
     "from": "From",
@@ -121,6 +123,11 @@
     "campingManagement": "Campsite Management"
   },
   "auth": {
+    "step": "Step {{ current }} of {{ total }}",
+    "newPassword": "Choose a new password",
+    "requestNewLink": "Request another link",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "login": "Log In",
     "createAccount": "Create an Account",
     "createManagerAccount": "Create a Manager Account",
@@ -160,6 +167,8 @@
     "campingConversationsInfo": "Conversations with users are found within each campsite"
   },
   "errors": {
+    "lodgings_unavailable": "What you chose is no longer available. Go back to the campsite and pick another option.",
+    "invalid_token": "This link is invalid or has expired. Request another one.",
     "generic": "Something went wrong. Please try again in a few minutes.",
     "required": "The field {{ field }} cannot be empty",
     "requiredTerms": "You must accept the terms and conditions",

@@ -9,6 +9,19 @@
 
 @include field;
 
+.toggle-password {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: $svgColor;
+  cursor: pointer;
+  &:hover {
+    color: $primary;
+  }
+}
+
 .select-trigger {
   cursor: pointer;
   .input {

@@ -1,102 +1,79 @@
-<div class="camping-booking-view">
-  <div class="camping-info">
-    <app-avatar [title]="$safeNavigationMigration(camping?.name)" [size]="100" [src]="$safeNavigationMigration(camping?.images[0]?._id)" [loading]="loading" />
-    @if (!loading) {
-      <div class="ms-4">
-        <h4 class="fw-b">{{ camping.name }}</h4>
-        <div>
-          {{ camping.location.street }} {{ camping.location.streetNumber }},
-          {{ camping.location.locality }} {{ camping.location.postalCode }}
+<div class="booking-page">
+  <h1>{{ 'campsite.bookStay' | translate }}</h1>
+
+  @if (failed) {
+    <div class="state" role="alert">
+      <p>{{ 'common.loadError' | translate }}</p>
+      <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="load()" />
+    </div>
+  } @else if (loading) {
+    <div class="columns">
+      <app-skeleton height="320px" />
+      <app-skeleton height="420px" />
+    </div>
+  } @else {
+    <form class="columns" [formGroup]="form" (ngSubmit)="createBooking()">
+      <section class="card">
+        <h2>{{ 'campsite.leaderData' | translate }}</h2>
+        <div class="fields">
+          <app-input-text
+            autocomplete="given-name"
+            [preText]="'common.name' | translate"
+            [control]="form.controls.firstname"
+          />
+          <app-input-text
+            autocomplete="family-name"
+            [preText]="'user.lastname' | translate"
+            [control]="form.controls.lastname"
+          />
+          <app-input-text
+            type="email"
+            autocomplete="email"
+            [preText]="'common.email' | translate"
+            [control]="form.controls.email"
+          />
+          <app-input-text
+            type="tel"
+            autocomplete="tel"
+            [preText]="'user.phone' | translate"
+            [control]="form.controls.phone"
+          />
         </div>
-        <div class="fc-secondary fs-sm">
-          {{ camping.location.city }}, {{ camping.location.community }}, {{ camping.location.country }}
+      </section>
+
+      <section class="card summary">
+        <div class="camping">
+          @if (image && !imageFailed) {
+            <img [src]="image" alt="" (error)="imageFailed = true" />
+          }
+          <div>
+            <h2>{{ camping.name }}</h2>
+            <p class="muted">{{ camping.location.locality }}, {{ camping.location.community }}</p>
+          </div>
         </div>
-      </div>
-    }
-    @if (loading) {
-      <div class="ms-4" style="flex: auto;">
-        <app-skeleton [width]="80" height="18px" class="mb-3"/>
-        <app-skeleton [width]="65" class="mb-2"/>
-        <app-skeleton [width]="50" height="13px"/>
-      </div>
-    }
-  </div>
 
-  <div class="booking-info">
-    <h4 class="fw-b">{{ "campsite.bookingData" | translate }}</h4>
-    <div class="row booking-info--dates">
-      <div class="col-12 col-md-4">
-        <div class="mb-1">{{ "campsite.entryDate" | translate }}</div>
-        @if (!loading) {
-          <h6 class="fw-b">{{ formatDate(bookingData.entryDate) }}</h6>
-        }
-        @if (loading) {
-          <app-skeleton width="90px" class="mx-auto mt-1"/>
-        }
-      </div>
-      <div class="col-12 col-md-4">
-        <div class="mb-1">{{ "campsite.exitDate" | translate }}</div>
-        @if (!loading) {
-          <h6 class="fw-b">{{ formatDate(bookingData.exitDate) }}</h6>
-        }
-        @if (loading) {
-          <app-skeleton width="90px" class="mx-auto mt-1" />
-        }
-      </div>
-      <div class="col-12 col-md-4">
-        <div class="mb-1">{{ "campsite.totalNights" | translate }}</div>
-        @if (!loading) {
-          <h6 class="fw-b">{{ daysBetweenDates(bookingData.exitDate, bookingData.entryDate) }}</h6>
-        }
-        @if (loading) {
-          <app-skeleton width="30px" class="mx-auto mt-1" />
-        }
-      </div>
-    </div>
-  </div>
+        <dl>
+          <div>
+            <dt>{{ 'campsite.entryDate' | translate }}</dt>
+            <dd>{{ formatDate(selection.entryDate) }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'campsite.exitDate' | translate }}</dt>
+            <dd>{{ formatDate(selection.exitDate) }}</dd>
+          </div>
+        </dl>
+        <a [routerLink]="['/campings', id]" [queryParams]="{ entryDate: selection.entryDate, exitDate: selection.exitDate }">
+          {{ 'campsite.changeSelection' | translate }}
+        </a>
 
-  <div class="user-info">
-    <h4 class="fw-b">{{ "campsite.leaderData" | translate }}</h4>
-    <div class="row">
-      <div class="col-12 col-md-8 mt-4">
-        <app-input-text
-          [preText]="'common.email' | translate"
-          [(value)]="this.manager.email"
-          [loading]="loading"
-          />
-      </div>
-      <div class="col-12 col-md-4 mt-4">
-        <app-input-text
-          type="number"
-          [preText]="'user.phone' | translate"
-          [(value)]="this.manager.phone"
-          [loading]="loading"
-          />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 col-md-4 mt-4">
-        <app-input-text
-          [preText]="'common.name' | translate"
-          [(value)]="this.manager.firstname"
-          [loading]="loading"
-          />
-      </div>
-      <div class="col-12 col-md-8 mt-4">
-        <app-input-text
-          [preText]="'user.lastname' | translate"
-          [(value)]="this.manager.lastname"
-          [loading]="loading"
-          />
-      </div>
-    </div>
-  </div>
-
-  <div class="buttons">
-    <app-button
-      [text]="'campsite.book' | translate"
-      (onClick)="createBooking()"
-      [loading]="loading || creatingBooking"
-      />
-  </div>
+        @if (available) {
+          <app-price-summary [lodgings]="lodgings" [amounts]="selection.lodgings" [nights]="nights" />
+          <app-button class="w-100" type="submit" [text]="'campsite.book' | translate" [loading]="saving" />
+          <p class="muted">{{ 'campsite.bookingInfo' | translate }}</p>
+        } @else {
+          <p class="unavailable" role="alert">{{ 'errors.lodgings_unavailable' | translate }}</p>
+        }
+      </section>
+    </form>
+  }
 </div>

@@ -17,6 +17,8 @@
     }
   },
   "campsite": {
+    "changeSelection": "Modifier les dates ou les hébergements",
+    "bookingInfo": "Le camp doit accepter la réservation. Rien n'est débité maintenant.",
     "people": "Personnes",
     "dates": "Dates",
     "from": "À partir de",
@@ -121,6 +123,11 @@
     "campingManagement": "Gestion du camping"
   },
   "auth": {
+    "step": "Étape {{ current }} sur {{ total }}",
+    "newPassword": "Choisissez un nouveau mot de passe",
+    "requestNewLink": "Demander un autre lien",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
     "login": "Se connecter",
     "createAccount": "Créer un compte",
     "createManagerAccount": "Créer un compte de gestionnaire",
@@ -160,6 +167,8 @@
     "campingConversationsInfo": "Les conversations avec les utilisateurs se trouvent dans chaque camping"
   },
   "errors": {
+    "lodgings_unavailable": "Votre choix n'est plus disponible. Retournez au camp et choisissez une autre option.",
+    "invalid_token": "Ce lien n'est pas valide ou a expiré. Demandez-en un autre.",
     "generic": "Une erreur est survenue. Réessayez dans quelques minutes.",
     "required": "Le champ {{ field }} ne peut pas être vide",
     "requiredTerms": "Vous devez accepter les conditions d'utilisation",

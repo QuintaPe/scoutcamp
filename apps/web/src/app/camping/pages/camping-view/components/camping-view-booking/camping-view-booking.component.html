@@ -58,21 +58,7 @@
   }
 
   @if (selected.length) {
-    <div class="summary">
-      @for (lodging of selected; track lodging._id) {
-        <div>
-          <span>
-            {{ amounts[lodging._id] }} × {{ lodging.name }},
-            {{ nights }} {{ (nights === 1 ? 'campsite.night' : 'campsite.nights') | translate }}
-          </span>
-          <span>{{ price(getCost(lodging)) }}</span>
-        </div>
-      }
-      <div class="total">
-        <span>{{ 'common.total' | translate }}</span>
-        <span>{{ price(total) }}</span>
-      </div>
-    </div>
+    <app-price-summary [lodgings]="selected" [amounts]="amounts" [nights]="nights" />
     <app-button
       class="w-100"
       [text]="(authService.user ? 'campsite.book' : 'auth.login') | translate"

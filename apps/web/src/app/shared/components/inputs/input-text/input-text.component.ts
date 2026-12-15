@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges, HostListener, ChangeDetectionStrategy, output } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
 import { nextInputId } from '../input-id';
 
@@ -10,11 +11,12 @@ import { nextInputId } from '../input-id';
     templateUrl: './input-text.component.html',
     styleUrl: '../inputs.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule]
+    imports: [SkeletonComponent, MatIconModule, ReactiveFormsModule, FormsModule, TranslatePipe]
 })
 
 export class InputTextComponent implements OnChanges {
   @Input() type:string = 'text';
+  @Input() autocomplete = 'off';
   @Input() class:string = '';
   @Input() icon:string = '';
   @Input() preText:string = '';
@@ -26,6 +28,7 @@ export class InputTextComponent implements OnChanges {
   @Input() error: string = '';
   @Input() control: any = null;
   @Input() loading: boolean = false;
+  protected showPassword = false;
   readonly valueChange = output<any>();
   protected readonly inputId = nextInputId();
 

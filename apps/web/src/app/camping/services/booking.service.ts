@@ -1,22 +1,28 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from '@angular/core';
 
-@Injectable({
-  providedIn: "root",
-})
+export interface BookingSelection {
+  camping: string;
+  entryDate: string;
+  exitDate: string;
+  /** Unidades elegidas de cada alojamiento, por id. */
+  lodgings: Record<string, number>;
+}
 
+const STORAGE_KEY = 'booking';
+
+/** Lo elegido en la ficha. Se guarda en la pestaña para no perderlo al acceder o recargar. */
+@Injectable({ providedIn: 'root' })
 export class BookingService {
-  private bookingData: any;
-
-
-  setBookingData(data: any) {
-    this.bookingData = data;
+  setBookingData(data: BookingSelection) {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   }
 
-  getBookingData(id: string) {
-    if (id !== this.bookingData.camping) {
-      throw new Error('Error');
-    }
+  getBookingData(camping: string): BookingSelection | null {
+    const data = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null');
+    return data?.camping === camping ? data : null;
+  }
 
-    return this.bookingData;
+  clear() {
+    sessionStorage.removeItem(STORAGE_KEY);
   }
 }

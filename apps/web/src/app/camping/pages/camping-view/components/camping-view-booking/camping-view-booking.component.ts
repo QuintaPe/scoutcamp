@@ -3,22 +3,15 @@ import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
+import { PriceSummaryComponent } from '@app/camping/components/price-summary/price-summary.component';
+import { Lodging } from '@app/camping/models/lodging';
 import { BookingService } from '@app/camping/services/booking.service';
 import { CampingService } from '@app/camping/services/camping.service';
-import { AUTH_ROUTES, CAMPINGS_ROUTES } from '@app/core/routes';
+import { CAMPINGS_ROUTES } from '@app/core/routes';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { InputDateRangeComponent } from '@shared/components/inputs/input-date-range/input-date-range.component';
 import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
-import { daysBetweenDates, formatNumber } from '@utils/functions';
-
-interface Lodging {
-  _id: string;
-  name: string;
-  capacity: number;
-  feePerNight: number;
-  /** Unidades libres; solo cuando se consulta con fechas. */
-  availables?: number;
-}
+import { daysBetweenDates } from '@utils/functions';
 
 /** Elección de fechas y alojamientos, con el precio total. */
 @Component({
@@ -26,7 +19,7 @@ interface Lodging {
     templateUrl: './camping-view-booking.component.html',
     styleUrl: './camping-view-booking.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [InputDateRangeComponent, ButtonComponent, SkeletonComponent, MatIconModule, TranslatePipe]
+    imports: [InputDateRangeComponent, ButtonComponent, SkeletonComponent, PriceSummaryComponent, MatIconModule, TranslatePipe]
 })
 export class CampingViewBookingComponent implements OnInit {
   @Input() camping = '';
@@ -45,8 +38,20 @@ export class CampingViewBookingComponent implements OnInit {
   private bookingService = inject(BookingService);
   protected authService = inject(AuthService);
 
-  ngOnInit(): void {
-    this.fetchLodgings();
+  async ngOnInit() {
+    const request = this.fetchLodgings();
+    const { entryDate, exitDate } = this;
+    await request;
+    // Al volver desde la reserva se recupera lo que se había elegido.
+    const saved = this.bookingService.getBookingData(this.camping);
+    if (saved && saved.entryDate === entryDate && saved.exitDate === exitDate && entryDate === this.entryDate) {
+      for (const lodging of this.lodgings) {
+        const amount = Math.min(saved.lodgings[lodging._id] ?? 0, lodging.availables ?? 0);
+        if (amount) {
+          this.amounts[lodging._id] = amount;
+        }
+      }
+    }
   }
 
   get nights(): number {
@@ -59,18 +64,6 @@ export class CampingViewBookingComponent implements OnInit {
 
   get selected(): Lodging[] {
     return this.lodgings.filter((lodging) => this.amounts[lodging._id]);
-  }
-
-  get total(): number {
-    return this.selected.reduce((sum, lodging) => sum + this.getCost(lodging), 0);
-  }
-
-  getCost(lodging: Lodging): number {
-    return this.amounts[lodging._id] * this.nights * lodging.feePerNight;
-  }
-
-  price(amount: number): string {
-    return formatNumber(amount, { currency: ' €' });
   }
 
   handleDateChange({ start, end }: { start: string | null; end: string | null }) {
@@ -122,9 +115,7 @@ export class CampingViewBookingComponent implements OnInit {
       exitDate: this.exitDate,
     });
 
-    const bookingUrl = CAMPINGS_ROUTES.setBookCamping(this.camping);
-    this.router.navigateByUrl(
-      this.authService.user ? bookingUrl : `${AUTH_ROUTES.LOGIN.url}?redirectTo=${bookingUrl}`
-    );
+    // Sin sesión, la guarda de la ruta lleva primero al acceso.
+    this.router.navigateByUrl(CAMPINGS_ROUTES.setBookCamping(this.camping));
   }
 }

@@ -1,37 +1,36 @@
-<form
-  class="login-form"
-  [formGroup]="loginForm"
-  (ngSubmit)="login()"
-  animate.enter="enter-state"
->
-  <p class="text-center h1 fw-bold mb-5">
-    {{ "auth.login" | translate }}
-  </p>
+<form [formGroup]="form" (ngSubmit)="login()">
+  <h1>{{ 'auth.login' | translate }}</h1>
 
-  <!-- User Name -->
   <app-input-text
-    class="mb-5"
+    type="email"
+    autocomplete="email"
+    icon="mail"
     [preText]="'common.email' | translate"
     [placeholder]="'auth.enterYourEmail' | translate"
-    icon="person"
-    [control]="loginForm.controls['email']"
+    [control]="form.controls.email"
   />
-
-  <!-- Contraseña -->
   <app-input-text
-    class="mb-5"
-    type='password'
+    type="password"
+    autocomplete="current-password"
+    icon="lock"
     [preText]="'auth.password' | translate"
     [placeholder]="'auth.enterYourPassword' | translate"
-    icon="lock"
-    [control]="loginForm.controls['password']"
+    [control]="form.controls.password"
   />
+  <a class="aside-link" routerLink="/auth/recovery-password">{{ 'auth.forgotYourPassword' | translate }}</a>
 
-  <!-- Botón de inicio de sesión -->
-  <div class="d-flex flex-column justify-content-center  align-items-center">
-    <p class="mb-1">{{ "auth.stillNotRegistered" | translate }} <a routerLink="/auth/signup" [queryParams]="redirectTo ? { redirectTo } : {}">{{ "auth.signupFree" | translate }}</a></p>
-    <p class="mb-1">{{ "auth.addYouCampsiteQuestion" | translate }} <a routerLink="/auth/manager/signup">{{ "auth.signupAsManager" | translate }}</a></p>
-    <p class="mb-4">{{ "auth.forgotYourPassword" | translate }} <a routerLink="/auth/recovery-password">{{ "auth.recoveryPassword" | translate }}</a></p>
-    <app-button [text]="'auth.login' | translate" icon="person_add" type="submit" [loading]="loading" />
+  <div class="form-buttons">
+    <app-button type="submit" [text]="'auth.login' | translate" [loading]="loading" />
+  </div>
+
+  <div class="links">
+    <p>
+      {{ 'auth.stillNotRegistered' | translate }}
+      <a routerLink="/auth/signup" [queryParams]="redirectTo ? { redirectTo } : {}">{{ 'auth.signupFree' | translate }}</a>
+    </p>
+    <p>
+      {{ 'auth.addYouCampsiteQuestion' | translate }}
+      <a routerLink="/auth/manager/signup">{{ 'auth.signupAsManager' | translate }}</a>
+    </p>
   </div>
 </form>
