@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { RouterOutlet } from '@angular/router';
 import { NavBarComponent } from './shared/components/nav-bar/nav-bar.component';
 import { AuthService } from './auth/services/auth.service';
@@ -17,8 +17,7 @@ import environment from 'src/environments/environment';
     NavBarComponent,
     RouterOutlet,
     NgClass,
-    MatIconModule,
-    TranslatePipe
+    MatIconModule
 ]
 })
 export class AppComponent implements OnInit {

@@ -17,7 +17,6 @@ import { CommonModule } from '@angular/common';
 import { MatPaginator, MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
 import { tap } from 'rxjs';
 import { RowMenuComponent } from './rowMenu/row-menu.component';
-import { InputSelectComponent } from '../inputs/input-select/input-select.component';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { DynamicIoModule } from 'ng-dynamic-component';
 import { AvatarComponent } from '../Avatar/avatar.component';
@@ -33,7 +32,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
         RowMenuComponent,
         SkeletonComponent,
         AvatarComponent,
-        InputSelectComponent,
         MatPaginatorModule,
         DynamicIoModule,
         TranslatePipe,
