@@ -35,14 +35,21 @@ export class InputCitiesComponent implements AfterViewInit {
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
 
   ngAfterViewInit(): void {
+    // Sin Google Maps (bloqueado o sin conexión) el campo sigue valiendo como texto.
+    if (typeof google === 'undefined') {
+      return;
+    }
     const autocomplete = new google.maps.places.Autocomplete(this.field().nativeElement);
     autocomplete.addListener('place_changed', () => {
-      const place = autocomplete?.getPlace();
+      const place = autocomplete.getPlace();
+      if (!place?.geometry?.location) {
+        return;
+      }
       this.cityChange.emit({
         location: place.formatted_address,
-        lat: place?.geometry?.location.lat(),
-        lng: place?.geometry?.location.lng(),
-        type: place?.types[0],
+        lat: place.geometry.location.lat(),
+        lng: place.geometry.location.lng(),
+        type: place.types?.[0],
       });
     })
   }

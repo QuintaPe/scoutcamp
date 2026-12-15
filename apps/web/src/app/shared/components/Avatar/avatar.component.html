@@ -4,17 +4,17 @@
   [style.width.px]="size"
   [style.height.px]="size"
   [style.font-size.px]="size"
-  [class.default]="!src && !loading"
+  [class.default]="!showImage && !loading"
   [class]="'avatar ' + this.class"
   >
   @if (!loading) {
-    @if (!src) {
+    @if (!showImage) {
       <div class="letter-img">
         {{ title | truncate : 1 : "" | uppercase }}
       </div>
     }
-    @if (src) {
-      <img [src]="FILES_BASE_URL + src" alt="avatar" />
+    @if (showImage) {
+      <img [src]="FILES_BASE_URL + src" alt="" (error)="failedSrc = src" />
     }
   }
   @if (loading) {

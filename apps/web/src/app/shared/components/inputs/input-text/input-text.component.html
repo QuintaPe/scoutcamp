@@ -16,6 +16,7 @@
       <input
         class="input"
         [id]="inputId"
+        [attr.aria-label]="preText ? null : placeholder"
         [type]="this.type"
         [placeholder]="this.placeholder"
         [formControl]="this.control"
@@ -30,6 +31,7 @@
       <input
         class="input"
         [id]="inputId"
+        [attr.aria-label]="preText ? null : placeholder"
         [type]="this.type"
         [placeholder]="this.placeholder"
         [disabled]="this.isDisabled"

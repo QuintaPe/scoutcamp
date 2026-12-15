@@ -5,7 +5,8 @@ import { CampingService } from '@app/camping/services/camping.service';
 import { MANAGER_ROUTES } from '@app/core/routes';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { SkeletonComponent } from '@app/shared/components/skeleton/skeleton.component';
-import { SvgIconComponent } from '@app/shared/components/svg-icon/svg-icon.component';
+import { DecimalPipe } from '@angular/common';
+import { FavoriteButtonComponent } from '../favorite-button/favorite-button.component';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import environment from 'src/environments/environment';
 
@@ -16,7 +17,8 @@ import environment from 'src/environments/environment';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     RouterModule,
-    SvgIconComponent,
+    FavoriteButtonComponent,
+    DecimalPipe,
     MatIconModule,
     TranslatePipe,
     SkeletonComponent
@@ -43,7 +45,6 @@ export class CampingRowComponent implements OnInit{
   @Output() onChange = new EventEmitter<void>();
 
   protected image = ''
-  protected loadingFavorite = false;
   private campingService = inject(CampingService);
   private dialogService = inject(DialogService);
   private translate = inject(TranslateService);
@@ -54,14 +55,6 @@ export class CampingRowComponent implements OnInit{
     if (this.images.length) {
       this.image = environment.api.FILES_BASE_URL + this.images[0];
     }
-  }
-
-  async toggleFavorite(e: any) {
-    e.stopPropagation();
-    const favorite = !this.relation?.favorite;
-    this.loadingFavorite = true;
-    this.relation = await this.campingService.createCampingRelation(this._id, { favorite })
-    this.loadingFavorite = false;
   }
 
   async handleDeleteCamping(event: Event) {

@@ -1,78 +1,49 @@
-import { Location } from '@angular/common';
-import {
-  Component,
-  Input,
-  inject,
-  ViewEncapsulation,
-  Type,
-  HostListener,
-  ChangeDetectionStrategy
-} from '@angular/core';
-import { CampingService } from '@app/camping/services/camping.service';
-import { CAMPINGS_ROUTES } from '@app/core/routes';
-import { Camping } from '@models/camping';
-import { CampingRowComponent } from '../../components/camping-row/camping-row.component';
-import { PanelComponent } from '../../../shared/components/panel/panel.component';
-import { CampingSearcherComponent } from '../../../shared/components/camping-searcher/camping-searcher.component';
-import { TableComponent } from '../../../shared/components/table/table.component';
+import { Component, Input, OnChanges, SimpleChanges, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { CampingService } from '@app/camping/services/camping.service';
+import { PanelComponent } from '@shared/components/panel/panel.component';
+import { CampingSearcherComponent } from '@shared/components/camping-searcher/camping-searcher.component';
+import { TableComponent } from '@shared/components/table/table.component';
+import { CAMPING_CARD_INPUTS, CampingCardComponent } from '../../components/camping-card/camping-card.component';
 
+/** Resultados de búsqueda. Los criterios viven en la URL (withComponentInputBinding). */
 @Component({
     selector: 'app-campings-list',
     templateUrl: './campings-list.component.html',
     styleUrl: './campings-list.component.scss',
-    encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, CampingSearcherComponent, TableComponent, TranslatePipe]
 })
-export class CampingsListComponent {
-  @Input() lat: string = '';
-  @Input() lng: string = '';
-  @Input() type: string = '';
-  @Input() entryDate: string = '';
-  @Input() exitDate: string = '';
-  @Input() capacity: string = '';
+export class CampingsListComponent implements OnChanges {
+  @Input() location = '';
+  @Input() lat = '';
+  @Input() lng = '';
+  @Input() type = '';
+  @Input() entryDate = '';
+  @Input() exitDate = '';
+  @Input() capacity = '';
 
-  location = ''
-  forceFetch: number = 0;
-  camping: Camping | null = null;
-  campingRowType: Type<any> = CampingRowComponent;
-  protected componentInputs = ["_id", "name", "description", "images", "ratings", "relation",
-    "location", "distance", "createdAt", "loading", "totalCapacity", "availableCapacity"];
+  protected resolvedLocation = '';
+  protected forceFetch = 0;
+  protected readonly cardComponent = CampingCardComponent;
+  protected readonly componentInputs = CAMPING_CARD_INPUTS;
 
   private campingService = inject(CampingService);
-  private _location = inject(Location);
 
-  @HostListener('window:popstate')
-  onPopState() {
-    this.forceFetch += 1;
+  ngOnChanges(changes: SimpleChanges): void {
+    // La primera carga la hace la propia tabla.
+    if (Object.values(changes).some((change) => !change.firstChange)) {
+      this.forceFetch += 1;
+    }
   }
 
-  updateSearchParams = (event: any) => {
-    this.location = event.location;
-    this.lat = event.lat;
-    this.lng = event.lng;
-    this.type = event.type;
-    this.entryDate = event.entryDate;
-    this.exitDate = event.exitDate;
-    this.capacity = event.capacity;
-    this.forceFetch += 1;
-
-    const params = [
-      `lat=${event.lat || ''}`,
-      `lng=${event.lng || ''}`,
-      `type=${event.type || ''}`,
-      `entryDate=${event.entryDate || ''}`,
-      `exitDate=${event.exitDate || ''}`,
-      `capacity=${event.capacity || ''}`,
-    ].filter((elem) => !elem.endsWith("="));
-
-    this._location.go(CAMPINGS_ROUTES.CAMPINGS.url + (params.length ? `?${params.join('&')}` : ''));
-  };
-
   getCampingList = (page: number, size: number) => {
-    return  this.campingService.getAvailableCampings(
-      +this.lat, +this.lng, this.entryDate, this.exitDate, +this.capacity,
-      { page, size })
+    return this.campingService.getAvailableCampings({ page, size }, {
+      lat: +this.lat || undefined,
+      lng: +this.lng || undefined,
+      entryDate: this.entryDate,
+      exitDate: this.exitDate,
+      capacity: +this.capacity || undefined,
+    });
   }
 }

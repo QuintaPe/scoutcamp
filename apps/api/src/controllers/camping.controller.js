@@ -25,7 +25,8 @@ campingController.getOwnCampings = async (req, res) => {
 campingController.getFavoriteCampings = async (req, res) => {
   const { page, size } = req.query.opts ?? {};
   const user = req.user._id;
-  const favorites = await CampingRelation.search(['camping'], { user, favorite: true }, size, page);
+  // Todos los favoritos: la página la aplica getCampings.
+  const favorites = await CampingRelation.search(['camping'], { user, favorite: true });
   res.json(await Camping.getCampings(page, size, user, { campings: favorites.items }));
 };
 

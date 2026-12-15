@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy, inject, viewChild, output } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ViewEncapsulation, ChangeDetectionStrategy, inject, viewChild, output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { ReactiveFormsModule } from '@angular/forms';
@@ -27,7 +27,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
         { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS },
     ]
 })
-export class InputDateRangeComponent {
+export class InputDateRangeComponent implements OnChanges {
   @Input() class: string = '';
   @Input() preText: string = '';
   @Input() isDisabled: boolean = false;
@@ -69,6 +69,18 @@ export class InputDateRangeComponent {
         end: toIsoDate(value?.end),
       });
     });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['value'] || !this.dateRange) {
+      return;
+    }
+    const { start, end } = this.dateRange.value;
+    const { start: newStart = null, end: newEnd = null } = this.value ?? {};
+    // Solo si cambia desde fuera: no pisar lo que se está escribiendo.
+    if (toIsoDate(start) !== (newStart || null) || toIsoDate(end) !== (newEnd || null)) {
+      this.dateRange.setValue({ start: fromIsoDate(newStart), end: fromIsoDate(newEnd) }, { emitEvent: false });
+    }
   }
 
   openCalendar() {

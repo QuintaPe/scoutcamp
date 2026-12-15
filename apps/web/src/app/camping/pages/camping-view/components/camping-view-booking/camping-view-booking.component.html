@@ -1,54 +1,82 @@
-<section class="camping-booking">
-  <h2 class="text-center mb-3">{{ "campsite.lodgings" | translate }}</h2>
-  <div class="row m-0 mb-2">
-    <div class="col-12 col-md-10">
-      <app-input-date-range
-        [value]="{ start: this.entryDate, end: this.exitDate}"
-        (valueChange)="handleDateChange($event)"
-        />
-    </div>
-    <div class="col-12 col-md-2">
-      <app-button class="w-100 h-100"
-        [text]="'campsite.search' | translate"
-        (onClick)="refreshTable()"
-       />
-    </div>
-  </div>
-  <app-table
-    [columns]="showOnlyAvailables ? availableColumns : lodgingsColumns"
-    [fetch]="getAvailableLodgings"
-    [forceFetch]="tableFlagRefresh"
-    [pageSize]="0"
-    [showPagination]="false"
-    />
+<section class="booking">
+  <h2>{{ 'campsite.bookStay' | translate }}</h2>
+  <app-input-date-range [value]="{ start: entryDate, end: exitDate }" (valueChange)="handleDateChange($event)" />
 
-  @if (!isEmptyObject(lodgingsToBook)) {
-    <div class="camping-booking--selected">
-      <div class="d-flex">
-        <h5 class="fw-b mt-0">{{ 'common.selected' | translate }}</h5>
-        <div class="fs-sm ms-2">{{"(" + formatDate(entryDate) + " - " + formatDate(exitDate) + ")"}}</div>
-      </div>
-      <ul>
-        @for (item of lodgingsToBook | keyvalue; track item) {
-          <li class="mb-1">
-            <span>
-              <span>- {{ lodgings[item.key].name }}</span>
-              <span> ({{ item.value }} * {{ lodgings[item.key].feePerNight }}€ * {{ selectedDays }} noches)</span>
+  @if (!hasDates) {
+    <p class="hint">{{ 'campsite.pickDates' | translate }}</p>
+  }
+
+  @if (loading) {
+    @for (i of [1, 2, 3]; track i) {
+      <app-skeleton height="64px" />
+    }
+  } @else if (failed) {
+    <div class="hint" role="alert">
+      <p>{{ 'common.loadError' | translate }}</p>
+      <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="fetchLodgings()" />
+    </div>
+  } @else {
+    <ul>
+      @for (lodging of lodgings; track lodging._id) {
+        <li>
+          <div class="lodging">
+            <strong>{{ lodging.name }}</strong>
+            <span class="muted">
+              <mat-icon aria-hidden="true">group</mat-icon>{{ lodging.capacity }} ·
+              {{ lodging.feePerNight }} € {{ 'campsite.perNight' | translate }}
             </span>
-            <span>
-              {{ getTotalFee(item.key) }}
-            </span>
-          </li>
-        }
-      </ul>
-      <div class="buttons">
-        <div class="fw-b text-end my-1">{{ 'common.total' | translate }} {{ getTotalFee() }}</div>
-        <app-button
-          color="secondary"
-          [text]="authService.user ? ('campsite.book' | translate) : ('auth.login' | translate)"
-          (onClick)="redirectBookingForm()"
-          />
+            @if (hasDates) {
+              <span class="muted">{{ 'campsite.availables' | translate: { count: lodging.availables } }}</span>
+            }
+          </div>
+          @if (hasDates) {
+            <div class="stepper" role="group" [attr.aria-label]="lodging.name">
+              <button
+                type="button"
+                [disabled]="!amounts[lodging._id]"
+                [attr.aria-label]="'campsite.removeOne' | translate"
+                (click)="changeAmount(lodging, -1)"
+                >
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span aria-live="polite">{{ amounts[lodging._id] ?? 0 }}</span>
+              <button
+                type="button"
+                [disabled]="(amounts[lodging._id] ?? 0) >= lodging.availables"
+                [attr.aria-label]="'campsite.addOne' | translate"
+                (click)="changeAmount(lodging, 1)"
+                >
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+          }
+        </li>
+      } @empty {
+        <li class="hint">{{ (hasDates ? 'campsite.noLodgings' : 'common.empty') | translate }}</li>
+      }
+    </ul>
+  }
+
+  @if (selected.length) {
+    <div class="summary">
+      @for (lodging of selected; track lodging._id) {
+        <div>
+          <span>
+            {{ amounts[lodging._id] }} × {{ lodging.name }},
+            {{ nights }} {{ (nights === 1 ? 'campsite.night' : 'campsite.nights') | translate }}
+          </span>
+          <span>{{ price(getCost(lodging)) }}</span>
+        </div>
+      }
+      <div class="total">
+        <span>{{ 'common.total' | translate }}</span>
+        <span>{{ price(total) }}</span>
       </div>
     </div>
+    <app-button
+      class="w-100"
+      [text]="(authService.user ? 'campsite.book' : 'auth.login') | translate"
+      (onClick)="goToBooking()"
+      />
   }
 </section>

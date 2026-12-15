@@ -7,7 +7,8 @@ import {
   OnChanges,
   signal,
   ChangeDetectionStrategy,
-  output
+  output,
+  reflectComponentType
 } from '@angular/core';
 import { NgTemplateOutlet, NgComponentOutlet } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
@@ -50,6 +51,8 @@ export class TableComponent implements OnInit, OnChanges {
   @Input() forceFetch: number = 0;
   /** Vuelve a la primera página con cada forceFetch (búsquedas nuevas). */
   @Input() resetPageOnFetch = false;
+  /** En modo componente, coloca las filas en rejilla (tarjetas). */
+  @Input() grid = false;
   @Input() showPagination: boolean = true;
   readonly onClickRow = output<any>();
   /** Muestra las filas como clicables (cuando el padre escucha onClickRow). */
@@ -63,6 +66,7 @@ export class TableComponent implements OnInit, OnChanges {
   loading: boolean = true;
   failed = false;
   rows = signal<{ items: any[]; total: number }>({ items: [], total: 0 });
+  protected rowOutputs: Record<string, () => void> = {};
   private lastRequest = 0;
 
   fetchPage = async (): Promise<void> => {
@@ -108,6 +112,10 @@ export class TableComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
+    // Las filas que se pueden modificar avisan con onChange; el resto no lo tiene.
+    if (this.rowComponent && reflectComponentType(this.rowComponent)?.outputs.some((o) => o.propName === 'onChange')) {
+      this.rowOutputs = { onChange: this.fetchPage };
+    }
     this.actualPageSize = this.pageSize;
     this.fetchPage();
   }

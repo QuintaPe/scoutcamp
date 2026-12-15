@@ -10,6 +10,7 @@ import {
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { MatDialog } from '@angular/material/dialog';
+import { ErrorService } from '@app/core/services/errors.service';
 import { CampingService } from '@app/camping/services/camping.service';
 import { ReviewRowComponent } from './component/review-row/review-row.component';
 import { ButtonComponent } from '../../../../../shared/components/button/button.component';
@@ -23,42 +24,48 @@ import { ButtonComponent } from '../../../../../shared/components/button/button.
 })
 export class CampingViewReviewsComponent implements OnInit {
   @Input() camping: string = '';
-  @Input() images!: any[];
 
   private translate = inject(TranslateService);
   protected dialog = inject(MatDialog);
   protected campingService = inject(CampingService);
+  private errorService = inject(ErrorService);
 
-  protected RELATIONS_SIZE = 10;
-  protected page = 0;
+  private readonly PAGE_SIZE = 10;
+  private page = 0;
 
   protected loading = true;
-  protected reviews: any = { items: [], total: 2 };
-  protected loadingPopup = true;
-  protected reviewsPopup: any = [];
+  protected reviews: { items: any[]; total: number } = { items: [], total: 0 };
+  protected loadingPopup = false;
+  protected reviewsPopup: any[] = [];
   readonly reviewsTemplate = viewChild<TemplateRef<any>>('reviewsTemplate');
 
   async ngOnInit() {
-    this.reviews = await this.campingService.getCampingReviews(this.camping, {
-      size: 2,
-    });
+    try {
+      this.reviews = await this.campingService.getCampingReviews(this.camping, { size: 2 });
+    } catch {
+      // Sin valoraciones la ficha sigue siendo útil.
+    }
     this.loading = false;
   }
 
-  protected async fetchRelations(next = true) {
-    if (next) {
-      this.page += 1;
-    }
+  protected async fetchReviews() {
     this.loadingPopup = true;
-    const newRelations = await this.campingService.getCampingReviews(this.camping, {
-      size: this.RELATIONS_SIZE,
-      page: this.page,
-    });
-    this.reviewsPopup.push(...newRelations.items);;
+    try {
+      const { items } = await this.campingService.getCampingReviews(this.camping, {
+        size: this.PAGE_SIZE,
+        page: this.page,
+      });
+      this.reviewsPopup = [...this.reviewsPopup, ...items];
+      this.page += 1;
+    } catch (error: any) {
+      this.errorService.setError(error);
+    }
     this.loadingPopup = false;
   }
 
-  async openReviewsPopup() {
+  openReviewsPopup() {
+    this.page = 0;
+    this.reviewsPopup = [];
     this.dialog.open(PopupComponent, {
       data: {
         headerText: this.translate.instant('campsite.reviews'),
@@ -66,6 +73,6 @@ export class CampingViewReviewsComponent implements OnInit {
       },
       width: '80vw',
     });
-    this.fetchRelations(false);
+    this.fetchReviews();
   }
 }

@@ -1,33 +1,24 @@
-<section class="camping-reviews">
-  <h2 class="text-center mb-1">{{ "campsite.reviews" | translate }}</h2>
-  <app-review-row
-    [reviews]="reviews.items"
-    [loading]="loading"
-    [loadingItems]="2"
-    />
-  @if (!reviews.total) {
-    <div class="text-center">
-      {{ 'campsite.noReviewsYet' | translate}}
-    </div>
+<section>
+  <h2>
+    {{ 'campsite.reviews' | translate }}
+    @if (reviews.total) {
+      <span>({{ reviews.total }})</span>
+    }
+  </h2>
+  <app-review-row [reviews]="reviews.items" [loading]="loading" [loadingItems]="2" [clamp]="true" />
+  @if (!loading && !reviews.total) {
+    <p>{{ 'campsite.noReviewsYet' | translate }}</p>
   }
-
-  @if (reviews.total > 1) {
-    <div class="d-flex justify-content-center">
-      <app-button
-        [text]="'campsite.moreReviews' | translate"
-        (onClick)="openReviewsPopup()"
-        />
-    </div>
+  @if (reviews.total > 2) {
+    <app-button color="secondary" [text]="'campsite.moreReviews' | translate" (onClick)="openReviewsPopup()" />
   }
 </section>
 
 <ng-template #reviewsTemplate>
-  <app-review-row
-    [reviews]="reviewsPopup"
-    [loading]="loadingPopup"
-    [loadingItems]="RELATIONS_SIZE"
-    />
-  @if ((page + 1) * RELATIONS_SIZE < reviews.total) {
-    <div (click)="fetchRelations()">{{ 'common.viewMore' | translate }}</div>
+  <app-review-row [reviews]="reviewsPopup" [loading]="loadingPopup" [loadingItems]="2" />
+  @if (!loadingPopup && reviewsPopup.length < reviews.total) {
+    <div class="d-flex justify-content-center mt-3">
+      <app-button color="secondary" [text]="'common.viewMore' | translate" (onClick)="fetchReviews()" />
+    </div>
   }
 </ng-template>

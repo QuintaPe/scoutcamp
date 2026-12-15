@@ -1,30 +1,27 @@
-<div class="camping-searcher mb-4">
+<form class="camping-searcher" role="search" (ngSubmit)="search()">
   <app-input-cities
-    class="camping-searcher--cities"
-    [preText]="'campsite.location' | translate"
+    class="camping-searcher--field"
+    icon="location_on"
     [placeholder]="'campsite.location' | translate"
-    [(value)]="this.location"
-    [loading]="loading"
+    [(value)]="location"
     (cityChange)="handleCityChange($event)"
   />
-  <div class="camping-searcher--dates">
-    <app-input-date-range
-      [value]="{ start: this.entryDate, end: this.exitDate}"
-      (valueChange)="handleDateChange($event)"
-    />
-  </div>
+  <app-input-date-range
+    class="camping-searcher--field"
+    [value]="{ start: entryDate, end: exitDate }"
+    (valueChange)="handleDateChange($event)"
+  />
   <app-input-text
     type="number"
-    icon="person_outline"
-    class="camping-searcher--people"
-    [placeholder]="'campsite.capacity' | translate"
-    [(value)]="this.capacity"
-    [loading]="loading"
+    icon="group"
+    class="camping-searcher--field"
+    [placeholder]="'campsite.people' | translate"
+    [(value)]="capacity"
   />
   <app-button
-    class="camping-searcher--searchBtn"
-    [text]="'campsite.search' | translate"
+    type="submit"
     icon="search"
-    (onClick)="emitValues()"
+    [text]="'campsite.search' | translate"
+    [loading]="loading"
   />
-</div>
+</form>

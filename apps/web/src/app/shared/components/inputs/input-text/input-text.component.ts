@@ -44,14 +44,10 @@ export class InputTextComponent implements OnChanges {
     this.valueChange.emit(this.value || '');
   }
 
-  preventNonNumericalInput(e: any) {
-    if (this.type === 'number') {
-      var charCode = (typeof e.which == "undefined") ? e.keyCode : e.which;
-      var charStr = String.fromCharCode(charCode);
-
-      if (!charStr.match(/^[-+]?\d*(,\d*)?$/)) {
-        e.preventDefault();
-      }
+  preventNonNumericalInput(event: KeyboardEvent) {
+    // Las teclas con nombre (Enter…) tienen más de un carácter y deben pasar.
+    if (this.type === 'number' && event.key.length === 1 && !/[-+,\d]/.test(event.key)) {
+      event.preventDefault();
     }
   }
 }

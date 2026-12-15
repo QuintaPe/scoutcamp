@@ -1,32 +1,109 @@
 @use 'breakpoints' as *;
+@use 'colors' as *;
+@use 'variables' as *;
 
-.home {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - 110px);
-  h1, h5 {
-    text-align: center;
-    margin-bottom: 10px;
+$content: min(1200px, 100% - 48px);
+
+.hero {
+  background-color: var(--color-primary-deep);
+  color: $onPrimary;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px 48px;
+  width: $content;
+  margin: 0 auto;
+  padding: 48px 0 56px;
+}
+
+.hero-text {
+  h1 {
+    max-width: 14ch;
+    margin: 0 0 16px;
+    color: inherit;
+    font-size: clamp(36px, 5.5vw, 64px);
+    line-height: 1.05;
   }
-  h5 { margin-bottom: 50px }
-  .img-container {
-    margin-top: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    flex: auto;
-    img {
-      min-height: 278px;
-      max-height: calc(100vh - 453px);
-    }
+  p {
+    max-width: 44ch;
+    margin: 0;
+    font-size: 18px;
+    opacity: 0.9;
+  }
+}
+
+.hero-image {
+  width: clamp(240px, 28vw, 340px);
+  height: auto;
+}
+
+.hero-search {
+  grid-column: 1 / -1;
+}
+
+.featured {
+  width: $content;
+  margin: 56px auto;
+}
+
+.featured-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  h2 {
+    margin: 0;
+    font-size: 28px;
+  }
+  a {
+    color: $primary;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 24px;
+}
+
+.managers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: $content;
+  margin: 0 auto 56px;
+  padding: 32px;
+  border-radius: $borderRadius;
+  background-color: $primary-15;
+  h2 {
+    margin: 0 0 4px;
+    font-size: 24px;
+  }
+  p {
+    margin: 0;
+    color: $textColorLight;
   }
 }
 
 @media (max-width: $breakpoint-md) {
-  .home {
-    .img-container {
-      height: auto;
-    }
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 0;
+  }
+  // En el móvil manda el buscador.
+  .hero-image {
+    display: none;
+  }
+  .featured {
+    margin: 40px auto;
   }
 }

@@ -1,5 +1,5 @@
 <div class="panel">
-  <div class="panel-container {{ class }} {{ fullHeight ? 'full' : '' }}">
+  <div class="panel-container {{ class }} {{ fullHeight ? 'full' : '' }}" [class.plain]="plain">
     @if (title) {
       <h1 class="panel-title">{{ title }}</h1>
     }

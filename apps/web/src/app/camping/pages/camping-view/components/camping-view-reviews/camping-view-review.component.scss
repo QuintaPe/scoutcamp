@@ -1,8 +1,19 @@
 @use 'colors' as *;
-@use 'variables' as *;
 
-.camping-reviews {
-  margin-bottom: 20px;
-  padding: 25px;
+h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  span {
+    color: $textColorLight;
+    font-weight: 400;
+  }
+}
 
+p {
+  margin: 0;
+  color: $textColorLight;
+}
+
+section > app-button {
+  margin-top: 16px;
 }

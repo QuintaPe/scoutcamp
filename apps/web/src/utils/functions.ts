@@ -6,6 +6,7 @@
  */
 export function transformGetParams(params: Record<string, any>): string {
   const queryString = Object.keys(params)
+    .filter((key) => params[key] !== undefined && params[key] !== null && params[key] !== '')
     .map((key) => `${key}=${encodeURIComponent(JSON.stringify(params[key]))}`)
     .join('&');
 

@@ -3,15 +3,9 @@
     @if (image) {
       <div class="camping-row--img">
         @if (!canEdit) {
-          <div (click)="toggleFavorite($event)">
-            <app-svg-icon
-              class="favorite-icon"
-              [class]="{liked: $safeNavigationMigration(relation?.favorite), loading: loadingFavorite}"
-              [path]="'assets/svg/heart.svg'"
-              />
-          </div>
+          <app-favorite-button class="favorite-icon" [camping]="_id" [relation]="relation" />
         }
-        <img [src]="image" />
+        <img [src]="image" alt="" />
       </div>
     }
     <div class="camping-row--data">
@@ -37,14 +31,18 @@
         </div>
         @if (ratings?.amount) {
           <div class="camping-row--ratings">
-            <div class="text-center fs-lg fw-b">{{ ratings.averageRatings }} / 5</div>
+            <div class="text-center fs-lg fw-b">{{ ratings.averageRatings | number: '1.0-1' }} / 5</div>
             <div class="fs-xs fc-secondary">{{ ratings.amount }} {{ 'campsite.reviews' | translate }}</div>
           </div>
         }
         @if (canEdit) {
           <div class="camping-row--actions">
-            <mat-icon (click)="handleEditCamping($event)">edit</mat-icon>
-            <mat-icon (click)="handleDeleteCamping($event)">delete</mat-icon>
+            <button type="button" [attr.aria-label]="'common.edit' | translate" (click)="handleEditCamping($event)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button type="button" [attr.aria-label]="'common.delete' | translate" (click)="handleDeleteCamping($event)">
+              <mat-icon>delete</mat-icon>
+            </button>
           </div>
         }
       </div>

@@ -1,18 +1,18 @@
 <div class="table-responsive">
   @if (mode === 'component') {
     @if (rows().total && !loading && !failed) {
-      <div>
+      <div [class.rows-grid]="grid">
         @for (row of rows().items; track row; let i = $index) {
           <ng-template
             [ngComponentOutlet]="rowComponent"
             [ndcDynamicInputs]="rowInputs(row)"
-            [ndcDynamicOutputs]="{ onChange: this.fetchPage }"
+            [ndcDynamicOutputs]="rowOutputs"
             />
         }
       </div>
     }
     @if (loading) {
-      <div>
+      <div [class.rows-grid]="grid">
         @for (i of skeletonRows; track i) {
           <ng-template
             [ngComponentOutlet]="rowComponent"
@@ -104,6 +104,7 @@
 
 @if (showPagination && rows().total && !failed) {
   <mat-paginator
+    [class.on-page]="grid"
     [length]="rows().total"
     [pageIndex]="actualPage"
     [pageSize]="actualPageSize"

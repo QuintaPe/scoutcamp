@@ -33,6 +33,13 @@
       }
     }
   }
+  .panel-container.plain {
+    padding: 8px 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
   .full {
     min-height: calc(100dvh - var(--header-height) - 50px);
   }

@@ -1,10 +1,10 @@
-<app-panel [title]="'campsite.favorites' | translate">
+<app-panel [title]="'campsite.favorites' | translate" [plain]="true">
   <app-table
     mode="component"
-    [rowComponent]="campingRowType"
+    [grid]="true"
+    [rowComponent]="cardComponent"
     [componentInputs]="componentInputs"
     [fetch]="getFavoriteCampings"
-    [forceFetch]="forceFetch"
     [pageSize]="10"
   />
 </app-panel>

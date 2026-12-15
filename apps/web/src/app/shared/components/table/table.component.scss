@@ -2,6 +2,18 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+.on-page {
+  margin-top: 16px;
+  background: none;
+}
+
+.rows-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 24px;
+  padding: 4px; // deja sitio a la sombra y al anillo de foco
+}
+
 .table-responsive {
   overflow-x: auto;
   @include simpleScrollbar;

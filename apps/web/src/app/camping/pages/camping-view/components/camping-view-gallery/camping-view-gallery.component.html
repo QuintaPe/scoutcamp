@@ -1,20 +1,22 @@
-<section class="camping-gallery">
-  <h2 class="text-center mb-3">{{ 'campsite.gallery' | translate }}</h2>
-  <div class="row m-0">
-    @for (image of firstImages; track image) {
-      <div class="col-12 col-sm-6 col-md-4 mb-3">
-        <img [ngSrc]="image" fill />
-      </div>
+@if (photos.length) {
+  <div class="gallery" [attr.data-count]="preview.length">
+    @for (photo of preview; track photo; let i = $index) {
+      <button type="button" [attr.aria-label]="('common.image' | translate) + ' ' + (i + 1)" (click)="openGalleryPopup()">
+        <img [src]="photo" alt="" [attr.fetchpriority]="i ? null : 'high'" (error)="removePhoto(photo)" />
+      </button>
+    }
+    @if (photos.length > 1) {
+      <app-button
+        class="more"
+        color="secondary"
+        icon="photo_library"
+        [text]="('campsite.gallery' | translate) + ' (' + photos.length + ')'"
+        (onClick)="openGalleryPopup()"
+        />
     }
   </div>
-  <div class="d-flex justify-content-center">
-    <app-button
-      [text]="'campsite.morePhotos' | translate"
-      (onClick)="openGalleryPopup()"
-      />
-  </div>
-</section>
+}
 
 <ng-template #galleryTemplate>
-  <app-image-viewer [images]="campingImages" />
+  <app-image-viewer [images]="photos" />
 </ng-template>

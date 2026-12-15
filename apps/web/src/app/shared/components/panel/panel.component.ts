@@ -14,6 +14,8 @@ export class PanelComponent {
   @Input() title: string = '';
   @Input() breadcrumb: any = null;
   @Input() class: string = '';
+  /** Sin caja blanca: para páginas de tarjetas. */
+  @Input() plain = false;
   @Input() fullHeight: boolean = false;
 
 }
