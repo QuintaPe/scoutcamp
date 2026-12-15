@@ -1,4 +1,4 @@
-const API_URL = "https://scoutcamp.onrender.com";
+const API_URL = "https://api.scoutcamp.alejandroquintana.dev";
 
 const environment = {
   production: true,
