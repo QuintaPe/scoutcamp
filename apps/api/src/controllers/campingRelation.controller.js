@@ -49,7 +49,10 @@ campingRelationController.getCampingReviews = async (req, res) => {
   const { page, size } = req.query?.opts || {};
 
   const filters = { camping, review: { $ne: null } };
-  const relations = await CampingRelation.search(['user', 'camping', 'review'], filters, size, page, '', 'user');
+  const relations = await CampingRelation.search(
+    ['user', 'camping', 'review'], filters, size, page, '',
+    { path: 'user', select: 'attributes.firstname attributes.lastname attributes.avatar' },
+  );
   res.status(200).json(relations);
 }
 
