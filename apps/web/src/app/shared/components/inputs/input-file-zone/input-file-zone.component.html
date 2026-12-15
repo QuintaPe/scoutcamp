@@ -1,19 +1,17 @@
 <div class="input_filezone" [class]="{ disabled: isDisabled, invalid: control?.touched && !control?.valid}">
-  <div class="pre_text"></div>
   <label
-    htmlFor="file-upload"
     class="custom-file-upload"
     [class.loading]="isLoading"
     fileDragDrop
     (filesChangeEmiter)="changeValue($event, true)"
     >
+    <mat-icon aria-hidden="true">add_photo_alternate</mat-icon>
     @if (file) {
       {{ file.name }}
     } @else {
       {{ "input.placeholderFileZone" | translate }}
     }
     <input
-      id="file-upload"
       type="file"
       (change)="changeValue($event)"
       [disabled]="!control && (isDisabled || isLoading)"
@@ -27,12 +25,14 @@
           <div class="pre_text">{{ "common.image" | translate }} {{ getDisplayIndex(file) }}</div>
           <label class="file-upload" [style.height.px]="200" [style.width.%]="100">
             @if (file) {
-              <mat-icon
+              <button
+                type="button"
                 class="close-icon"
+                [attr.aria-label]="'common.delete' | translate"
                 (click)="$event.preventDefault(); removeValue(file._id)"
                 >
-                close
-              </mat-icon>
+                <mat-icon>close</mat-icon>
+              </button>
             }
             @if (file) {
               <img [src]="FILES_BASE_URL + file._id" [alt]="file.name" />

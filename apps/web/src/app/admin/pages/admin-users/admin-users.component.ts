@@ -116,7 +116,7 @@ export class AdminUsersComponent implements OnInit {
     this.editUser = user;
     this.dialogRef = this.dialog.open(PopupComponent, {
       data: {
-        headerText: this.translate.instant('campsite.addLodging'),
+        headerText: this.translate.instant('user.modifyProfile'),
         template: this.editUserTemplate(),
       },
       width: '80vw',

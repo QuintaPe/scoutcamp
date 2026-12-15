@@ -12,32 +12,25 @@ import { FormsModule } from '@angular/forms';
     imports: [MatIconModule, SkeletonComponent, FormsModule]
 })
 export class ButtonComponent implements OnInit {
-  @Input() text: String = '';
-  @Input() color: String = 'primary';
-  @Input() type: String = 'button';
-  @Input() disabled: Boolean = false;
-  @Input() loading: Boolean = false;
-  @Input() size: String  = '';
-  @Input() class: String = '';
-  @Input() icon: String = '';
-  @Input() iconRight: String = '';
-  @Input() style?: Object;
+  @Input() text = '';
+  @Input() color: 'primary' | 'secondary' | 'success' | 'danger' = 'primary';
+  @Input() type: 'submit' | 'reset' | 'button' = 'button';
+  @Input() disabled = false;
+  @Input() loading = false;
+  @Input() class = '';
+  @Input() icon = '';
+  @Input() iconRight = '';
   @Input() number: number | null = null;
   readonly onClick = output<number>();
 
-  inputNumber: number;
-  validTypes: String[] = ['submit', 'reset', 'button'];
-  classes?:string;
+  inputNumber = 0;
 
-
-  ngOnInit(): void {
-    this.inputNumber = this.number !== null ? this.number : 0;
-    this.classes = `button-app btn btn-${this.color} ${this.size ? `btn-${this.size}` : ''}
-      ${this.class} ${this.icon ? 'btn-icon' : ''} ${this.iconRight ? 'btn-icon-right' : ''}`;
+  get classes(): string {
+    return `button-app button-${this.color} ${this.loading ? 'loading' : ''} ${this.class}`;
   }
 
-  handleInputFocus(event: FocusEvent) {
-    event.stopPropagation();
+  ngOnInit(): void {
+    this.inputNumber = this.number ?? 0;
   }
 
   emitEvent() {

@@ -139,6 +139,7 @@
     "campingConversationsInfo": "Conversations with users are found within each campsite"
   },
   "errors": {
+    "generic": "Something went wrong. Please try again in a few minutes.",
     "required": "The field {{ field }} cannot be empty",
     "requiredTerms": "You must accept the terms and conditions",
     "pattern": "The field {{ field }} is not valid",
@@ -156,6 +157,15 @@
     "de": "German"
   },
   "common": {
+    "actions": "Actions",
+    "close": "Close",
+    "loadError": "The data could not be loaded",
+    "retry": "Try again",
+    "of": "of",
+    "firstPage": "First page",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "lastPage": "Last page",
     "title": "Welcome to ScoutCamp!",
     "slogan": "Explore Adventures, Reserve Memories: Your Scout Camp Portal",
     "name": "Name",

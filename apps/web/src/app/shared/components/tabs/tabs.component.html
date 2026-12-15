@@ -1,12 +1,13 @@
-<ul class="tabs">
+<div class="tabs">
   @for (tab of tabs; track tab; let i = $index) {
-    <li
+    <button
+      type="button"
       class="tab-item"
-      [class.active]="activatedTab == i"
+      [class.active]="activatedTab === i"
+      [attr.aria-current]="activatedTab === i"
       (click)="setTab(i)"
       >
       {{ tab }}
-    </li>
+    </button>
   }
-</ul>
-
+</div>

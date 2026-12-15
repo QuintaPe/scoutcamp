@@ -1,145 +1,85 @@
 @use 'colors' as *;
 @use 'variables' as *;
-@use 'breakpoints' as *;
 
-.btn.button-app {
-  min-width: 115px;
+:host {
+  display: inline-block;
+}
+
+.button-app {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 20px;
+  overflow: hidden;
+  border: 1px solid transparent;
   border-radius: $borderRadiusLight;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
   text-align: center;
   cursor: pointer;
-  position: relative;
-  outline: none;
-  padding: 8px 25px;
-  line-height: 1;
-  transition: all 0.5s;
-  outline: none;
-  & > span {
-    color: $onPrimary;
-    font-size: 14px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1px;
-  }
+  transition: background-color 0.15s, border-color 0.15s;
 
-  &:active,
-  &:focus,
-  &:visited {
-    outline: none;
-    box-shadow: $boxShadow;
-  }
-
-  &.btn-sm {
-    padding-top: 7px;
-    padding-bottom: 7px;
-  }
-
-  &.btn-primary,
-  &.btn-primary:disabled {
-    background: $primary;
-    border-color: $primary;
-    &:hover,
-    &:active,
-    &:visited,
-    &:focus {
-      background-color: $primary-hover !important;
-    }
-    i{
-      color: $onPrimary !important;
-    }
-  }
-  &.btn-secondary,
-  &.btn-outline-primary {
-    color: $primary;
-    border-color: $primary;
-    background-color: $surface;
-    border-radius: $borderRadiusLight;
-    letter-spacing: 0.96px;
-    box-shadow: none;
-    i, span {
-      color: $primary;
-    }
-
-    &:hover{
-      border-color: $primary !important;
-      background-color: $primary-15 !important;
-      span{
-        color: $primary !important;
-      }
-    }
-    &:active {
-      background: $surface;
-    }
-  }
-  &.btn-transparent{
-    background-color: transparent;
-    &:hover{
-      background-color: $primary-15 !important;
-    }
-  }
-
-  &.btn-danger,
-  &.btn-danger i{
-    background-color: $danger !important;
-    color: $onPrimary !important;
+  mat-icon {
+    font-size: 20px;
   }
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.7;
+    opacity: 0.55;
   }
+
   &.loading {
     cursor: progress;
   }
-  &[class*='-outline'] {
-    background-color: $surface;
-  }
+}
 
-  &.btn-icon{
-    padding-left: 40px !important;
-    & > span.icon-left {
-      font-size: 20px;
-      position: absolute;
-      left: 10px;
-      top: 0;
-      bottom: 0;
-    }
+.button-primary,
+.button-success {
+  background-color: $primary;
+  color: $onPrimary;
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
   }
-  &.btn-icon-right{
-    padding-right: 40px !important;
-    & > span.icon-right {
-      font-size: 20px;
-      position: absolute;
-      right: 10px;
-      top: 0;
-      bottom: 0;
-      margin-top: auto;
-      margin-bottom: auto;
-    }
-  }
-  .btn-loader {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
+}
 
-  .input-button {
-    margin-left: 10px;
-    padding: 0 5px;
-    border: none;
-    border-radius: $borderRadiusLight;
-    width: 37px;
+.button-secondary {
+  background-color: $surface;
+  border-color: $borderStrong;
+  color: $primary;
+  &:hover:not(:disabled) {
+    border-color: $primary;
     background-color: $primary-15;
-    text-align: center;
-    &:focus {
-      outline: none;
-      border: none;
-    }
-    appearance: textfield !important;
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-    }
+  }
+}
+
+.button-danger {
+  background-color: $danger;
+  color: $onDanger;
+  &:hover:not(:disabled) {
+    background-color: $danger-hover;
+  }
+}
+
+.btn-loader {
+  position: absolute;
+  inset: 0;
+}
+
+.input-button {
+  width: 44px;
+  padding: 2px 4px;
+  border: none;
+  border-radius: 4px;
+  background-color: $primary-15;
+  text-align: center;
+  appearance: textfield;
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    appearance: none;
   }
 }

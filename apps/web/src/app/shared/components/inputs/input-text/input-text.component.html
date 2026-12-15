@@ -7,13 +7,15 @@
   {{ this.class }}"
   >
   <ng-container>
-    <div class="icon">
-      <mat-icon>{{ this.icon }}</mat-icon>
-    </div>
+    @if (icon) {
+      <div class="icon">
+        <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+      </div>
+    }
     @if (this.control) {
       <input
         class="input"
-        [id]="preText"
+        [id]="inputId"
         [type]="this.type"
         [placeholder]="this.placeholder"
         [formControl]="this.control"
@@ -27,7 +29,7 @@
     @if (!this.control) {
       <input
         class="input"
-        [id]="preText"
+        [id]="inputId"
         [type]="this.type"
         [placeholder]="this.placeholder"
         [disabled]="this.isDisabled"
@@ -41,7 +43,7 @@
   </ng-container>
 
   @if (preText) {
-    <label class="label {{ this.icon ? 'icon-label' : '' }} " [for]="preText">
+    <label class="label {{ this.icon ? 'icon-label' : '' }} " [for]="inputId">
       {{ preText }}
       @if (isRequired) {
         <span class="is_required">*</span>

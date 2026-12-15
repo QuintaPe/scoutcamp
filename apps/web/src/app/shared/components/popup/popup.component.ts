@@ -1,6 +1,7 @@
 import { Component, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { NgTemplateOutlet } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
@@ -8,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
     templateUrl: 'popup.component.html',
     styleUrl: 'popup.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule, NgTemplateOutlet]
+    imports: [MatIconModule, NgTemplateOutlet, TranslatePipe]
 })
 
 export class PopupComponent {

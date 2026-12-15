@@ -1,25 +1,24 @@
 import {
   Component,
   Input,
-  AfterViewInit,
   OnInit,
   Type,
   SimpleChanges,
   OnChanges,
   signal,
-  inject,
   ChangeDetectionStrategy,
-  viewChild,
   output
 } from '@angular/core';
-import { NgStyle, NgComponentOutlet } from '@angular/common';
-import { MatPaginator, MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
-import { tap } from 'rxjs';
+import { NgTemplateOutlet, NgComponentOutlet } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { RowMenuComponent } from './rowMenu/row-menu.component';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
+import { ButtonComponent } from '../button/button.component';
 import { DynamicIoModule } from 'ng-dynamic-component';
 import { AvatarComponent } from '../Avatar/avatar.component';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { AppPaginatorIntl } from './paginator-intl';
 
 @Component({
     selector: 'app-table',
@@ -34,10 +33,13 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     DynamicIoModule,
     TranslatePipe,
     NgComponentOutlet,
-    NgStyle
-]
+    NgTemplateOutlet,
+    MatIconModule,
+    ButtonComponent
+],
+    providers: [{ provide: MatPaginatorIntl, useClass: AppPaginatorIntl }]
 })
-export class TableComponent implements OnInit, AfterViewInit, OnChanges {
+export class TableComponent implements OnInit, OnChanges {
   @Input() columns: any[] = [];
   @Input() fetch?: any;
   @Input() pageSize: number = 10;
@@ -46,58 +48,94 @@ export class TableComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() componentInputs!: string[];
   @Input() externalInputs: any = {};
   @Input() forceFetch: number = 0;
+  /** Vuelve a la primera página con cada forceFetch (búsquedas nuevas). */
+  @Input() resetPageOnFetch = false;
   @Input() showPagination: boolean = true;
   readonly onClickRow = output<any>();
   /** Muestra las filas como clicables (cuando el padre escucha onClickRow). */
   @Input() clickableRows = false;
 
-  readonly paginator = viewChild(MatPaginator);
-
   search: string = '';
   filtersValue: any = {};
   sortedColumn: { name: string; sort: string } = { name: '', sort: '' };
   actualPage = 0;
+  actualPageSize = 10;
   loading: boolean = true;
-  showFilters: boolean = false;
-  rows = signal({ items: [], total: this.pageSize });
+  failed = false;
+  rows = signal<{ items: any[]; total: number }>({ items: [], total: 0 });
+  private lastRequest = 0;
 
-  private matPaginatorIntl = inject(MatPaginatorIntl);
-  private translate = inject(TranslateService);
-
-
-  fetchPage = async () => {
-    if (this.fetch) {
-      this.loading = true;
-      const sort = this.sortedColumn.sort
-        ? `${this.sortedColumn.sort}${this.sortedColumn.name}`
-        : '';
-
-      this.rows.set(
-        await this.fetch(
-          this.paginator()?.pageIndex || this.actualPage,
-          this.paginator()?.pageSize || this.pageSize,
-          this.search,
-          this.filtersValue,
-          sort
-        )
-      );
-      this.loading = false;
+  fetchPage = async (): Promise<void> => {
+    if (!this.fetch) {
+      return;
     }
+    const request = ++this.lastRequest;
+    this.loading = true;
+    this.failed = false;
+    const sort = this.sortedColumn.sort
+      ? `${this.sortedColumn.sort}${this.sortedColumn.name}`
+      : '';
+
+    try {
+      const rows = await this.fetch(
+        this.actualPage, this.actualPageSize, this.search, this.filtersValue, sort
+      );
+      // Si mientras tanto se ha pedido otra página, esta respuesta ya no vale.
+      if (request !== this.lastRequest) {
+        return;
+      }
+      // Página que ha quedado vacía (p. ej. al borrar su último elemento).
+      if (!rows.items.length && rows.total && this.actualPage > 0) {
+        this.actualPage--;
+        return this.fetchPage();
+      }
+      this.rows.set(rows);
+    } catch {
+      if (request !== this.lastRequest) {
+        return;
+      }
+      this.failed = true;
+    }
+    this.loading = false;
   };
 
-  ngOnInit(): void {
-    this.fetchPage();
-    this.matPaginatorIntl.itemsPerPageLabel = this.translate.instant('common.showPerPage');
+  get skeletonRows(): number[] {
+    return Array.from({ length: Math.min(this.actualPageSize || 5, 10) }, (_, i) => i);
   }
 
-  ngAfterViewInit(): void {
-    this.paginator().page.pipe(tap(() => this.fetchPage())).subscribe();
+  get isEmpty(): boolean {
+    return !this.loading && !this.failed && !this.rows().total;
+  }
+
+  ngOnInit(): void {
+    this.actualPageSize = this.pageSize;
+    this.fetchPage();
   }
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['forceFetch'] && this.forceFetch > 0) {
+      if (this.resetPageOnFetch) {
+        this.actualPage = 0;
+      }
       this.fetchPage();
     }
+  }
+
+  changePage({ pageIndex, pageSize }: PageEvent) {
+    this.actualPage = pageIndex;
+    this.actualPageSize = pageSize;
+    this.fetchPage();
+  }
+
+  getSort(column: any): 'ascending' | 'descending' | 'none' | null {
+    if (!column.sortable) {
+      return null;
+    }
+    const { name, sort } = this.sortedColumn;
+    if (!sort || name !== (column.sortableField || column.field)) {
+      return 'none';
+    }
+    return sort === '+' ? 'ascending' : 'descending';
   }
 
   sortTable = async (column: any) => {

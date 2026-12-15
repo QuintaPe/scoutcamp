@@ -2,7 +2,14 @@
   <div class='pre_text'>{{preText}}</div>
   <label class="file-upload" [style.height.px]="size" [style.width.px]="size">
     @if (file) {
-      <mat-icon class="close-icon" (click)="$event.preventDefault(); removeValue()">close</mat-icon>
+      <button
+        type="button"
+        class="close-icon"
+        [attr.aria-label]="'common.delete' | translate"
+        (click)="$event.preventDefault(); removeValue()"
+        >
+        <mat-icon>close</mat-icon>
+      </button>
     }
     @if (file) {
       <img  [src]="FILES_BASE_URL + file._id" [alt]="file.name" />
@@ -11,7 +18,6 @@
       <mat-icon [style.fontSize.px]="size - 30" class="default-img">person_outline</mat-icon>
     }
     <input
-      id='file-upload'
       type='file'
       [disabled]='isDisabled'
       (change)='this.changeValue($event)'

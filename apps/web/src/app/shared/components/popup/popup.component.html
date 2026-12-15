@@ -1,7 +1,14 @@
-<div class='popup-container'>
+<div class="popup-container" tabindex="-1" cdkFocusInitial>
   <div class='popup-head'>
-    <h5 class='popup-title fw-b'>{{data.headerText}}</h5>
-    <mat-icon class='popup-close' (click)="dialogRef.close()">close</mat-icon>
+    <h2 class="popup-title">{{ data.headerText }}</h2>
+    <button
+      type="button"
+      class="popup-close"
+      [attr.aria-label]="'common.close' | translate"
+      (click)="dialogRef.close()"
+      >
+      <mat-icon>close</mat-icon>
+    </button>
   </div>
   <div class='popup-content'>
     <ng-container [ngTemplateOutlet]="data.template" />

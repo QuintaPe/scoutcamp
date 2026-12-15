@@ -32,7 +32,7 @@ export class InputSelectComponent {
   @Input() control: any = null;
   @Input() options: Array<Option> = [];
   readonly valueChange = output<any>();
-  protected showOptions: Boolean = false;
+  protected showOptions: boolean = false;
 
   get selectedOption(): Option | undefined {
     const auxValue = this.control?.value || this.control?.value === false ? this.control?.value : this.value
@@ -59,7 +59,8 @@ export class InputSelectComponent {
       event.preventDefault();
       this.selectedIndex++;
       this.selectOption(this.options[this.selectedIndex]);
-    } else if (event.key === 'Enter') {
+    } else if (['Enter', 'Escape', 'Tab'].includes(event.key)) {
+      event.preventDefault();
       this.hide();
     }
   }
@@ -79,25 +80,26 @@ export class InputSelectComponent {
   }
 
   public showDropdown(): void {
+    if (this.showOptions) {
+      return;
+    }
     this.overlayRef = this.overlay.create(this.getOverlayConfig());
     this.overlayRef.attach(this.contentTemplate());
+    this.showOptions = true;
     this.syncWidth();
     this.overlayRef.backdropClick().subscribe(() => this.hide());
     this.overlayRef.keydownEvents().subscribe((event: KeyboardEvent) => {
-      if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'Enter') {
-        this.onKeyDown(event);
-      }
+      this.onKeyDown(event);
     });
-    this.showOptions = true;
   }
 
   private hide(): void {
-    this.overlayRef.detach();
+    this.overlayRef.dispose();
     this.showOptions = false;
   }
 
   private syncWidth(): void {
-    if (this.overlayRef) {
+    if (this.showOptions) {
       const refRectWidth =
         this.select().nativeElement.getBoundingClientRect().width;
       this.overlayRef.updateSize({ width: refRectWidth });

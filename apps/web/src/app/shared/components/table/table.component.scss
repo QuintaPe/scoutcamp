@@ -8,36 +8,73 @@
 }
 
 .table {
-  border: 1px solid $borderGrey;
-  border-radius: $borderRadiusLight;
   th {
-    font-weight: 700;
-    background-color: $primary-15;
+    padding: 10px 12px;
+    border-bottom: 1px solid $borderGrey;
+    background-color: $surfaceMuted;
+    color: $textColorLight;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    &:first-child {
+      border-top-left-radius: $borderRadiusLight;
+    }
+    &:last-child {
+      border-top-right-radius: $borderRadiusLight;
+    }
   }
   td {
+    padding: 12px;
+    border-color: $borderGrey;
     vertical-align: middle;
+  }
+  tbody tr.cursor-pointer:hover td {
+    background-color: $primary-15;
   }
   ::ng-deep .input-container {
     .input {
-      padding: 0 10px !important;
-      height: auto !important;
+      min-height: 36px;
+      padding-block: 4px;
     }
     .label {
-      display: none !important;
+      display: none;
     }
   }
 }
 
-.empty-svg {
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  mat-icon {
+    font-size: 16px;
+  }
+  &:hover {
+    color: $textColor;
+  }
+}
+
+.table-state {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  color: $textColorLight;
+  text-align: center;
   img {
-    max-height: 400px;
+    max-height: 180px;
   }
-}
-
-::ng-deep .mdc-list-item--selected .mdc-list-item__primary-text, .mdc-list-item--activated .mdc-list-item__primary-text {
-  color: $primary !important;
-  font-weight: 700;
+  mat-icon {
+    font-size: 40px;
+  }
+  p {
+    margin: 0;
+  }
 }

@@ -139,6 +139,7 @@
     "campingConversationsInfo": "Las conversaciones con los usuarios se encuentran dentro de cada camping"
   },
   "errors": {
+    "generic": "Algo ha fallado. Inténtalo de nuevo en unos minutos.",
     "required": "El campo {{ field }} no puede estar vacío",
     "requiredTerms": "Debes aceptar los términos y condiciones",
     "pattern": "El campo {{ field }} no es valido",
@@ -156,6 +157,15 @@
     "de": "Alemán"
   },
   "common": {
+    "actions": "Acciones",
+    "close": "Cerrar",
+    "loadError": "No se han podido cargar los datos",
+    "retry": "Reintentar",
+    "of": "de",
+    "firstPage": "Primera página",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "lastPage": "Última página",
     "title": "Bienvenido a ScoutCamp!",
     "slogan": "Explora Aventuras, Reserva Recuerdos: Tu Portal de Campamentos Scout",
     "name": "Nombre",
@@ -190,6 +200,6 @@
     "no": "No",
     "table": "Tabla",
     "calendar": "Calendario",
-    "showPerPage": "Mostrar por pagina"
+    "showPerPage": "Mostrar por página"
   }
 }

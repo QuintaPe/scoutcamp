@@ -1,0 +1,21 @@
+@use 'colors' as *;
+
+.rating {
+  display: inline-flex;
+}
+
+.star {
+  display: flex;
+  padding: 2px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: $borderStrong;
+  cursor: pointer;
+  &.filled {
+    color: $accent;
+  }
+  &:disabled {
+    cursor: default;
+  }
+}

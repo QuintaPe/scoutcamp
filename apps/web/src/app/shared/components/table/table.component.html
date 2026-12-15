@@ -1,6 +1,6 @@
 <div class="table-responsive">
   @if (mode === 'component') {
-    @if (rows().total && !loading) {
+    @if (rows().total && !loading && !failed) {
       <div>
         @for (row of rows().items; track row; let i = $index) {
           <ng-template
@@ -13,7 +13,7 @@
     }
     @if (loading) {
       <div>
-        @for (row of [].constructor(paginator()?.pageSize || pageSize); track $index; let i = $index) {
+        @for (i of skeletonRows; track i) {
           <ng-template
             [ngComponentOutlet]="rowComponent"
             [ndcDynamicInputs]="{ _id: i, loading: true }"
@@ -21,12 +21,7 @@
         }
       </div>
     }
-    @if (!rows().total) {
-      <div class="empty-svg">
-        <img src="assets/svg/empty_campsite.svg" />
-        <div>{{'common.empty' | translate }}</div>
-      </div>
-    }
+    <ng-container [ngTemplateOutlet]="stateTemplate" />
   }
 
   @if (mode === 'row') {
@@ -35,17 +30,25 @@
         <thead>
           <tr>
             @for (column of columns; track column) {
-              <th
-                (click)="sortTable(column)"
-                [ngStyle]="column.width ? { 'width': column.width + 'px' } : {}"
-                >
-                {{ column.name }}
+              <th [style.width.px]="column.width" [attr.aria-sort]="getSort(column)">
+                @if (column.sortable) {
+                  <button type="button" class="sort-button" (click)="sortTable(column)">
+                    {{ column.name }}
+                    <mat-icon aria-hidden="true">{{
+                      getSort(column) === 'ascending' ? 'arrow_upward'
+                      : getSort(column) === 'descending' ? 'arrow_downward'
+                      : 'unfold_more'
+                    }}</mat-icon>
+                  </button>
+                } @else {
+                  {{ column.name }}
+                }
               </th>
             }
           </tr>
         </thead>
-        <tbody table body>
-          @if (!loading) {
+        <tbody>
+          @if (!loading && !failed) {
             @for (row of rows().items; track row; let i = $index) {
               <tr (click)="onClickRow.emit(row)" [class.cursor-pointer]="clickableRows">
                 @for (column of columns; track column) {
@@ -80,12 +83,10 @@
                 }
               </tr>
             }
-          } @else {
-            @for (
-              row of [].constructor(paginator()?.pageSize || pageSize || 5); track
-              $index; let i = $index) {
-              <tr
-                >
+          }
+          @if (loading) {
+            @for (i of skeletonRows; track i) {
+              <tr>
                 @for (column of columns; track column) {
                   <td>
                     <app-skeleton />
@@ -95,30 +96,36 @@
             }
           }
         </tbody>
-        @if (!rows().total) {
-          <tfoot>
-            <tr>
-              <td [attr.colspan]="columns.length">
-                <div class="empty-svg">
-                  <img src="assets/svg/empty_campsite.svg" />
-                  <div>{{ 'common.empty' | translate }}</div>
-                </div>
-              </td>
-            </tr>
-          </tfoot>
-        }
       </table>
+      <ng-container [ngTemplateOutlet]="stateTemplate" />
     </div>
   }
 </div>
 
-@if (loading || (rows().total && showPagination)) {
+@if (showPagination && rows().total && !failed) {
   <mat-paginator
     [length]="rows().total"
     [pageIndex]="actualPage"
-    [pageSize]="pageSize"
+    [pageSize]="actualPageSize"
     [pageSizeOptions]="[5, 10, 25, 100]"
     [showFirstLastButtons]="true"
-    itemsPerPageLabel="Elementos por página"
+    [disabled]="loading"
+    (page)="changePage($event)"
     />
 }
+
+<ng-template #stateTemplate>
+  @if (isEmpty) {
+    <div class="table-state">
+      <img src="assets/svg/empty_campsite.svg" alt="" />
+      <p>{{ 'common.empty' | translate }}</p>
+    </div>
+  }
+  @if (failed) {
+    <div class="table-state" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <p>{{ 'common.loadError' | translate }}</p>
+      <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="fetchPage()" />
+    </div>
+  }
+</ng-template>

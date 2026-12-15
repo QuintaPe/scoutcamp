@@ -1,122 +1,58 @@
 @use 'colors' as *;
 @use 'variables' as *;
+@use '../field' as *;
 
 .input_filezone {
+  margin-bottom: 20px;
+
+  .custom-file-upload {
+    position: relative;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    align-items: flex-start;
-    margin-bottom: 20px;
-    input[type='file'] {
-      display: none;
-    }
-    .input_file_img {
-      border-radius: 50%;
-      width: 100px;
-      height: 100px;
-      margin-left: 10px;
-    }
-    .file-upload-label-wrapper {
-      width: 100%;
-      justify-content: center;
-      align-items: center;
-    }
-    .image-preview-label {
-      cursor: pointer;
-    }
-    .image-preview-label:hover {
-      opacity: 0.8;
-    }
-    .custom-file-upload {
-      cursor: pointer;
-      padding: 15px;
-      background-color: $surface;
-      border: 2px dashed $primary;
-      height: 100px;
-      width: 100%;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      img {
-        margin-bottom: 10px;
-        width: 24px;
-        height: 24px;
-      }
-      &:hover, &.loading {
-        background-color: $primary-15;
-      }
-    }
-    &.disabled .custom-file-upload {
-      background-color: $primary-15 !important;
-      cursor: default !important;
-    }
-
-    &.invalid .custom-file-upload {
-      border: 2px dashed red;
-    }
-  }
-
-  .output-image {
-    position: relative;
-    .pre_text {
-      position: absolute;
-      font-size: 14px;
-      left: 10px;
-      top: -11px;
-      z-index: 1;
+    gap: 6px;
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    border: 2px dashed $borderStrong;
+    border-radius: $borderRadiusMedium;
+    background-color: $surfaceMuted;
+    color: $textColorLight;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+    mat-icon {
       color: $primary;
-      font-weight: bold;
-      padding: 0 2px;
-      &::before {
-        content: "";
-        height: 3px;
-        position: absolute;
-        left: 0px;
-        top: 10px;
-        width: 100%;
-        z-index: -1;
-        background-color: $surface;
-      }
+      font-size: 32px;
     }
-    .file-upload {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      border-radius: $borderRadiusLight;
+    input[type='file'] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    &:hover,
+    &:focus-within,
+    &.loading {
+      border-color: $primary;
       background-color: $primary-15;
-      padding: 10px;
-      border: 2px solid $primary;
-      cursor: pointer;
-      margin-bottom: 20px;
-      img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-      }
-      .default-img {
-        text-align: center;
-      }
-      .close-icon {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 20px;
-      }
-
-      input[type="file"] {
-        position: absolute;
-        left: 0;
-        top: 0;
-        opacity: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-      }
     }
   }
+
+  &.disabled .custom-file-upload {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  &.invalid .custom-file-upload {
+    border-color: $danger;
+  }
+}
+
+.output-image {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+@include image-box;

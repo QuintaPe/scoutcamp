@@ -1,56 +1,37 @@
 @use 'colors' as *;
-@use 'variables' as *;
-@use 'breakpoints' as *;
+@use '../field' as *;
 
 .input-container-daterange {
-  position: relative;
-  width: 100%;
-  display: flex;
-  border: 2px solid $primary;
-  border-radius: $borderRadiusLight;
-  background: $primary-15;
-  height: auto;
+  @include field-box;
+  align-items: center;
 
   mat-label {
-    position: absolute;
-    left: 10px;
-    top: -13px;
-    font-size: 14px;
-    transition: all 0.2s;
-    padding: 0 2px;
-    z-index: 1;
-    color: $primary;
-    font-weight: bold;
-    cursor: text;
-    &::before {
-      content: "";
-      height: 3px;
-      position: absolute;
-      left: 0px;
-      top: 10px;
-      width: 100%;
-      z-index: -1;
-      background: $surface;
-    }
-  }
-
-  mat-datepicker-toggle button {
-    padding: 7px;
+    @include floating-label;
   }
 
   mat-date-range-input {
-    padding: 10px;
-    width: 100%;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
     font-size: 16px;
-    height: 47px;
+    cursor: pointer;
+  }
+
+  .mat-date-range-input-inner::placeholder {
+    color: $textColorLight !important; // Material lo oculta fuera de mat-form-field
+  }
+
+  .mat-datepicker-toggle {
+    color: $svgColor;
   }
 
   .mat-mdc-icon-button.mat-mdc-button-base {
-    padding: 7px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
   }
 
   .mat-date-range-input-separator-hidden {
     opacity: initial;
   }
 }
-

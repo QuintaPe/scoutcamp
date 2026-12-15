@@ -1,165 +1,57 @@
 @use 'colors' as *;
 @use 'variables' as *;
-@use 'breakpoints' as *;
 @use 'mixins' as *;
+@use 'field' as *;
 
 :host {
   width: 100%;
 }
 
-.input-container {
-  position: relative;
-  width: 100%;
-  display: flex;
-  position: relative;
-  background: $surface;
-  border: 2px solid $primary;
-  border-radius: $borderRadiusLight;
+@include field;
 
-  .label {
-    position: absolute;
-    left: 10px;
-    top: 11px;
-    transition: all 0.2s;
-    padding: 0 2px;
-    z-index: 1;
-    color: $primary;
-    font-weight: bold;
-    cursor: text;
-    &.icon-label {
-      left: 40px;
-    }
-    &::before {
-      content: "";
-      height: 3px;
-      position: absolute;
-      left: 0px;
-      top: 10px;
-      width: 100%;
-      z-index: -1;
-    }
-  }
-
-  .icon{
-    display: flex;
-    padding-left: 10px;
-    align-items: center;
-    color: $primary-icon;
-    background-color: $primary-15;
-  }
-  .arrow-options-icon{
-    position: absolute;
-    right: 10px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    color: $primary;
-  }
-
+.select-trigger {
+  cursor: pointer;
   .input {
-    color: transparent;
-    border: none;
-    padding: 10px;
-    width: 100%;
-    font-size: 18px;
-    outline: none;
-    transition: all 0.3s;
-    background: $primary-15;
-    &:focus + .label {
-      top: -13px;
-      font-size: 14px;
-      &::before {
-        background: $surface;
-      }
-    }
-    &:focus {
-      color: $textColor;
-      &::placeholder {
-        opacity: 1;
-      }
-    }
-    &::placeholder {
-      font-size: 16px;
-      opacity: 0;
-      transition: all 0.3s;
-    }
-  }
-
-  input[type="date"] {
-    color: transparent;
-
-    &:focus {
-      color: $textColor;
-    }
-  }
-
-  &.invalid{
-    border: 2px solid $danger;
-  }
-
-
-  &.filled {
-    .label {
-      top: -13px;
-      font-size: 14px;
-      &::before {
-        background: $surface;
-      }
-    }
-    .input {
-      color: $textColor;
-    }
-  }
-
-  &.disabled {
-    background-color: $surfaceDisabled !important;
-  }
-
-  &:not(.pretext) {
-    .input::placeholder {
-      opacity: 1 !important;
-      color: $textColorLight !important;
-    };
+    padding-right: 38px;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
 .input-options {
   width: 100%;
-  background: $surface;
-  border-radius: $borderRadiusLight;
-  border: 2px solid $primary;
-  z-index: 1;
-  overflow: scroll;
   max-height: 300px;
+  padding: 6px;
+  overflow-y: auto;
+  background: $surface;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusLight;
+  box-shadow: $boxShadowMedium;
   @include simpleScrollbar;
   .input-options-option {
-    border: 2px solid transparent;
-    margin: 5px;
-    padding: 5px 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
     cursor: pointer;
-    &.selected, &:hover {
-      border: 2px solid $primary;
-      border-radius: $borderRadiusLight;
+    &:hover {
       background-color: $primary-15;
+    }
+    &.selected {
+      background-color: $primary-15;
+      color: $primary;
+      font-weight: 600;
     }
   }
 }
 
-.input-loader {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-}
-
+// Sugerencias de Google Places: cuelgan de <body>, fuera del componente.
 ::ng-deep .pac-container {
-  border: red;
   padding: 5px;
+  border: 1px solid $borderGrey;
   border-radius: $borderRadiusLight;
-  width: auto !important;
-  max-width: 50vh;
-  *{
+  box-shadow: $boxShadowMedium;
+  * {
     font-family: var(--font-body);
     font-size: 15px;
   }

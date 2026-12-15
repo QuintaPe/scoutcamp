@@ -139,6 +139,7 @@
     "campingConversationsInfo": "Les conversations avec les utilisateurs se trouvent dans chaque camping"
   },
   "errors": {
+    "generic": "Une erreur est survenue. Réessayez dans quelques minutes.",
     "required": "Le champ {{ field }} ne peut pas être vide",
     "requiredTerms": "Vous devez accepter les conditions d'utilisation",
     "pattern": "Le champ {{ field }} n'est pas valide",
@@ -156,6 +157,15 @@
     "de": "Allemand"
   },
   "common": {
+    "actions": "Actions",
+    "close": "Fermer",
+    "loadError": "Impossible de charger les données",
+    "retry": "Réessayer",
+    "of": "sur",
+    "firstPage": "Première page",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "lastPage": "Dernière page",
     "title": "Bienvenue sur ScoutCamp !",
     "slogan": "Explorez les Aventures, Réservez des Souvenirs : Votre Portail de Camps Scouts",
     "name": "Nom",

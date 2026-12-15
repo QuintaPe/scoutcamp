@@ -139,6 +139,7 @@
     "campingConversationsInfo": "Die Gespräche mit den Benutzern befinden sich in jedem Campingplatz"
   },
   "errors": {
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es in einigen Minuten erneut.",
     "required": "Das Feld {{ field }} darf nicht leer sein",
     "requiredTerms": "Sie müssen die Nutzungsbedingungen akzeptieren",
     "pattern": "Das Feld {{ field }} ist ungültig",
@@ -156,6 +157,15 @@
     "de": "Deutsch"
   },
   "common": {
+    "actions": "Aktionen",
+    "close": "Schließen",
+    "loadError": "Die Daten konnten nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "of": "von",
+    "firstPage": "Erste Seite",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "lastPage": "Letzte Seite",
     "title": "Willkommen bei ScoutCamp!",
     "slogan": "Erkunde Abenteuer, Reserviere Erinnerungen: Dein Pfadfinderlager Portal",
     "name": "Name",

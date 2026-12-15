@@ -8,14 +8,16 @@
   "
   >
   <ng-container>
-    <div class="icon">
-      <mat-icon>{{ this.icon }}</mat-icon>
-    </div>
+    @if (icon) {
+      <div class="icon">
+        <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+      </div>
+    }
 
     <input
-      id="input-cities"
+      #field
       class="input"
-      [id]="preText"
+      [id]="inputId"
       [placeholder]="this.placeholder"
       [disabled]="this.isDisabled"
       [(ngModel)]="value"
@@ -24,7 +26,7 @@
       />
   </ng-container>
 
-  <label class="label {{ this.icon ? 'icon-label' : '' }} " [for]="preText">
+  <label class="label {{ this.icon ? 'icon-label' : '' }} " [for]="inputId">
     {{ preText }}
     @if (isRequired) {
       <span class="is_required">*</span>

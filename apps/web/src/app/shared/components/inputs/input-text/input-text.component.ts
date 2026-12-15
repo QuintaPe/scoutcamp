@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges, HostListener, ChangeDetecti
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
+import { nextInputId } from '../input-id';
 
 
 @Component({
@@ -26,6 +27,7 @@ export class InputTextComponent implements OnChanges {
   @Input() control: any = null;
   @Input() loading: boolean = false;
   readonly valueChange = output<any>();
+  protected readonly inputId = nextInputId();
 
 
   onInputWheel() {

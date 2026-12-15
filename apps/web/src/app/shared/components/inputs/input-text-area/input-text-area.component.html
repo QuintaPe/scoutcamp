@@ -3,6 +3,7 @@
   [class.invalid]="!control?.valid && control?.touched"
   [class.filled]="control?.value || value"
   [class.disabled]="isDisabled"
+  [class.pretext]="preText"
   >
   @if (icon) {
     <div class="icon">
@@ -12,7 +13,7 @@
 
   @if (control) {
     <textarea
-      [id]="preText"
+      [id]="inputId"
       class="input"
       [style.min-height.px]="minHeight"
       [placeholder]="placeholder"
@@ -23,7 +24,7 @@
 
   @if (!control) {
     <textarea
-      [id]="preText"
+      [id]="inputId"
       class="input"
       [style.min-height.px]="minHeight"
       [placeholder]="placeholder"
@@ -34,7 +35,7 @@
     ></textarea>
   }
 
-  <label class="label" [for]="preText" [class.icon-label]="icon">
+  <label class="label" [for]="inputId" [class.icon-label]="icon">
     {{ preText }}
     @if (isRequired) {
       <span class="is_required">*</span>

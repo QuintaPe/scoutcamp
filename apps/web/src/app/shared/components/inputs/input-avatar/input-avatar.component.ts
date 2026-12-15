@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy, in
 import { DocumentService } from '@core/services/document.service';
 import environment from 'src/environments/environment';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 @Component({
@@ -9,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
     templateUrl: './input-avatar.component.html',
     styleUrl: './input-avatar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule]
+    imports: [MatIconModule, TranslatePipe]
 })
 
 export class InputAvatarComponent implements OnChanges {

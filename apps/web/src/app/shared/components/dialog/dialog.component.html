@@ -1,11 +1,11 @@
 <div class="dialog">
   <div class="dialog-content">
     @if (data.type !== 'loading') {
-      <h4 class="fw-b">{{ data.text }}</h4>
+      <h2 class="dialog-text">{{ data.text }}</h2>
       <div class="buttons mt-3">
         @if (data.type === 'confirm') {
           <app-button
-            color="danger"
+            color="secondary"
             [text]="'common.cancel' | translate"
             (onClick)="close(false)"
             />
