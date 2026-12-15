@@ -47,7 +47,7 @@
         <tbody table body>
           @if (!loading) {
             @for (row of rows().items; track row; let i = $index) {
-              <tr (click)="onClickRow.emit(row)" [ngClass]="{'cursor-pointer': onClickRow.observed}">
+              <tr (click)="onClickRow.emit(row)" [class.cursor-pointer]="onClickRow.observed">
                 @for (column of columns; track column) {
                   <td>
                     <div class="d-flex align-items-center">

@@ -1,5 +1,4 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -7,7 +6,6 @@ import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
     templateUrl: './language-selector.component.html',
     styleUrls: ['./language-selector.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NgClass]
 })
 
 export class LanguageSelectorComponent implements OnInit {

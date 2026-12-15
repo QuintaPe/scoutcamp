@@ -1,9 +1,9 @@
-<div class="input_filezone" [ngClass]="{ disabled: isDisabled, invalid: control?.touched && !control?.valid}">
+<div class="input_filezone" [class]="{ disabled: isDisabled, invalid: control?.touched && !control?.valid}">
   <div class="pre_text"></div>
   <label
     htmlFor="file-upload"
     class="custom-file-upload"
-    [ngClass]="{ loading: isLoading }"
+    [class.loading]="isLoading"
     fileDragDrop
     (filesChangeEmiter)="changeValue($event, true)"
     >

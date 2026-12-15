@@ -1,6 +1,6 @@
 <div
   class="input-container {{ class }}"
-  [ngClass]="{
+  [class]="{
     invalid: !control?.valid && control?.touched,
     filled: control?.value || value,
     disabled: isDisabled,
@@ -36,7 +36,7 @@
     ></textarea>
   }
 
-  <label class="label" [for]="preText" [ngClass]="{ 'icon-label': icon }">
+  <label class="label" [for]="preText" [class.icon-label]="icon">
     {{ preText }}
     @if (isRequired) {
       <span class="is_required">*</span>

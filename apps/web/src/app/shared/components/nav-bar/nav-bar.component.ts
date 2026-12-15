@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
@@ -20,7 +19,6 @@ import { MatIcon, MatIconModule } from '@angular/material/icon';
     ButtonComponent,
     AvatarComponent,
     RouterLink,
-    NgClass,
     TranslatePipe,
     LanguageSelectorComponent,
     MatIconModule

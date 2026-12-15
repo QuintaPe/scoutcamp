@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { Input, Component, OnInit, Output, EventEmitter, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterModule } from '@angular/router';
@@ -20,8 +19,7 @@ import environment from 'src/environments/environment';
     SvgIconComponent,
     MatIconModule,
     TranslatePipe,
-    SkeletonComponent,
-    NgClass
+    SkeletonComponent
 ]
 })
 export class CampingRowComponent implements OnInit{

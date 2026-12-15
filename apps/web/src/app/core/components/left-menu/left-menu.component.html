@@ -9,7 +9,7 @@
           <li>
             <a
               class="nav-item"
-              [ngClass]="{active: route.active}"
+              [class.active]="route.active"
               [routerLink]="['/', authService.user.role, route.path]"
               (click)="closeMenu()"
               >

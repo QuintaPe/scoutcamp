@@ -1,6 +1,5 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
-import { NgClass } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '@app/auth/services/auth.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -18,7 +17,7 @@ interface Route {
     templateUrl: './left-menu.component.html',
     styleUrls: ['./left-menu.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule, NgClass, RouterLink, RouterOutlet]
+    imports: [MatIconModule, RouterLink, RouterOutlet]
 })
 
 export class LeftMenuComponent implements OnInit {

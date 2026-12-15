@@ -13,7 +13,7 @@ import {
   ChangeDetectionStrategy,
   viewChild
 } from '@angular/core';
-import { NgClass, NgStyle, NgComponentOutlet } from '@angular/common';
+import { NgStyle, NgComponentOutlet } from '@angular/common';
 import { MatPaginator, MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
 import { tap } from 'rxjs';
 import { RowMenuComponent } from './rowMenu/row-menu.component';
@@ -34,7 +34,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     MatPaginatorModule,
     DynamicIoModule,
     TranslatePipe,
-    NgClass,
     NgComponentOutlet,
     NgStyle
 ]

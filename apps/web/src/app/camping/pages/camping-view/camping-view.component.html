@@ -53,28 +53,28 @@
       [location]="$safeNavigationMigration(camping?.location)"
       />
     <div class="camping-info">
-      <div class="card" [ngClass]="{ 'expanded': expanded === 'rules' }" (click)="toggleCard('rules')">
+      <div class="card" [class.expanded]="expanded === 'rules'" (click)="toggleCard('rules')">
         <div class="card-content">
           <h4 class="fw-b">{{ 'campsite.rules' | translate }}</h4>
-          <p [ngClass]="{ 'expanded': expanded === 'rules' }">
+          <p [class.expanded]="expanded === 'rules'">
             {{  expanded !== 'rules' ? (camping.rules | truncate:250) : camping.rules}}
           </p>
           <span>{{ expanded !== 'rules' ? ('common.viewMore' | translate) : ('common.viewLess' | translate)}}</span>
         </div>
       </div>
-      <div class="card" [ngClass]="{ 'expanded': expanded === 'amenities' }" (click)="toggleCard('amenities')">
+      <div class="card" [class.expanded]="expanded === 'amenities'" (click)="toggleCard('amenities')">
         <div class="card-content">
           <h4 class="fw-b">{{ 'campsite.amenities' | translate }}</h4>
-          <p [ngClass]="{ 'expanded': expanded === 'amenities' }">
+          <p [class.expanded]="expanded === 'amenities'">
             {{  expanded !== 'amenities' ? (camping.amenities | truncate:250) : camping.amenities}}
           </p>
           <span>{{ expanded !== 'amenities' ? ('common.viewMore' | translate) : ('common.viewLess' | translate)}}</span>
         </div>
       </div>
-      <div class="card" [ngClass]="{ 'expanded': expanded === 'nearestLocations' }" (click)="toggleCard('nearestLocations')">
+      <div class="card" [class.expanded]="expanded === 'nearestLocations'" (click)="toggleCard('nearestLocations')">
         <div class="card-content">
           <h4 class="fw-b">{{ 'campsite.nearestLocations' | translate }}</h4>
-          <p [ngClass]="{ 'expanded': expanded === 'nearestLocations' }">
+          <p [class.expanded]="expanded === 'nearestLocations'">
             {{  expanded !== 'nearestLocations' ? (camping.nearestLocations | truncate:250) : camping.nearestLocations}}
           </p>
           <span>{{ expanded !== 'nearestLocations' ? ('common.viewMore' | translate) : ('common.viewLess' | translate)}}</span>
