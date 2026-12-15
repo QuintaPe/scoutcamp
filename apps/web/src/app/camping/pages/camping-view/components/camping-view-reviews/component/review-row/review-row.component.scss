@@ -18,6 +18,10 @@
     .review-user {
       display: flex;
       align-items: center;
+      gap: 16px;
+    }
+    .author {
+      flex: 1;
     }
     .review-description {
       overflow-wrap: anywhere;

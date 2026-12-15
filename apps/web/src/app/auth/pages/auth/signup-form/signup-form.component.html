@@ -1,5 +1,5 @@
 <form [formGroup]="step === 1 ? attributesForm : authForm" (ngSubmit)="step === 1 ? next() : signup()">
-  <h1>{{ (role === 'manager' ? 'auth.createManagerAccount' : 'auth.createAccount') | translate }}</h1>
+  <h1>{{ (accountRole === 'manager' ? 'auth.createManagerAccount' : 'auth.createAccount') | translate }}</h1>
   <p class="intro" aria-live="polite">{{ 'auth.step' | translate: { current: step, total: 2 } }}</p>
 
   @if (step === 1) {

@@ -20,7 +20,13 @@
   @include simpleScrollbar;
 }
 
+.cell {
+  display: flex;
+  align-items: center;
+}
+
 .table {
+  width: 100%;
   th {
     padding: 10px 12px;
     border-bottom: 1px solid $borderGrey;
@@ -38,7 +44,7 @@
   }
   td {
     padding: 12px;
-    border-color: $borderGrey;
+    border-bottom: 1px solid $borderGrey;
     vertical-align: middle;
   }
   tbody tr.cursor-pointer:hover td {

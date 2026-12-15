@@ -10,9 +10,15 @@ import { sendEmail } from '../mailer.js';
 
 const bookingController = {};
 
+// El aviso es secundario: si falla el correo, la reserva ya está guardada y la
+// petición no debe darse por fallida.
 const notify = async (receiver, subjectKey, messageKey, params) => {
-  i18n.setLocale(receiver.lang);
-  await sendEmail(receiver, i18n.__(subjectKey), i18n.__mf(messageKey, params));
+  try {
+    i18n.setLocale(receiver.lang);
+    await sendEmail(receiver, i18n.__(subjectKey), i18n.__mf(messageKey, params));
+  } catch (err) {
+    console.error('No se pudo enviar el aviso de la reserva:', err.message);
+  }
 };
 
 const bookingDates = (booking) => ({
@@ -119,17 +125,18 @@ bookingController.changeBookingStatus = async (req, res) => {
     throw new Unauthorized();
   }
 
+  booking.status = status;
+  await booking.save();
+
   // Se avisa a la otra parte.
   const receiver = await User.findById(isOwner ? booking.user : booking.camping.owner);
-  i18n.setLocale(receiver.lang);
+  i18n.setLocale(receiver?.lang);
   await notify(receiver, 'changeBookingStatusSubject', 'changeBookingStatusMessage', {
     camping: booking.camping.name,
     ...bookingDates(booking),
     status: i18n.__(status),
   });
 
-  booking.status = status;
-  await booking.save();
   res.json(booking);
 };
 

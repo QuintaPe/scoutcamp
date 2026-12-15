@@ -39,6 +39,10 @@
 .data {
   flex: 1;
   min-width: 0;
+  app-skeleton {
+    display: block;
+    margin-bottom: 8px;
+  }
   h2 {
     margin: 4px 0;
     font-size: 18px;

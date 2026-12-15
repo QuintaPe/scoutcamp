@@ -18,7 +18,8 @@
       <mat-icon [style.fontSize.px]="size - 30" class="default-img">person_outline</mat-icon>
     }
     <input
-      type='file'
+      type="file"
+      [attr.aria-label]="preText"
       [disabled]='isDisabled'
       (change)='this.changeValue($event)'
       />

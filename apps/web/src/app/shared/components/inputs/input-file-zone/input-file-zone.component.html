@@ -18,9 +18,9 @@
       />
   </label>
 
-  <div class="row w-100 m-0 mt-4" cdkDropList (cdkDropListDropped)="onDropped($event)">
+  <div class="images" cdkDropList (cdkDropListDropped)="onDropped($event)">
     @for (file of filesToShow; track file) {
-      <div class="col-12 col-sm-6 col-lg-4 col-xl-3" cdkDrag>
+      <div cdkDrag>
         <div class="output-image">
           <div class="pre_text">{{ "common.image" | translate }} {{ getDisplayIndex(file) }}</div>
           <label class="file-upload" [style.height.px]="200" [style.width.%]="100">
@@ -48,11 +48,11 @@
     }
 
     @for (_ of loadingPlaceholders; track _; let i = $index) {
-      <div class="col-12 col-sm-6 col-lg-4 col-xl-3" cdkDrag>
+      <div cdkDrag>
         <div class="output-image">
           <div class="pre_text">{{ "common.image" | translate }} {{ loadingImagesStartIndex + i + 1 }}</div>
           <label class="file-upload" [style.height.px]="200" [style.width.%]="100">
-            <div class="flex-fill h-100">
+            <div class="image-loader">
               <app-skeleton height="100%" [width]="100" />
             </div>
           </label>

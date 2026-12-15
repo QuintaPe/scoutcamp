@@ -4,10 +4,10 @@
       <app-login-form [redirectTo]="redirectTo" />
     }
     @if (isUserSignup) {
-      <app-signup-form role="user" [redirectTo]="redirectTo" />
+      <app-signup-form accountRole="user" [redirectTo]="redirectTo" />
     }
     @if (isManagerSignup) {
-      <app-signup-form role="manager" />
+      <app-signup-form accountRole="manager" />
     }
     @if (isForgotPassword) {
       <app-forgot-password-form />

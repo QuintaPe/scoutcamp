@@ -17,7 +17,7 @@
 <ng-template #reviewsTemplate>
   <app-review-row [reviews]="reviewsPopup" [loading]="loadingPopup" [loadingItems]="2" />
   @if (!loadingPopup && reviewsPopup.length < reviews.total) {
-    <div class="d-flex justify-content-center mt-3">
+    <div class="buttons">
       <app-button color="secondary" [text]="'common.viewMore' | translate" (onClick)="fetchReviews()" />
     </div>
   }

@@ -15,7 +15,7 @@
 </ng-template>
 
 <ng-template #popupRatingTemplate>
-  <div class="mb-1">{{ "campsite.rating" | translate }}</div>
+  <div>{{ "campsite.rating" | translate }}</div>
   <app-input-stars [(value)]="rating" [disabled]="$safeNavigationMigration(actualBooking?.relation?.review)"
     />
   <hr>
@@ -26,7 +26,7 @@
       [isDisabled]="$safeNavigationMigration(actualBooking.relation?.review)"
       />
     @if (!actualBooking.relation?.review) {
-      <div class="buttons mt-3">
+      <div class="buttons">
         <app-button
           [text]="'common.send' | translate"
           [loading]="loading"

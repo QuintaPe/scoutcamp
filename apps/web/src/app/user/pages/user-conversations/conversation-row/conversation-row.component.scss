@@ -17,6 +17,10 @@
 .content {
   flex: 1;
   min-width: 0;
+  app-skeleton {
+    display: block;
+    margin: 6px 0;
+  }
 }
 
 .heading {

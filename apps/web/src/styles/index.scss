@@ -1,16 +1,43 @@
 @use 'tokens';
 @use 'material-theme';
-@use 'normalize';
+@use 'base';
 @use 'fonts';
 @use 'loader';
 @use 'breakpoints' as *;
 @use 'colors' as *;
-@import "bootstrap/dist/css/bootstrap.css";
 
 .buttons {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+  margin-block: 24px;
+  &:first-child {
+    margin-top: 0;
+  }
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Campos de un formulario: tantas columnas como quepan.
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--field-width, 280px), 100%), 1fr));
+  gap: 24px 16px;
+}
+
+// Solo para lectores de pantalla.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.w-100 {
+  width: 100%;
 }
 
 :focus-visible {
@@ -42,18 +69,5 @@
     > * {
       width: 100%;
     }
-  }
-}
-
-// Entrada de los formularios de acceso (animate.enter="enter-state").
-// Sustituye al trigger enterState de @angular/animations, ya obsoleto.
-.enter-state {
-  animation: enter-state 300ms ease;
-}
-
-@keyframes enter-state {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
   }
 }

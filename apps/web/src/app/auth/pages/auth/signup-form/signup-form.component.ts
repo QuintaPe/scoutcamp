@@ -18,7 +18,7 @@ import { EMAIL_PATTERN, PHONE_PATTERN } from '@utils/patterns';
     imports: [ReactiveFormsModule, InputTextComponent, RouterLink, ButtonComponent, TranslatePipe]
 })
 export class SignupFormComponent {
-  @Input({ required: true }) role!: 'user' | 'manager';
+  @Input({ required: true }) accountRole!: 'user' | 'manager';
   @Input() redirectTo = '';
 
   protected step = 1;
@@ -53,7 +53,7 @@ export class SignupFormComponent {
     }
     const { email, password, confirmPassword } = this.authForm.value;
     const lang = this.translate.getCurrentLang() || 'es';
-    const user = new User('', email, password, this.role, lang, this.attributesForm.value as any);
+    const user = new User('', email, password, this.accountRole, lang, this.attributesForm.value as any);
 
     this.loading = true;
     try {
@@ -67,6 +67,6 @@ export class SignupFormComponent {
       }
       return;
     }
-    this.router.navigateByUrl(this.role === 'manager' ? MANAGER_ROUTES.CAMPINGS.url : this.redirectTo || '/');
+    this.router.navigateByUrl(this.accountRole === 'manager' ? MANAGER_ROUTES.CAMPINGS.url : this.redirectTo || '/');
   }
 }

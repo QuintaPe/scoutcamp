@@ -1,6 +1,6 @@
-<input type="text" #mapSearchField class="d-none" />
+<input type="text" #mapSearchField class="search-field" />
 
-<h2 class="fw-b">{{ "campsite.addLocation" | translate }}</h2>
+<h2>{{ "campsite.addLocation" | translate }}</h2>
 @if (mapsAvailable) {
   <google-map
     class="map-container"
@@ -17,7 +17,7 @@
   </google-map>
 }
 
-<div class="fields">
+<div class="form-grid">
   <app-input-text [preText]="'campsite.street' | translate" [control]="formGroup.controls['street']" />
   <app-input-text [preText]="'campsite.number' | translate" [control]="formGroup.controls['streetNumber']" />
   <app-input-text [preText]="'campsite.locality' | translate" [control]="formGroup.controls['locality']" />

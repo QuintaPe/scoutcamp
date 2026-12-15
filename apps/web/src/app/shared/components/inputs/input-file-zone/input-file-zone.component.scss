@@ -3,8 +3,6 @@
 @use '../field' as *;
 
 .input_filezone {
-  margin-bottom: 20px;
-
   .custom-file-upload {
     position: relative;
     display: flex;
@@ -50,9 +48,20 @@
   }
 }
 
+.images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 24px 16px;
+  margin-top: 24px;
+}
+
 .output-image {
   position: relative;
-  margin-bottom: 20px;
+}
+
+.image-loader {
+  flex: 1;
+  height: 100%;
 }
 
 @include image-box;

@@ -26,7 +26,7 @@
 
   @if (mode === 'row') {
     <div>
-      <table class="table mb-0">
+      <table class="table">
         <thead>
           <tr>
             @for (column of columns; track column) {
@@ -40,8 +40,10 @@
                       : 'unfold_more'
                     }}</mat-icon>
                   </button>
-                } @else {
+                } @else if (column.name) {
                   {{ column.name }}
+                } @else {
+                  <span class="visually-hidden">{{ (column.type === 'avatar' ? 'common.image' : 'common.actions') | translate }}</span>
                 }
               </th>
             }
@@ -53,7 +55,7 @@
               <tr (click)="onClickRow.emit(row)" [class.cursor-pointer]="clickableRows">
                 @for (column of columns; track column) {
                   <td [attr.data-label]="column.name">
-                    <div class="d-flex align-items-center">
+                    <div class="cell">
                       @switch (column.type) {
                         @case ('menu') {
                           <app-table-row-menu

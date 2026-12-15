@@ -2,12 +2,16 @@ import { check, validationResult } from 'express-validator';
 
 // Campo obligatorio y no vacío; `type` es el método de express-validator
 // que comprueba el tipo (isString, isInt, isObject, isISO8601...).
-const field = (name, type, { allowEmpty = false } = {}) => {
-  let chain = check(name).exists().withMessage('is_required').bail();
-  if (!allowEmpty) chain = chain.notEmpty().withMessage('is_empty').bail();
-  chain = chain[type]().withMessage('invalid_type');
+const field = (name, type) => {
+  const chain = check(name)
+    .exists().withMessage('is_required').bail()
+    .notEmpty().withMessage('is_empty').bail()[type]().withMessage('invalid_type');
   return type === 'isISO8601' ? chain.toDate() : chain;
 };
+
+// Si falta o está vacío se acepta; si viene, debe ser del tipo indicado.
+const optionalField = (name, type) =>
+  check(name).optional({ values: 'falsy' })[type]().withMessage('invalid_type');
 
 const validate = (req, res, next) => {
   const result = validationResult(req);
@@ -20,11 +24,11 @@ const rules = (...chains) => [...chains, validate];
 const id = field('id', 'isString');
 const dates = [field('entryDate', 'isISO8601'), field('exitDate', 'isISO8601')];
 const table = [
-  field('page', 'isInt', { allowEmpty: true }),
-  field('size', 'isInt', { allowEmpty: true }),
-  field('search', 'isString', { allowEmpty: true }),
-  field('filters', 'isObject', { allowEmpty: true }),
-  field('sort', 'isString', { allowEmpty: true }),
+  optionalField('page', 'isInt'),
+  optionalField('size', 'isInt'),
+  optionalField('search', 'isString'),
+  optionalField('filters', 'isObject'),
+  optionalField('sort', 'isString'),
 ];
 
 export const validateCampingLodgings = rules(id);
