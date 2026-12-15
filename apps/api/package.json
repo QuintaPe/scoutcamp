@@ -1,0 +1,31 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/index.js",
+    "start": "node --env-file=.env src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Alejandro Quintana Pérez",
+  "license": "ISC",
+  "dependencies": {
+    "@google-cloud/storage": "7.19.0",
+    "bcrypt": "6.0.0",
+    "cors": "2.8.6",
+    "express": "5.2.1",
+    "express-validator": "7.3.1",
+    "i18n": "0.15.3",
+    "jsonwebtoken": "9.0.3",
+    "mongoose": "9.2.1",
+    "morgan": "1.10.1",
+    "multer": "2.0.2",
+    "nodemailer": "8.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^10.0.0"
+  }
+}
