@@ -12,7 +12,9 @@ documentController.createDocument = async (req, res) => {
   if (!req.file) {
     throw new HandledError('file_required', 'File required', 422);
   }
-  const { name, description = '', public: isPublic = false } = req.body;
+  const { name, description = '' } = req.body;
+  // Con multipart los campos llegan como texto: "false" no debe contar como true.
+  const isPublic = req.body.public === true || req.body.public === 'true';
   const path = `${isPublic ? 'public/' : ''}${Date.now()}-${req.file.originalname}`;
 
   await bucket.file(path).save(req.file.buffer, { contentType: req.file.mimetype });
