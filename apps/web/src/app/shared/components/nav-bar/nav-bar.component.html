@@ -1,0 +1,70 @@
+<!-- Navbar -->
+<nav class="nav-bar" [ngClass]="{ isRole: isRole }">
+  <div class="left-buttons">
+    <img
+      src="assets/svg/logo-text.svg"
+      alt="ScoutCamp-logo"
+      (click)="router.navigateByUrl('/')"
+    />
+  </div>
+  <div class="right-buttons">
+    <app-language-selector />
+    <span *ngIf="authService.user" class="material-icons-outlined mail-icon"
+    [routerLink]="[authService.user.role, 'conversations']"
+    >
+    mail
+    </span>
+    <div class="d-flex align-items-center" *ngIf="!authService.user">
+      <app-button
+        [text]="'auth.login' | translate"
+        color="secondary"
+        (onClick)="router.navigateByUrl(LOGIN_URL)"
+      />
+      <app-button
+        [text]="'auth.signup' | translate"
+        (onClick)="router.navigateByUrl(SIGNUP_URL)"
+        class="ms-2"
+      />
+    </div>
+    <div class="profile-dropdown" *ngIf="authService.user">
+      <button class="profile-button">
+        <app-avatar
+          [title]="authService.user.attributes.firstname"
+          [size]="50"
+          [src]="authService.user.attributes.avatar?._id"
+        />
+      </button>
+      <div class="dropdown-content">
+        <a
+          *ngIf="authService.user.role === 'manager'"
+          [routerLink]="[authService.user.role, 'campings']"
+        >
+          <span class="material-icons-outlined">forest</span>
+          {{ "user.myCampings" | translate }}
+        </a>
+        <a
+          *ngIf="authService.user.role === 'user'"
+          [routerLink]="[authService.user.role, 'bookings']"
+        >
+          <span class="material-icons-outlined">sticky_note_2</span>
+          {{ "user.myBookings" | translate }}
+        </a>
+        <a
+          *ngIf="authService.user.role === 'user'"
+          [routerLink]="[authService.user.role, 'favorites']"
+        >
+          <span class="material-icons-outlined">favorite_border</span>
+          {{ "campsite.favorites" | translate }}
+        </a>
+        <a [routerLink]="[authService.user.role, 'profile']">
+          <span class="material-icons-outlined">person</span>
+          {{ "user.profile" | translate }}
+        </a>
+        <a [routerLink]="['auth', 'logout']">
+          <mat-icon>logout</mat-icon>
+          {{ "auth.logout" | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
