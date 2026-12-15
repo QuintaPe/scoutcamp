@@ -9,7 +9,7 @@
           <div
             (click)="path.route ? router.navigateByUrl(path.route) : null"
             class="d-flex align-items-center"
-            [ngClass]="{'cursor-pointer': path.route}"
+            [class.cursor-pointer]="path.route"
             >
             <h3 class="panel-title">{{ path.name }}</h3>
             @if (!last) {

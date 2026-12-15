@@ -1,4 +1,4 @@
-import { Directive, HostListener, HostBinding, Output, EventEmitter, Input } from '@angular/core';
+import { Directive, HostListener, HostBinding, Input, output } from '@angular/core';
 
 @Directive({
     selector: '[fileDragDrop]',
@@ -7,11 +7,10 @@ import { Directive, HostListener, HostBinding, Output, EventEmitter, Input } fro
 
 export class FileDragNDropDirective {
   //@Input() private allowed_extensions : Array<string> = ['png', 'jpg', 'bmp'];
-  @Output() private filesChangeEmiter : EventEmitter<File> = new EventEmitter();
+  readonly filesChangeEmiter = output<File>();
   //@Output() private filesInvalidEmiter : EventEmitter<File[]> = new EventEmitter();
   @HostBinding('style') protected style?: string
 
-  constructor() { }
 
   @HostListener('dragover', ['$event']) public onDragOver(evt: any){
     evt.preventDefault();

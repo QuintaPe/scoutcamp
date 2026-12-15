@@ -10,7 +10,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
 @Component({
     selector: 'app-forgot-password-form',
     templateUrl: './forgot-password-form.component.html',
-    styleUrls: ['./forgot-password-form.component.scss'],
+    styleUrl: './forgot-password-form.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule, InputTextComponent, ButtonComponent, TranslatePipe]
 })

@@ -13,7 +13,7 @@ import { AvatarComponent } from '../../../shared/components/Avatar/avatar.compon
 @Component({
     selector: 'app-user-conversation',
     templateUrl: './user-conversation.component.html',
-    styleUrls: ['./user-conversation.component.scss'],
+    styleUrl: './user-conversation.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, InputTextComponent, InputTextAreaComponent, ButtonComponent, SkeletonComponent, AvatarComponent, TranslatePipe]
 })

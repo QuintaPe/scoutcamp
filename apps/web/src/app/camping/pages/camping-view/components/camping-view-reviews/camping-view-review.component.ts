@@ -17,7 +17,7 @@ import { ButtonComponent } from '../../../../../shared/components/button/button.
 @Component({
     selector: 'app-camping-view-review',
     templateUrl: './camping-view-review.component.html',
-    styleUrls: ['./camping-view-review.component.scss'],
+    styleUrl: './camping-view-review.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReviewRowComponent, ButtonComponent, TranslatePipe]
 })

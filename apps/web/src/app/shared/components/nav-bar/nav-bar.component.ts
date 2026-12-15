@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
@@ -14,13 +13,12 @@ import { MatIcon, MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-nav-bar',
     templateUrl: './nav-bar.component.html',
-    styleUrls: ['./nav-bar.component.scss'],
+    styleUrl: './nav-bar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     ButtonComponent,
     AvatarComponent,
     RouterLink,
-    NgClass,
     TranslatePipe,
     LanguageSelectorComponent,
     MatIconModule

@@ -15,7 +15,7 @@ import { InputTextComponent } from '../../../shared/components/inputs/input-text
 @Component({
     selector: 'app-admin-bookings',
     templateUrl: './admin-bookings.component.html',
-    styleUrls: ['./admin-bookings.component.scss'],
+    styleUrl: './admin-bookings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, TableComponent, AvatarComponent, CampingRowComponent, InputTextComponent, TranslatePipe]
 })

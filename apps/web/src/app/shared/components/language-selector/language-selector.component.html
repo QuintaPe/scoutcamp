@@ -2,7 +2,7 @@
   @if (lang) {
     <img [src]="'assets/svg/' + lang + '.svg'" [alt]="lang" (click)="toggleLanguageOptions()">
   }
-  <div class="language-options" [ngClass]="{ 'show': showOptions }">
+  <div class="language-options" [class.show]="showOptions">
     @for (auxLang of filteredLangs; track auxLang; let i = $index) {
       <div class="language-option" (click)="changeLanguage(auxLang)">
         @if (auxLang) {

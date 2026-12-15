@@ -9,6 +9,5 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 export class LoaderComponent {
   @Input() mode: String = 'container';
   
-  constructor() { }
 
 }

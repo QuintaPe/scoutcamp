@@ -15,7 +15,6 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 import { MatIcon } from '@angular/material/icon';
 import { CampingViewGalleyComponent } from './components/camping-view-gallery/camping-view-gallery.component';
 import { CampingViewLocationComponent } from './components/camping-view-location/camping-view-location.component';
-import { NgClass } from '@angular/common';
 import { CampingViewReviewsComponent } from './components/camping-view-reviews/camping-view-review.component';
 import { CampingViewBookingComponent } from './components/camping-view-booking/camping-view-booking.component';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -24,10 +23,10 @@ import { TruncatePipe } from '../../../shared/pipes/truncate.pipe';
 @Component({
     selector: 'app-camping-view',
     templateUrl: './camping-view.component.html',
-    styleUrls: ['./camping-view.component.scss'],
+    styleUrl: './camping-view.component.scss',
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [PanelComponent, LoaderComponent, ButtonComponent, MatIcon, CampingViewGalleyComponent, CampingViewLocationComponent, NgClass, CampingViewReviewsComponent, CampingViewBookingComponent, TranslatePipe, TruncatePipe]
+    imports: [PanelComponent, LoaderComponent, ButtonComponent, MatIcon, CampingViewGalleyComponent, CampingViewLocationComponent, CampingViewReviewsComponent, CampingViewBookingComponent, TranslatePipe, TruncatePipe]
 })
 export class CampingViewComponent implements OnInit {
   @Input() id: string = ''

@@ -1,8 +1,6 @@
 import {
   Component,
   Input,
-  Output,
-  EventEmitter,
   AfterViewInit,
   OnInit,
   Type,
@@ -11,9 +9,10 @@ import {
   signal,
   inject,
   ChangeDetectionStrategy,
-  viewChild
+  viewChild,
+  output
 } from '@angular/core';
-import { NgClass, NgStyle, NgComponentOutlet } from '@angular/common';
+import { NgStyle, NgComponentOutlet } from '@angular/common';
 import { MatPaginator, MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
 import { tap } from 'rxjs';
 import { RowMenuComponent } from './rowMenu/row-menu.component';
@@ -25,7 +24,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 @Component({
     selector: 'app-table',
     templateUrl: './table.component.html',
-    styleUrls: ['./table.component.scss'],
+    styleUrl: './table.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     RowMenuComponent,
@@ -34,7 +33,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     MatPaginatorModule,
     DynamicIoModule,
     TranslatePipe,
-    NgClass,
     NgComponentOutlet,
     NgStyle
 ]
@@ -49,7 +47,9 @@ export class TableComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() externalInputs: any = {};
   @Input() forceFetch: number = 0;
   @Input() showPagination: boolean = true;
-  @Output() onClickRow = new EventEmitter<any>();
+  readonly onClickRow = output<any>();
+  /** Muestra las filas como clicables (cuando el padre escucha onClickRow). */
+  @Input() clickableRows = false;
 
   readonly paginator = viewChild(MatPaginator);
 

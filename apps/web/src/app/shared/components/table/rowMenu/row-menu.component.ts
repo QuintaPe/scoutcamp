@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, inject, ChangeDetectorRef, Output, EventEmitter, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { Component, ElementRef, Input, inject, ChangeDetectorRef, ChangeDetectionStrategy, viewChild, output } from '@angular/core';
 import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
 import { CdkPortal, PortalModule } from '@angular/cdk/portal';
 import { Button } from '../table.interface';
@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-table-row-menu',
     templateUrl: './row-menu.component.html',
-    styleUrls: ['./row-menu.component.scss'],
+    styleUrl: './row-menu.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, PortalModule]
 })
@@ -17,7 +17,7 @@ export class RowMenuComponent {
 
   @Input() buttons?: Button[] = [];
   @Input() row: any = null;
-  @Output() onClick = new EventEmitter<String>();
+  readonly onClick = output<String>();
 
   public readonly menuBtn = viewChild<ElementRef>('menuBtn');
   public readonly contentTemplate = viewChild(CdkPortal);

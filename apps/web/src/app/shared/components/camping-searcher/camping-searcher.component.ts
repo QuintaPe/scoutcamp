@@ -2,11 +2,10 @@ import {
   Component,
   OnInit,
   Input,
-  Output,
-  EventEmitter,
   ViewEncapsulation,
   inject,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  output
 } from '@angular/core';
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
@@ -18,7 +17,7 @@ import { ErrorService } from '@app/core/services/errors.service';
 @Component({
     selector: 'app-camping-searcher',
     templateUrl: 'camping-searcher.component.html',
-    styleUrls: ['camping-searcher.component.scss'],
+    styleUrl: 'camping-searcher.component.scss',
     imports: [
         InputTextComponent,
         InputCitiesComponent,
@@ -36,8 +35,8 @@ export class CampingSearcherComponent implements OnInit {
   @Input() entryDate: string = '';
   @Input() exitDate: string = '';
   @Input() capacity: string = '';
-  @Output() onSearch = new EventEmitter();
-  @Output() onInit = new EventEmitter();
+  readonly onSearch = output();
+  readonly onInit = output<string>();
   location = '';
   loading = false;
   geocoder!: google.maps.Geocoder;

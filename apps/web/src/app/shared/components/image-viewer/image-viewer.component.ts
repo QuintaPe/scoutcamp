@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
   selector: 'app-image-viewer',
   templateUrl: './image-viewer.component.html',
-  styleUrls: ['./image-viewer.component.scss'],
+  styleUrl: './image-viewer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatIconModule],
   host: {

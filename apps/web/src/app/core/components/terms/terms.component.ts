@@ -7,7 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-terms',
     templateUrl: './terms.component.html',
-    styleUrls: ['./terms.component.scss'],
+    styleUrl: './terms.component.scss',
     imports: [PanelComponent, TranslatePipe, TitleCasePipe],
     changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None

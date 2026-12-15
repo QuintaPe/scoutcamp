@@ -54,13 +54,11 @@ campingSchema.statics.createOrUpdate = async function (data, user, session) {
   const Camping = this;
   const { _id, ...otherData } = data;
 
-  const camping = _id
-    ? (await Camping.findById(_id)).set(otherData)
-    : new Camping({ ...otherData, owner: user });
-
-  if (_id && !camping.owner.equals(user)) {
+  const camping = _id ? await Camping.findById(_id) : new Camping({ ...otherData, owner: user });
+  if (_id && !camping?.owner.equals(user)) {
     throw new Unauthorized();
   }
+  if (_id) camping.set(otherData);
   await camping.save({ session });
   return camping;
 };
@@ -241,27 +239,28 @@ campingSchema.statics.getCampings = async function (page, size, user, opts) {
     });
   }
 
+  const limit = +size || 10000;
   filters.push(
     { $unset: ['units', 'bookingInfo'] },
-    { $skip: page * size },
-    { $limit: size },
+    // Página y total de resultados en una sola consulta.
+    {
+      $facet: {
+        items: [{ $skip: +page * limit }, { $limit: limit }],
+        total: [{ $count: 'count' }],
+      },
+    },
   );
 
-  let campings = await Camping.aggregate(filters);
-  
-  if (user) {  
-    const auxFilters = {
-      camping: campings.map(camping => camping._id),
-      user
-    }
-    let relations = await CampingRelation.search(null, auxFilters);
-    relations = arrayToObj(relations.items, 'camping');
-      
-    campings = campings.map(camping => ({
-      ...camping, relation: relations[camping._id] || null,
-    }))
+  const [{ items, total }] = await Camping.aggregate(filters);
+  let campings = items;
+
+  // Favorito y reseña del usuario en cada campamento.
+  if (user) {
+    const relations = await CampingRelation.search(null, { camping: campings.map((c) => c._id), user });
+    const byCamping = arrayToObj(relations.items, 'camping');
+    campings = campings.map((camping) => ({ ...camping, relation: byCamping[camping._id] || null }));
   }
-  return { items: campings, total: campings.length };
+  return { items: campings, total: total[0]?.count ?? 0 };
 };
 
 export default model('Camping', campingSchema);

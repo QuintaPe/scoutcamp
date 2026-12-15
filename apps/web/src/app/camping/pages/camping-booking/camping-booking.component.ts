@@ -22,7 +22,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 @Component({
     selector: 'app-camping-booking',
     templateUrl: './camping-booking.component.html',
-    styleUrls: ['./camping-booking.component.scss'],
+    styleUrl: './camping-booking.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [AvatarComponent, SkeletonComponent, InputTextComponent, ButtonComponent, TranslatePipe]
 })

@@ -12,54 +12,40 @@ import { ErrorService } from '@app/core/services/errors.service';
 export class AuthService {
   public user: User | null = null;
   public loading: boolean = true;
-  timeoutRef: any;
 
   public translate = inject(TranslateService);
   public router = inject(Router);
   public errorService = inject(ErrorService);
 
-  //Registrarse
-  async signup(user: User, confirmPassword: string): Promise<any> {
+  /** Ejecuta una petición y, si falla, muestra el error antes de relanzarlo. */
+  private async withError<T>(request: () => Promise<T>): Promise<T> {
     try {
-      await fetch('POST', 'signup', { ...user, confirmPassword });
-      await this.login(user.email, user.password);
+      return await request();
     } catch (error: any) {
-      this.errorService.setError(error)
+      this.errorService.setError(error);
       throw error;
     }
   }
 
-  //Iniciar Sesión
-  async login( email: string, password: string ): Promise<any> {
-    try {
-      const response = await fetch('POST', 'login', { email, password });
-      localStorage.setItem('token', response.token);
-      localStorage.setItem('lang', response.user.lang);
-      this.user = response.user;
-      this.translate.use(response.user.lang);
-    } catch (error: any) {
-      this.errorService.setError(error)
-      throw error;
-    }
+  async signup(user: User, confirmPassword: string): Promise<void> {
+    await this.withError(() => fetch('POST', 'signup', { ...user, confirmPassword }));
+    await this.login(user.email, user.password);
   }
 
-  //Iniciar Sesión
-  async forgotPassword(email: string): Promise<any> {
-    try {
-      await fetch('POST', 'recovery-password', { email });
-    } catch (error: any) {
-      this.errorService.setError(error)
-      throw error;
-    }
+  async login(email: string, password: string): Promise<void> {
+    const response = await this.withError(() => fetch('POST', 'login', { email, password }));
+    localStorage.setItem('token', response.token);
+    localStorage.setItem('lang', response.user.lang);
+    this.user = response.user;
+    this.translate.use(response.user.lang);
   }
 
-  async recoveryPassword(token: string, newPassword: string, confirmPassword: string): Promise<any> {
-    try {
-      await fetch('POST', `recovery-password/${token}`, { newPassword, confirmPassword });
-    } catch (error: any) {
-      this.errorService.setError(error)
-      throw error;
-    }
+  forgotPassword(email: string): Promise<void> {
+    return this.withError(() => fetch('POST', 'recovery-password', { email }));
+  }
+
+  recoveryPassword(token: string, newPassword: string, confirmPassword: string): Promise<void> {
+    return this.withError(() => fetch('POST', `recovery-password/${token}`, { newPassword, confirmPassword }));
   }
 
   //Cerrar Sesión
@@ -74,11 +60,12 @@ export class AuthService {
   async setLoggedUser() {
     this.loading = true;
     const token = localStorage.getItem('token');
-    const decoded = token ? decodeToken(token) : null;
+    const userId = token ? decodeToken(token)?.user?._id : null;
     try {
-      this.user = decoded ? await fetch('GET', `users/${decoded.user._id}`) : null;
-      this.loading = false;
+      this.user = userId ? await fetch('GET', `users/${userId}`) : null;
     } catch {
+      this.user = null;
+    } finally {
       this.loading = false;
     }
   }

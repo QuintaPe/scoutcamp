@@ -15,7 +15,7 @@ import { InputTextComponent } from '../../../../../shared/components/inputs/inpu
 @Component({
     selector: 'app-camping-management-table',
     templateUrl: './camping-management-table.component.html',
-    styleUrls: ['./camping-management-table.component.scss'],
+    styleUrl: './camping-management-table.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TableComponent, AvatarComponent, InputTextComponent, TranslatePipe]
 })

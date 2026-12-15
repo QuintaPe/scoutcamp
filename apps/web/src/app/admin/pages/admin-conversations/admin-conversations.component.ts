@@ -8,7 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-admin-conversations',
     templateUrl: './admin-conversations.component.html',
-    styleUrls: ['./admin-conversations.component.scss'],
+    styleUrl: './admin-conversations.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, TableComponent, TranslatePipe]
 })

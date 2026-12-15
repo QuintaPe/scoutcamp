@@ -7,7 +7,6 @@ import { Injectable } from "@angular/core";
 export class BookingService {
   private bookingData: any;
 
-  constructor() { }
 
   setBookingData(data: any) {
     this.bookingData = data;

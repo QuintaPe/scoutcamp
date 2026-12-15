@@ -11,7 +11,7 @@ import { getFullName } from '@utils/functions';
 @Component({
     selector: 'app-conversation-row',
     templateUrl: './conversation-row.component.html',
-    styleUrls: ['./conversation-row.component.scss'],
+    styleUrl: './conversation-row.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [SkeletonComponent, AvatarComponent, RouterModule]
 })

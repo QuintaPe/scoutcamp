@@ -12,7 +12,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
 @Component({
     selector: 'app-recovery-password-form',
     templateUrl: './recovery-password-form.component.html',
-    styleUrls: ['./recovery-password-form.component.scss'],
+    styleUrl: './recovery-password-form.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule, InputTextComponent, ButtonComponent, TranslatePipe]
 })

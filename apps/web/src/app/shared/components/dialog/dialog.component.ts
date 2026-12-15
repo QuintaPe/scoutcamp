@@ -9,7 +9,7 @@ import { LoaderComponent } from '../loader/loader.component';
 @Component({
     selector: 'app-dialog',
     templateUrl: 'dialog.component.html',
-    styleUrls: ['dialog.component.scss'],
+    styleUrl: 'dialog.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ButtonComponent, TranslatePipe, LoaderComponent]
 })

@@ -1,19 +1,18 @@
 import { CdkDragDrop, moveItemInArray, CdkDropList, CdkDrag } from '@angular/cdk/drag-drop';
-import { Component, EventEmitter, Input, OnInit, Output, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy, output } from '@angular/core';
 import { DocumentService } from '@core/services/document.service';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import environment from 'src/environments/environment';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
 import { MatIconModule } from '@angular/material/icon';
 import { FileDragNDropDirective } from './file-drag-drop.directive';
-import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-input-file-zone',
     templateUrl: './input-file-zone.component.html',
-    styleUrls: ['./input-file-zone.component.scss'],
+    styleUrl: './input-file-zone.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NgClass, FileDragNDropDirective, CdkDropList, CdkDrag, MatIconModule, SkeletonComponent, TranslatePipe]
+    imports: [FileDragNDropDirective, CdkDropList, CdkDrag, MatIconModule, SkeletonComponent, TranslatePipe]
 })
 
 export class InputFileZoneComponent{
@@ -26,7 +25,7 @@ export class InputFileZoneComponent{
   @Input() isPublic: boolean = false;
   @Input() isMultiple: boolean = false;
   @Input() isLoading: boolean = false;
-  @Output() valueChange = new EventEmitter<any>();
+  readonly valueChange = output<any>();
 
   uploading = 0;
   file: any = null

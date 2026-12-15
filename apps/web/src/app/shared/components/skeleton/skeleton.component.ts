@@ -1,12 +1,10 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-skeleton',
     templateUrl: './skeleton.component.html',
-    styleUrls: ['./skeleton.component.scss'],
+    styleUrl: './skeleton.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NgClass]
 })
 export class SkeletonComponent {
   @Input() class: String = '';
@@ -15,7 +13,6 @@ export class SkeletonComponent {
   @Input() height: String = '15px';
   @Input() variant: String = 'rectangular';
 
-  constructor() { }
 
   getWidth() {
     return typeof this.width === 'number'

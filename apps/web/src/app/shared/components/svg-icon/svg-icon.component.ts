@@ -3,7 +3,7 @@ import { Component, HostBinding, Input, ChangeDetectionStrategy } from '@angular
 @Component({
   selector: 'app-svg-icon',
   templateUrl: './svg-icon.component.html',
-  styleUrls: ['./svg-icon.component.scss'],
+  styleUrl: './svg-icon.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })

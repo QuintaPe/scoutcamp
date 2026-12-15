@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, output } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
@@ -7,7 +7,7 @@ import { SkeletonComponent } from '../../skeleton/skeleton.component';
 @Component({
     selector: 'app-input-cities',
     templateUrl: './input-cities.component.html',
-    styleUrls: ['../inputs.component.scss'],
+    styleUrl: '../inputs.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     SkeletonComponent,
@@ -27,10 +27,9 @@ export class InputCitiesComponent implements OnInit {
   @Input() name: string = '';
   @Input() error: string = '';
   @Input() loading: boolean = false;
-  @Output() valueChange = new EventEmitter<any>();
-  @Output() cityChange = new EventEmitter<any>();
+  readonly valueChange = output<any>();
+  readonly cityChange = output<any>();
 
-  constructor() {}
   ngOnInit(): void {
     const input = document.getElementById("input-cities") as HTMLInputElement;
     const autocomplete = new google.maps.places.Autocomplete(input);

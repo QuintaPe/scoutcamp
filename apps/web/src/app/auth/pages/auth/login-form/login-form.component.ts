@@ -10,7 +10,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
 @Component({
     selector: 'app-login-form',
     templateUrl: './login-form.component.html',
-    styleUrls: ['./login-form.component.scss'],
+    styleUrl: './login-form.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule, InputTextComponent, RouterLink, ButtonComponent, TranslatePipe]
 })

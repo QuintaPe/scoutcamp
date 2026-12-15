@@ -6,7 +6,7 @@
           <div (click)="toggleFavorite($event)">
             <app-svg-icon
               class="favorite-icon"
-              [ngClass]="{liked: $safeNavigationMigration(relation?.favorite), loading: loadingFavorite}"
+              [class]="{liked: $safeNavigationMigration(relation?.favorite), loading: loadingFavorite}"
               [path]="'assets/svg/heart.svg'"
               />
           </div>

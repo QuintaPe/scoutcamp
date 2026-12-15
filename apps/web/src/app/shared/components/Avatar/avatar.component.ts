@@ -1,6 +1,6 @@
 import { Component, Input, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { NgClass, UpperCasePipe } from '@angular/common';
+import { UpperCasePipe } from '@angular/common';
 import { CdkPortal } from '@angular/cdk/portal';
 import environment from 'src/environments/environment';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
@@ -9,10 +9,9 @@ import { TruncatePipe } from '@app/shared/pipes/truncate.pipe';
 @Component({
     selector: 'app-avatar',
     templateUrl: './avatar.component.html',
-    styleUrls: ['./avatar.component.scss'],
+    styleUrl: './avatar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
-    NgClass,
     MatIconModule,
     SkeletonComponent,
     UpperCasePipe,

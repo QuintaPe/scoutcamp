@@ -2,7 +2,7 @@
   @for (tab of tabs; track tab; let i = $index) {
     <li
       class="tab-item"
-      [ngClass]="activatedTab == i ? 'active': ''"
+      [class.active]="activatedTab == i"
       (click)="setTab(i)"
       >
       {{ tab }}

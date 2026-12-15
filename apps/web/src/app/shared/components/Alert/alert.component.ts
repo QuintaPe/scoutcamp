@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
     selector: 'app-alert',
     templateUrl: './alert.component.html',
-    styleUrls: ['./alert.component.scss'],
+    styleUrl: './alert.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule]
 })

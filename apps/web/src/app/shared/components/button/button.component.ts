@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
 import { SkeletonComponent } from '../skeleton/skeleton.component';
@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'app-button',
     templateUrl: './button.component.html',
-    styleUrls: ['./button.component.scss'],
+    styleUrl: './button.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIconModule, SkeletonComponent, FormsModule]
 })
@@ -23,13 +23,12 @@ export class ButtonComponent implements OnInit {
   @Input() iconRight: String = '';
   @Input() style?: Object;
   @Input() number: number | null = null;
-  @Output() onClick = new EventEmitter<number>();
+  readonly onClick = output<number>();
 
   inputNumber: number;
   validTypes: String[] = ['submit', 'reset', 'button'];
   classes?:string;
 
-  constructor() {}
 
   ngOnInit(): void {
     this.inputNumber = this.number !== null ? this.number : 0;

@@ -20,7 +20,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-campings-list',
     templateUrl: './campings-list.component.html',
-    styleUrls: ['./campings-list.component.scss'],
+    styleUrl: './campings-list.component.scss',
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, CampingSearcherComponent, TableComponent, TranslatePipe]

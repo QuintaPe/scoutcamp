@@ -11,7 +11,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-my-campings',
     templateUrl: './my-campings.component.html',
-    styleUrls: ['./my-campings.component.scss'],
+    styleUrl: './my-campings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, ButtonComponent, TableComponent, TranslatePipe]
 })

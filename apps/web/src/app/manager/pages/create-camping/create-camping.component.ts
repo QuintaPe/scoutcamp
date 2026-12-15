@@ -19,7 +19,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 @Component({
     selector: 'app-create-camping',
     templateUrl: './create-camping.component.html',
-    styleUrls: ['./create-camping.component.scss'],
+    styleUrl: './create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, InputTextComponent, InputTextAreaComponent, InputFileZoneComponent, CreateCampingLocationComponent, ReactiveFormsModule, CreateCampingLodgingsComponent, ButtonComponent, TranslatePipe]
 })

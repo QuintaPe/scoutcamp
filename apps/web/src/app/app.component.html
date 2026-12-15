@@ -3,7 +3,7 @@
 <div class="app-container">
   <router-outlet />
   @if (errorService.getError(); as error) {
-    <div class="alert" [ngClass]="['alert-danger']" role="alert">
+    <div class="alert" [class]="['alert-danger']" role="alert">
       <strong>{{ getMessageError(error) }}</strong>
       <mat-icon (click)="errorService.clearError()">X</mat-icon>
     </div>

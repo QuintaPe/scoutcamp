@@ -11,7 +11,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
 @Component({
     selector: 'app-signup-manager',
     templateUrl: './signup-manager.component.html',
-    styleUrls: ['./signup-manager.component.scss'],
+    styleUrl: './signup-manager.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule, FormsModule, InputTextComponent, RouterLink, ButtonComponent, TranslatePipe]
 })

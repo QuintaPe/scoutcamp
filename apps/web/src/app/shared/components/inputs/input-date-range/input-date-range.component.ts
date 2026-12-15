@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ViewEncapsulation, ChangeDetectionStrategy, inject, viewChild } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy, inject, viewChild, output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { ReactiveFormsModule } from '@angular/forms';
@@ -13,7 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
     selector: 'app-input-date-range',
     templateUrl: './input-date-range.component.html',
-    styleUrls: ['./input-date-range.component.scss'],
+    styleUrl: './input-date-range.component.scss',
     imports: [
     TranslatePipe,
     ReactiveFormsModule,
@@ -33,7 +33,7 @@ export class InputDateRangeComponent {
   @Input() isDisabled: boolean = false;
   @Input() loading: boolean = false;
   @Input() value: any = null;
-  @Output() valueChange = new EventEmitter<any>();
+  readonly valueChange = output<any>();
 
   dateRange: FormGroup;
   readonly rangePicker = viewChild(MatDateRangePicker);

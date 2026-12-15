@@ -9,7 +9,7 @@ import { CampingConversationsComponent } from '../camping-conversations/camping-
 @Component({
     selector: 'app-camping-management',
     templateUrl: './camping-management.component.html',
-    styleUrls: ['./camping-management.component.scss'],
+    styleUrl: './camping-management.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, TabsComponent, CampingManagementTableComponent, CampingConversationsComponent]
 })

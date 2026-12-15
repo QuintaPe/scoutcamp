@@ -7,7 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
     selector: 'app-edit-account',
     templateUrl: './edit-account.component.html',
-    styleUrls: ['./edit-account.component.scss'],
+    styleUrl: './edit-account.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [PanelComponent, ProfileComponent, TranslatePipe]
 })
