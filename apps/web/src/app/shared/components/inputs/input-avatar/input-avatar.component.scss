@@ -13,7 +13,7 @@ label {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background-color: $primary-30;
+  background: linear-gradient($primary-30, $primary-30) $surface; // opaco, aunque el tono sea translúcido
   color: $primary;
   cursor: pointer;
   &:focus-within {

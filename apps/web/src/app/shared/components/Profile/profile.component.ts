@@ -38,6 +38,11 @@ export class ProfileComponent {
   protected authService = inject(AuthService);
   private errorService = inject(ErrorService);
 
+  /** Un administrador también edita aquí a otras personas. */
+  get isOwn(): boolean {
+    return this.authService.user._id === this.user._id;
+  }
+
   async ngOnInit(): Promise<void> {
     this.getLangs();
     this.translate.onLangChange.subscribe(() => this.getLangs());
@@ -54,7 +59,7 @@ export class ProfileComponent {
       this.loading = true;
       this.userService.putUser(this.user)
         .then((response) => {
-          if (this.authService.user._id === this.user._id) {
+          if (this.isOwn) {
             this.authService.user = response.user;
             this.translate.use(this.user.lang);
           }

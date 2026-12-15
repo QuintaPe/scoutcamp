@@ -1,5 +1,10 @@
 {
   "user": {
+    "personalData": "Données personnelles",
+    "personalDataHint": "Les campings les voient quand vous réservez ou leur écrivez.",
+    "preferences": "Préférences",
+    "preferencesHint": "La langue du site et des e-mails que nous vous envoyons.",
+    "saveChanges": "Enregistrer",
     "noBookings": "Vous n'avez pas encore de réservation.",
     "deleteQuestion": "Voulez-vous vraiment supprimer cet utilisateur ?",
     "firstname": "Prénom",

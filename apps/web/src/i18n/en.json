@@ -1,5 +1,10 @@
 {
   "user": {
+    "personalData": "Personal details",
+    "personalDataHint": "Campsites see these when you book or write to them.",
+    "preferences": "Preferences",
+    "preferencesHint": "The language of the site and of the emails we send you.",
+    "saveChanges": "Save changes",
     "noBookings": "You haven't made any bookings yet.",
     "deleteQuestion": "Are you sure you want to delete this user?",
     "firstname": "First Name",

@@ -1,5 +1,10 @@
 {
   "user": {
+    "personalData": "Datos personales",
+    "personalDataHint": "Los verán los campamentos cuando hagas una reserva o les escribas.",
+    "preferences": "Preferencias",
+    "preferencesHint": "El idioma de la web y de los correos que te enviamos.",
+    "saveChanges": "Guardar cambios",
     "noBookings": "Todavía no has hecho ninguna reserva.",
     "deleteQuestion": "¿Está seguro de que desea eliminar este usuario?",
     "firstname": "Nombre",
