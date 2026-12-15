@@ -105,7 +105,7 @@ bookingController.deleteCampingBooking = async (req, res, next) => {
       throw new Unauthorized();
     }
 
-    await Booking.findByIdAndRemove(booking);
+    await Booking.findByIdAndDelete(booking);
     res.status(200).json({ deleted: booking });
   } catch (error) {
     next(error);

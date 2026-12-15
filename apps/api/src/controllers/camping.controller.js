@@ -4,6 +4,7 @@ import CampingUnit from '../models/campingUnit.js';
 import CampingLodging from '../models/campingLodging.js';
 import CampingRelation from '../models/campingRelation.js';
 import { NotFound } from '../errors/NotFound.js';
+import { Unauthorized } from '../errors/Unauthorized.js';
 
 const campingController = {};
 
@@ -107,10 +108,14 @@ campingController.createCamping = async (req, res, next) => {
 // Delete a Camping
 campingController.deleteCamping = async (req, res, next) => {
   try {
-    const camping = await Camping.findByIdAndDelete(req.params.id).lean();
+    const camping = await Camping.findById(req.params.id).lean();
     if (!camping) {
       return res.status(404).json({ message: 'Camping not found' });
     }
+    if (req.user.role !== 'admin' && !camping.owner?.equals(req.user._id)) {
+      throw new Unauthorized();
+    }
+    await Camping.findByIdAndDelete(camping._id);
 
     await Promise.all([
       CampingUnit.deleteMany({
