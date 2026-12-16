@@ -1,6 +1,6 @@
 import { Component, ElementRef, Input, OnInit, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CampingService } from '@app/camping/services/camping.service';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
@@ -10,13 +10,15 @@ import { CampingViewLocationComponent } from './components/camping-view-location
 import { CampingViewReviewsComponent } from './components/camping-view-reviews/camping-view-review.component';
 import { CampingViewBookingComponent } from './components/camping-view-booking/camping-view-booking.component';
 import { hoursOf } from '@app/core/camping-facts';
+import { BreadcrumbComponent } from '@shared/components/breadcrumb/breadcrumb.component';
+import { TrailService } from '@app/core/services/trail.service';
 
 @Component({
     selector: 'app-camping-view',
     templateUrl: './camping-view.component.html',
     styleUrl: './camping-view.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [SkeletonComponent, ButtonComponent, MatIcon, CampingViewGalleyComponent, CampingViewLocationComponent, CampingViewReviewsComponent, CampingViewBookingComponent, TranslatePipe, TruncatePipe]
+    imports: [BreadcrumbComponent, SkeletonComponent, ButtonComponent, MatIcon, CampingViewGalleyComponent, CampingViewLocationComponent, CampingViewReviewsComponent, CampingViewBookingComponent, TranslatePipe, TruncatePipe]
 })
 export class CampingViewComponent implements OnInit {
   @Input() id = '';
@@ -32,6 +34,8 @@ export class CampingViewComponent implements OnInit {
 
   private readonly booking = viewChild('booking', { read: ElementRef });
   private campingService = inject(CampingService);
+  private trail = inject(TrailService);
+  private translate = inject(TranslateService);
 
   ngOnInit() {
     this.load();
@@ -41,6 +45,12 @@ export class CampingViewComponent implements OnInit {
     this.loading = true;
     try {
       this.camping = await this.campingService.getCamping(this.id);
+      // El gestor llega desde su campamento, que se llama igual.
+      const isFromManagement = this.trail.steps().some(({ url }) => url.startsWith(`/manager/campings/${this.id}`));
+      this.trail.setName(
+        `/campings/${this.id}`,
+        isFromManagement ? this.translate.instant('management.publicPage') : this.camping.name,
+      );
     } catch {
       this.camping = null;
     }

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MANAGER_ROUTES } from '@app/core/routes';
+import { TrailService } from '@app/core/services/trail.service';
 import { CampingService } from '@app/camping/services/camping.service';
 import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -24,23 +25,16 @@ export class CampingManagementComponent implements OnInit {
 
   private campingService = inject(CampingService);
   private router = inject(Router);
+  private trail = inject(TrailService);
   protected name = '';
 
   protected tabs: Tab[] = [
     { id: 'bookings', icon: 'event', name: 'campsite.bookings' },
     { id: 'messages', icon: 'chat_bubble_outline', name: 'internalMail.messages' },
   ];
-  protected breadcrumb: any[];
 
   get showMessages(): boolean {
     return this.tab === 'messages';
-  }
-
-  private setBreadcrumb() {
-    this.breadcrumb = [
-      { name: this.translate.instant('campsite.campsites'), route: MANAGER_ROUTES.CAMPINGS.url },
-      { name: this.name },
-    ];
   }
 
   setCount(id: string, count: number) {
@@ -52,14 +46,11 @@ export class CampingManagementComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.setBreadcrumb();
-    this.translate.onLangChange.subscribe(() => this.setBreadcrumb());
     this.campingService.getCamping(this.id).then(({ name }) => {
       this.name = name;
-      this.setBreadcrumb();
+      this.trail.setName('/' + MANAGER_ROUTES.setViewCamping(this.id), name);
     }, () => {
       this.name = this.translate.instant('campsite.campsite');
-      this.setBreadcrumb();
     });
   }
 }

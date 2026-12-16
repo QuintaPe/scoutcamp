@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { MANAGER_ROUTES } from '@app/core/routes';
+import { TrailService } from '@app/core/services/trail.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ErrorService } from '@app/core/services/errors.service';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
@@ -41,6 +42,7 @@ export class UserConversationComponent implements OnChanges {
   private conversationService = inject(ConversationService);
   private errorService = inject(ErrorService);
   private authService = inject(AuthService);
+  private trail = inject(TrailService);
 
   // También al pasar de una conversación a otra, que reutiliza la vista.
   ngOnChanges() {
@@ -60,6 +62,7 @@ export class UserConversationComponent implements OnChanges {
       this.conversation = conversation;
       this.messages = messages.reverse(); // la API los da del más reciente al más antiguo
       this.subject = conversation.subject ?? '';
+      this.nameTrail();
     } catch {
       if (id !== this.id) return;
       this.failed = true;
@@ -122,24 +125,17 @@ export class UserConversationComponent implements OnChanges {
     return label.charAt(0).toUpperCase() + label.slice(1);
   }
 
-  /** Ruta hasta aquí, como en el resto de vistas; el último elemento es el título. */
-  get breadcrumb(): any[] {
-    if (this.camping) {
-      const own = this.conversation?.participants.find((item: any) => item.id?._id === this.camping)?.id;
-      return [
-        { name: this.translate.instant('campsite.campsites'), route: MANAGER_ROUTES.CAMPINGS.url },
-        {
-          name: own?.name ?? this.translate.instant('campsite.campsite'),
-          route: MANAGER_ROUTES.setViewCamping(this.camping),
-          queryParams: { tab: 'messages' },
-        },
-        { name: this.conversation ? this.receiverName : '' },
-      ];
+  /** Pone nombre en la ruta de navegación a la conversación y, si es de un campamento, a este. */
+  private nameTrail() {
+    if (!this.camping) {
+      this.trail.setName(`/${this.authService.user.role}/conversations/${this.id}`, this.receiverName);
+      return;
     }
-    return [
-      { name: this.translate.instant('internalMail.internalMail'), route: `${this.authService.user.role}/conversations` },
-      { name: this.conversation ? this.receiverName : '' },
-    ];
+    this.trail.setName('/' + MANAGER_ROUTES.setCampingConversation(this.camping, this.id), this.receiverName);
+    const own = this.conversation.participants.find((item: any) => item.id?._id === this.camping)?.id;
+    if (own) {
+      this.trail.setName('/' + MANAGER_ROUTES.setViewCamping(this.camping), own.name);
+    }
   }
 
   /** La otra parte; undefined si es la administración. */

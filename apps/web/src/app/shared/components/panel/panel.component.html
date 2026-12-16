@@ -1,20 +1,9 @@
 <div class="panel">
-  @if (breadcrumb?.length) {
-    <nav class="panel-breadcrumb" [attr.aria-label]="'common.breadcrumb' | translate">
-      @for (path of breadcrumb.slice(0, -1); track $index) {
-        @if (path.route) {
-          <a [routerLink]="'/' + path.route" [queryParams]="path.queryParams">{{ path.name }}</a>
-        } @else {
-          <span>{{ path.name }}</span>
-        }
-        <mat-icon aria-hidden="true">chevron_right</mat-icon>
-      }
-    </nav>
-  }
-  @if (title || breadcrumb?.length) {
+  <app-breadcrumb />
+  @if (title !== '') {
     <div class="panel-head">
-      <h1 class="panel-title">@if (title || breadcrumb.at(-1).name; as text) {
-        {{ text }}
+      <h1 class="panel-title">@if (title) {
+        {{ title }}
       } @else {
         <app-skeleton width="260px" height="1.1em" />
       }</h1>

@@ -1,5 +1,7 @@
 {
   "management": {
+    "publicPage": "Página pública",
+    "conversation": "Conversación",
     "read": "Leídos",
     "you": "Tú",
     "toAnswer": "Por responder",
@@ -391,6 +393,7 @@
     "chooseMonth": "Elegir mes y año"
   },
   "common": {
+    "home": "Inicio",
     "explore": "Explora",
     "account": "Tu cuenta",
     "addCampsite": "Añade tu campamento",

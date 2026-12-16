@@ -22,22 +22,6 @@
   font-weight: 700;
 }
 
-.panel-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 4px;
-  color: $textColorLight;
-  font-size: 14px;
-  a:hover {
-    color: $primary;
-  }
-  mat-icon {
-    font-size: 18px;
-  }
-}
-
 @media (max-width: $breakpoint-sm) {
   .panel {
     margin: 20px auto;

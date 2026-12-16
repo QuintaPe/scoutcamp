@@ -1,17 +1,15 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
     selector: 'app-panel',
     templateUrl: './panel.component.html',
     styleUrl: './panel.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule, SkeletonComponent, RouterLink, TranslatePipe]
+    imports: [BreadcrumbComponent, SkeletonComponent]
 })
 export class PanelComponent {
-  @Input() title: string = '';
-  @Input() breadcrumb: any = null;
+  /** Vacío, sin cabecera; null, cabecera a la espera del título. */
+  @Input() title: string | null = '';
 }

@@ -1,10 +1,10 @@
 import { inject, Input, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { Camping } from '@models/camping';
 import { MANAGER_ROUTES } from '@app/core/routes';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { TrailService } from '@app/core/services/trail.service';
 import { CampingService } from '@app/camping/services/camping.service';
 import { AbstractControl, FormGroup, FormBuilder, Validators, FormArray, ReactiveFormsModule } from '@angular/forms';
 import { ErrorService } from '@app/core/services/errors.service';
@@ -40,11 +40,10 @@ export class CreateCampingComponent implements OnInit {
   protected page = 0;
   protected loading = false;
   protected failed = false;
-  protected breadcrumb: any = [];
   protected haveChanges = false;
 
   private campingService = inject(CampingService);
-  private router = inject(Router);
+  private trail = inject(TrailService);
   private viewport = inject(ViewportScroller);
   protected translate = inject(TranslateService);
   protected errorService = inject(ErrorService);
@@ -56,16 +55,7 @@ export class CreateCampingComponent implements OnInit {
   thirdPageForm: FormArray;
   fourthPageForm: FormGroup;
 
-  private updateBreadcrumb() {
-    this.breadcrumb = [
-      { name: this.translate.instant('campsite.campsites'), route: MANAGER_ROUTES.CAMPINGS.url },
-      { name: this.translate.instant(this.id ? 'campsite.updateCampsite' : 'campsite.createCampsite') },
-    ];
-  }
-
   ngOnInit(): void {
-    this.updateBreadcrumb();
-    this.translate.onLangChange.subscribe(() => this.updateBreadcrumb());
     this.load();
   }
 
@@ -84,6 +74,7 @@ export class CreateCampingComponent implements OnInit {
         return;
       }
       this.owner = camping.owner;
+      this.trail.setName('/' + MANAGER_ROUTES.setViewCamping(this.id), camping.name);
     }
     this.setForms(camping);
   }
@@ -196,7 +187,7 @@ export class CreateCampingComponent implements OnInit {
             await this.campingService.postCamping(camping);
           }
           this.haveChanges = false;
-          this.router.navigateByUrl(MANAGER_ROUTES.CAMPINGS.url);
+          this.trail.back();
         } catch (error: any) {
           this.loading = false;
           this.errorService.setError(error);

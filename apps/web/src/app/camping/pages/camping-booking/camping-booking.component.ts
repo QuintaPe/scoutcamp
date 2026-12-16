@@ -9,6 +9,8 @@ import { BookingSelection, BookingService } from '@app/camping/services/booking.
 import { CampingService } from '@app/camping/services/camping.service';
 import { CAMPINGS_ROUTES, USER_ROUTES } from '@app/core/routes';
 import { ErrorService } from '@app/core/services/errors.service';
+import { BreadcrumbComponent } from '@shared/components/breadcrumb/breadcrumb.component';
+import { TrailService } from '@app/core/services/trail.service';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { DialogService } from '@shared/components/dialog/dialog.service';
 import { InputTextComponent } from '@shared/components/inputs/input-text/input-text.component';
@@ -23,7 +25,7 @@ import environment from 'src/environments/environment';
     templateUrl: './camping-booking.component.html',
     styleUrl: './camping-booking.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ReactiveFormsModule, RouterLink, SkeletonComponent, InputTextComponent, ButtonComponent, PriceSummaryComponent, TranslatePipe]
+    imports: [BreadcrumbComponent, ReactiveFormsModule, RouterLink, SkeletonComponent, InputTextComponent, ButtonComponent, PriceSummaryComponent, TranslatePipe]
 })
 export class CampingBookingComponent implements OnInit {
   @Input() id = '';
@@ -51,11 +53,12 @@ export class CampingBookingComponent implements OnInit {
   private dialogService = inject(DialogService);
   private errorService = inject(ErrorService);
   private router = inject(Router);
+  private trail = inject(TrailService);
 
   ngOnInit() {
     this.selection = this.bookingService.getBookingData(this.id);
     if (!this.selection) {
-      this.router.navigateByUrl(CAMPINGS_ROUTES.setCamping(this.id));
+      this.router.navigateByUrl(CAMPINGS_ROUTES.setCamping(this.id), { replaceUrl: true });
       return;
     }
     const { email, attributes } = this.authService.user;
@@ -87,6 +90,7 @@ export class CampingBookingComponent implements OnInit {
         this.campingService.getAvailableLodgings(this.id, entryDate, exitDate, {}),
       ]);
       this.camping = camping;
+      this.trail.setName(`/campings/${this.id}`, camping.name);
       this.lodgings = items.filter((lodging: Lodging) => lodgings[lodging._id]);
       // Pueden haberse reservado desde que se eligieron.
       this.available = this.lodgings.length === Object.keys(lodgings).length

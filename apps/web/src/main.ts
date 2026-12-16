@@ -8,6 +8,7 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { AppComponent } from './app/app.component';
 import { APP_ROUTES } from './app/app.routes';
 import { RolePreloading, skipSamePage } from './app/core/navigation-transitions';
+import { TrailService } from './app/core/services/trail.service';
 import { reloadIfStale } from './app/core/stale-version';
 import { AuthService } from './app/auth/services/auth.service';
 
@@ -16,6 +17,8 @@ bootstrapApplication(AppComponent, {
     // Desde Angular 21 la detección de cambios por defecto no usa zone.js.
     // La app actualiza el estado tras las peticiones a la API (fetch), así que la necesita.
     provideZoneChangeDetection(),
+    // Apunta el recorrido desde la primera página.
+    provideAppInitializer(() => { inject(TrailService); }),
     // Si hay sesión guardada, carga el usuario antes de pintar la app.
     provideAppInitializer(() => {
       const auth = inject(AuthService);

@@ -1,4 +1,4 @@
-<app-panel [breadcrumb]="breadcrumb">
+<app-panel [title]="name || null">
   <div panelAction class="actions">
     <app-button color="secondary" icon="visibility" [text]="'management.viewPage' | translate" (onClick)="go('/campings/' + id)" />
     <app-button color="secondary" icon="edit" [text]="'common.edit' | translate" (onClick)="go('/manager/campings/' + id + '/edit')" />
