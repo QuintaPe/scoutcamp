@@ -1,5 +1,5 @@
 @if (loading) {
-  <div class="conversation-row" aria-hidden="true">
+  <div class="conversation-row" [class.compact]="compact" aria-hidden="true">
     <app-skeleton width="45px" height="45px" />
     <div class="content">
       <app-skeleton width="50%" />
@@ -7,7 +7,7 @@
     </div>
   </div>
 } @else {
-  <a class="conversation-row" [class.unread]="unread" [routerLink]="['/', authService.user.role, 'conversations', _id]">
+  <a class="conversation-row" [class.compact]="compact" [class.unread]="unread" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLink]="['/', authService.user.role, 'conversations', _id]">
     <app-avatar [title]="receiverName" [size]="45" [src]="receiverAvatar" />
     <div class="content">
       <div class="heading">

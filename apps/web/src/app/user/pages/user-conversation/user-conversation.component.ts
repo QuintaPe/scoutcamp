@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, Input, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { Component, ElementRef, OnChanges, Input, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -7,6 +7,7 @@ import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ErrorService } from '@app/core/services/errors.service';
+import { ConversationRowComponent } from '../user-conversations/conversation-row/conversation-row.component';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { InputTextComponent } from '@shared/components/inputs/input-text/input-text.component';
@@ -18,11 +19,13 @@ import { formatDate, formatDay, getFullName } from '@utils/functions';
     templateUrl: './user-conversation.component.html',
     styleUrl: './user-conversation.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, DatePipe, RouterLink, MatIconModule, AvatarComponent, InputTextComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
+    imports: [FormsModule, DatePipe, RouterLink, MatIconModule, AvatarComponent, ConversationRowComponent, InputTextComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
 })
-export class UserConversationComponent implements OnInit {
+export class UserConversationComponent implements OnChanges {
   @Input() id = '';
 
+  /** Las demás conversaciones, para la lista lateral. */
+  protected conversations: any[] | null = null;
   protected conversation: any = null;
   /** Del más antiguo al más reciente. */
   protected messages: any[] = [];
@@ -39,23 +42,59 @@ export class UserConversationComponent implements OnInit {
   private errorService = inject(ErrorService);
   private authService = inject(AuthService);
 
-  ngOnInit() {
+  // También al pasar de una conversación a otra, que reutiliza la vista.
+  ngOnChanges() {
+    this.message = '';
     this.load();
   }
 
   async load() {
+    const { id } = this;
     this.loading = true;
     this.failed = false;
+    this.conversation = null;
+    this.messages = [];
     try {
-      const { messages, conversation } = await this.conversationService.getConversation(this.id);
+      const { messages, conversation } = await this.conversationService.getConversation(id);
+      if (id !== this.id) return; // ya se ha abierto otra
       this.conversation = conversation;
       this.messages = messages.reverse(); // la API los da del más reciente al más antiguo
       this.subject = conversation.subject ?? '';
     } catch {
+      if (id !== this.id) return;
       this.failed = true;
     }
     this.loading = false;
     this.scrollToEnd();
+    this.loadConversations();
+  }
+
+  /** Va después de abrir la conversación, para que ya conste como leída. */
+  private async loadConversations() {
+    if (!this.conversation) {
+      this.conversations ??= [];
+      return;
+    }
+    const { participant } = this;
+    const type = this.conversation.participants.find((item: any) => item.id?._id === participant)?.type ?? 'User';
+    try {
+      const { items } = await this.conversationService.getConversations(type, participant, 'opened', {
+        page: 0, size: 50, filters: {}, sort: '-lastMessage',
+      });
+      this.conversations = items;
+    } catch {
+      this.conversations ??= []; // la lista es un atajo: el chat funciona sin ella
+    }
+  }
+
+  /** Id con el que participa quien mira; null en la administración. */
+  get participant(): string | null {
+    return this.conversation?.participant ?? null;
+  }
+
+  senderAvatar(message: any): string {
+    const avatar = message.sender?.attributes?.avatar;
+    return avatar?._id ?? avatar ?? '';
   }
 
   isOwn(message: any): boolean {
@@ -72,6 +111,7 @@ export class UserConversationComponent implements OnInit {
       this.message = '';
       this.conversation.status = 'opened';
       this.scrollToEnd();
+      this.loadConversations();
     } catch (error: any) {
       this.errorService.setError(error);
     }
@@ -97,13 +137,14 @@ export class UserConversationComponent implements OnInit {
     return this.startsDay(index) || this.messages[index - 1].sender?._id !== this.messages[index].sender?._id;
   }
 
-  /** «hoy», «ayer» o la fecha. */
+  /** «Hoy», «Ayer» o la fecha. */
   formatDayLabel(date: string): string {
     const lang = this.translate.getCurrentLang() ?? 'es';
     const days = Math.round((new Date(date).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000);
-    return days >= -1
+    const label = days >= -1
       ? new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(days, 'day')
       : formatDay(date, lang);
+    return label.charAt(0).toUpperCase() + label.slice(1);
   }
 
   get conversationsUrl(): string {

@@ -3,17 +3,40 @@
 @use 'breakpoints' as *;
 @use 'mixins' as *;
 
-// Ocupa el alto disponible: solo se desplazan los mensajes.
-.chat {
+// Ocupa toda la zona: conversaciones a la izquierda y la abierta a la derecha.
+.mail {
   display: flex;
-  flex-direction: column;
-  width: min(960px, 100% - 48px);
-  height: calc(100dvh - var(--header-height) - 48px);
+  height: calc(100dvh - var(--header-height));
   min-height: 380px;
-  margin: 24px auto;
-  overflow: hidden;
-  border: 1px solid $borderGrey;
-  border-radius: $borderRadius;
+}
+
+aside {
+  display: flex;
+  flex: 0 0 330px;
+  flex-direction: column;
+  border-right: 1px solid $borderGrey;
+}
+
+h2 {
+  margin: 0;
+  padding: 22px 24px 14px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.list {
+  flex: 1;
+  padding: 0 12px 12px;
+  overflow-y: auto;
+  @include simpleScrollbar;
+}
+
+.chat {
+  --side: max(24px, (100% - 860px) / 2);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
   background-color: $surface;
 }
 
@@ -21,19 +44,15 @@ header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 20px 12px 12px;
+  padding: 14px var(--side);
   border-bottom: 1px solid $borderGrey;
 }
 
 .back {
-  display: flex;
+  display: none;
   padding: 10px;
   border-radius: 50%;
   color: $svgColor;
-  &:hover {
-    background-color: $primary-15;
-    color: $primary;
-  }
 }
 
 .who {
@@ -57,99 +76,95 @@ h1 {
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
-  a:hover {
-    color: $primary;
-  }
 }
 
 .messages {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-height: 0;
-  padding: 20px 24px;
+  padding: 16px var(--side) 24px;
   overflow-y: auto;
-  background-color: var(--color-bg);
   @include simpleScrollbar;
   &:focus-visible {
     outline-offset: -3px;
   }
-  // Con pocos mensajes, quedan junto al campo de escribir.
-  > :first-child {
-    margin-top: auto;
-  }
 }
 
 .day {
-  align-self: center;
-  margin: 18px 0 6px;
-  padding: 3px 12px;
-  border-radius: 99px;
-  background-color: $primary-15;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 0;
   color: $textColorLight;
   font-size: 13px;
   font-weight: 600;
-  &::first-letter {
-    text-transform: uppercase;
+  &::before,
+  &::after {
+    flex: 1;
+    height: 1px;
+    background-color: $borderGrey;
+    content: '';
   }
 }
 
-// La hora va al final de la última línea y baja si no cabe.
-.bubble {
+.line {
   display: flex;
-  flex-wrap: wrap;
   flex-shrink: 0;
-  align-items: flex-end;
-  align-self: flex-start;
-  justify-content: flex-end;
-  gap: 0 12px;
-  max-width: min(75%, 60ch);
-  padding: 8px 14px;
-  border: 1px solid $borderGrey;
-  border-radius: 18px;
-  background-color: $surface;
+  gap: 12px;
+  max-width: min(80%, 66ch);
   &.first {
-    margin-top: 10px;
-    border-top-left-radius: 4px;
-  }
-  strong {
-    color: $primary;
-    font-size: 14px;
-  }
-  .text {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  p {
-    margin: 0;
-    overflow-wrap: anywhere;
-    white-space: pre-line;
-  }
-  time {
-    color: $textColorLight;
-    font-size: 12px;
+    margin-top: 16px;
   }
   &.own {
     align-self: flex-end;
-    border-color: transparent;
-    background-color: $primary;
-    color: $onPrimary;
-    time {
-      color: inherit;
-      opacity: 0.85;
+    .text {
+      align-items: flex-end;
     }
-    &.first {
-      border-radius: 18px 4px 18px 18px;
+    .bubble {
+      background-color: $primary;
+      color: $onPrimary;
     }
   }
+}
+
+.face {
+  flex: 0 0 36px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.by {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  time {
+    color: $textColorLight;
+    font-size: 13px;
+  }
+}
+
+.bubble {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background-color: $surfaceMuted;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
 form {
   display: grid;
   gap: 12px;
-  padding: 14px 16px;
-  border-top: 1px solid $borderGrey;
+  padding: 0 var(--side) 20px;
 }
 
 .composer {
@@ -221,25 +236,34 @@ form {
   }
 }
 
-// En el móvil ocupa toda la pantalla entre la cabecera y la barra inferior.
-@media (max-width: $breakpoint-md - 0.02px) {
-  .chat {
-    width: 100%;
-    height: calc(100dvh - var(--header-height) - 65px - env(safe-area-inset-bottom));
-    margin: 0;
-    border: none;
-    border-radius: 0;
+// Sin sitio para las dos columnas, la flecha lleva a la lista.
+@media (max-width: 1099.98px) {
+  aside {
+    display: none;
+  }
+  .back {
+    display: flex;
   }
   header {
-    padding: 8px 12px 8px 4px;
+    padding: 8px 12px 8px 8px;
+  }
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
+  .mail {
+    height: calc(100dvh - var(--header-height) - 65px - env(safe-area-inset-bottom));
+  }
+  .chat {
+    --side: 12px;
   }
   .messages {
-    padding: 12px;
+    padding-top: 4px;
   }
-  .bubble {
-    max-width: 85%;
+  .line {
+    gap: 8px;
+    max-width: 90%;
   }
   form {
-    padding: 10px 12px;
+    padding-bottom: 10px;
   }
 }

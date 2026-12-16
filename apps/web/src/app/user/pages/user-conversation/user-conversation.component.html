@@ -1,4 +1,28 @@
-<div class="chat">
+<div class="mail">
+<aside [attr.aria-label]="'internalMail.internalMail' | translate">
+  <h2><a [routerLink]="conversationsUrl">{{ 'internalMail.internalMail' | translate }}</a></h2>
+  <div class="list">
+    @if (conversations) {
+      @for (item of conversations; track item._id) {
+        <app-conversation-row
+          [compact]="true"
+          [_id]="item._id"
+          [participants]="item.participants"
+          [modelId]="participant"
+          [subject]="item.subject"
+          [lastMessage]="item.lastMessage"
+          [lastMessageSeen]="item.lastMessageSeen"
+        />
+      }
+    } @else {
+      @for (i of [1, 2, 3]; track i) {
+        <app-conversation-row [compact]="true" [loading]="true" />
+      }
+    }
+  </div>
+</aside>
+
+<section class="chat">
   <header>
     <a class="back" [routerLink]="conversationsUrl" [attr.aria-label]="'common.back' | translate">
       <mat-icon aria-hidden="true">arrow_back</mat-icon>
@@ -31,22 +55,33 @@
   } @else {
     <div #log class="messages" role="log" tabindex="0" [attr.aria-label]="'internalMail.messages' | translate">
       @if (loading) {
-        <div class="bubble first"><app-skeleton width="220px" /></div>
-        <div class="bubble first own"><app-skeleton width="160px" /></div>
-        <div class="bubble first"><app-skeleton width="260px" /></div>
+        <div class="line first"><app-skeleton width="220px" height="40px" /></div>
+        <div class="line first own"><app-skeleton width="160px" height="40px" /></div>
+        <div class="line first"><app-skeleton width="260px" height="40px" /></div>
       } @else {
         @for (item of messages; track item._id; let i = $index) {
           @if (startsDay(i)) {
             <p class="day">{{ formatDayLabel(item.createdAt) }}</p>
           }
-          <div class="bubble" [class.own]="isOwn(item)" [class.first]="startsGroup(i)">
+          <div class="line" [class.own]="isOwn(item)" [class.first]="startsGroup(i)">
+            @if (!isOwn(item)) {
+              <div class="face">
+                @if (startsGroup(i)) {
+                  <app-avatar [size]="36" [title]="getFullName(item.sender?.attributes)" [src]="senderAvatar(item)" />
+                }
+              </div>
+            }
             <div class="text">
-              @if (!isOwn(item) && startsGroup(i)) {
-                <strong>{{ getFullName(item.sender?.attributes) }}</strong>
+              @if (startsGroup(i)) {
+                <div class="by">
+                  @if (!isOwn(item)) {
+                    <strong>{{ getFullName(item.sender?.attributes) }}</strong>
+                  }
+                  <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'HH:mm' }}</time>
+                </div>
               }
-              <p>{{ item.message }}</p>
+              <p class="bubble" [title]="item.createdAt | date: 'dd/MM/yyyy HH:mm'">{{ item.message }}</p>
             </div>
-            <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'HH:mm' }}</time>
           </div>
         } @empty {
           <div class="state">
@@ -80,4 +115,5 @@
       </div>
     </form>
   }
+</section>
 </div>
