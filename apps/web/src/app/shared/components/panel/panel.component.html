@@ -3,7 +3,7 @@
     <nav class="panel-breadcrumb" [attr.aria-label]="'common.breadcrumb' | translate">
       @for (path of breadcrumb.slice(0, -1); track $index) {
         @if (path.route) {
-          <a [routerLink]="'/' + path.route">{{ path.name }}</a>
+          <a [routerLink]="'/' + path.route" [queryParams]="path.queryParams">{{ path.name }}</a>
         } @else {
           <span>{{ path.name }}</span>
         }

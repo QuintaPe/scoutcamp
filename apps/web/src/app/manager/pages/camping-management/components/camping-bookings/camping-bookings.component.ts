@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, output, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -27,6 +27,7 @@ const PAST_STEP = 10;
 })
 export class CampingBookingsComponent implements OnInit {
   @Input() id = '';
+  readonly pendingChange = output<number>();
 
   /** null mientras se cargan. */
   protected groups: { title: string; bookings: any[]; shown: number }[] | null = null;
@@ -54,9 +55,11 @@ export class CampingBookingsComponent implements OnInit {
         ['pending', 'accepted'].includes(status) && daysBetweenDates(new Date(), exitDate) <= 0 ? status : 'past'
       );
       const of = (group: string) => items.filter((booking: any) => groupOf(booking) === group);
+      const pending = of('pending').reverse();
+      this.pendingChange.emit(pending.length);
       this.groups = [
         // La más cercana, primero.
-        { title: 'management.toAnswer', bookings: of('pending').reverse(), shown: Infinity },
+        { title: 'management.toAnswer', bookings: pending, shown: Infinity },
         { title: 'management.upcoming', bookings: of('accepted').reverse(), shown: Infinity },
         { title: 'management.past', bookings: of('past'), shown: PAST_STEP },
       ].filter(({ bookings }) => bookings.length);
@@ -90,7 +93,7 @@ export class CampingBookingsComponent implements OnInit {
   async openChat(booking: any) {
     const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('User', booking.user._id, this.id));
     if (conversation) {
-      this.router.navigateByUrl(MANAGER_ROUTES.setConversation(conversation._id));
+      this.router.navigateByUrl(MANAGER_ROUTES.setCampingConversation(this.id, conversation._id));
     }
   }
 }

@@ -17,7 +17,10 @@ export const MANAGER_ROUTES = {
   CONVERSATIONS: { path: 'conversations', url: 'manager/conversations'},
   CONVERSATION: { path: 'conversations/:id', url: 'manager/conversations/:id'},
 
+  CAMPING_CONVERSATION: { path: 'campings/:camping/conversations/:id', url: 'manager/campings/:camping/conversations/:id'},
+
   setViewCamping: (id: string) => `manager/campings/${id}`,
+  setCampingConversation: (camping: string, id: string) => `manager/campings/${camping}/conversations/${id}`,
   setEditCamping: (id: string) => `manager/campings/${id}/edit`,
   setConversation: (id: string) => `manager/conversations/${id}`,
 }

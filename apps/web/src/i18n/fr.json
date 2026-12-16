@@ -1,5 +1,7 @@
 {
   "management": {
+    "read": "Lus",
+    "you": "Vous",
     "toAnswer": "À traiter",
     "upcoming": "À venir",
     "past": "Passées",

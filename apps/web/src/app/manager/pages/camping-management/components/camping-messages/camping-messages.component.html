@@ -1,0 +1,33 @@
+@if (failed) {
+  <div class="state" role="alert">
+    <mat-icon aria-hidden="true">cloud_off</mat-icon>
+    <p>{{ 'common.loadError' | translate }}</p>
+    <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="load()" />
+  </div>
+} @else if (!groups) {
+  @for (i of [1, 2, 3]; track i) {
+    <app-conversation-row [loading]="true" />
+  }
+} @else {
+  @for (group of groups; track group.title) {
+    <section class="appear">
+      <h2>{{ group.title | translate }} <span [class.waiting]="group.title === 'internalMail.unread'">{{ group.conversations.length }}</span></h2>
+      @for (item of group.conversations.slice(0, group.shown); track item._id) {
+        <app-conversation-row
+          [_id]="item._id"
+          [participants]="item.participants"
+          [subject]="item.subject"
+          [lastMessage]="item.lastMessage"
+          [lastMessageSeen]="item.lastMessageSeen"
+          [modelId]="id"
+          [camping]="id"
+        />
+      }
+      @if (group.conversations.length > group.shown) {
+        <app-button class="more" color="secondary" [text]="'common.viewMore' | translate" (onClick)="showMore(group)" />
+      }
+    </section>
+  } @empty {
+    <app-empty-state kind="campingConversations" />
+  }
+}

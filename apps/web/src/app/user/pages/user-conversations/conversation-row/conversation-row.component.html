@@ -11,17 +11,17 @@
     </div>
   </div>
 } @else {
-  <a class="conversation-row" [class.unread]="unread" [routerLink]="['/', authService.user.role, 'conversations', _id]">
+  <a class="conversation-row" [class.unread]="unread" [routerLink]="link">
     <app-avatar [title]="receiverName" [size]="45" [src]="receiverAvatar" />
     <div class="content">
       <div class="heading">
         <span class="name">{{ receiverName }}</span>
         @if (lastMessage) {
-          <time [attr.datetime]="lastMessage.createdAt">{{ lastMessage.createdAt | date: 'dd/MM/yyyy' }}</time>
+          <time [attr.datetime]="lastMessage.createdAt">{{ sentAt }}</time>
         }
       </div>
       <div class="subject">{{ subject }}</div>
-      <div class="message">{{ lastMessage?.message }}</div>
+      <div class="message">@if (isOwn) {{{ 'management.you' | translate }}: }{{ lastMessage?.message }}</div>
     </div>
     @if (unread) {
       <span class="dot" role="img" [attr.aria-label]="'internalMail.unread' | translate"></span>

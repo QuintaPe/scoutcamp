@@ -1,13 +1,17 @@
-<div class="tabs">
-  @for (tab of tabs; track tab; let i = $index) {
-    <button
-      type="button"
-      class="tab-item"
-      [class.active]="activatedTab === i"
-      [attr.aria-current]="activatedTab === i"
-      (click)="setTab(i)"
-      >
-      {{ tab }}
-    </button>
+<nav [attr.aria-label]="label">
+  @for (tab of tabs; track tab.id; let first = $first) {
+    <a
+      [class.active]="tab.id === active"
+      [attr.aria-current]="tab.id === active ? 'page' : null"
+      [routerLink]="[]"
+      [queryParams]="{ tab: first ? null : tab.id }"
+      [replaceUrl]="true"
+    >
+      <mat-icon aria-hidden="true">{{ tab.icon }}</mat-icon>
+      {{ tab.name | translate }}
+      @if (tab.count) {
+        <span class="count">{{ tab.count }}</span>
+      }
+    </a>
   }
-</div>
+</nav>

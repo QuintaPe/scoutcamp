@@ -1,5 +1,7 @@
 {
   "management": {
+    "read": "Leídos",
+    "you": "Tú",
     "toAnswer": "Por responder",
     "upcoming": "Próximas",
     "past": "Anteriores",

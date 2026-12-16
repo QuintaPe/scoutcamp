@@ -1,30 +1,59 @@
 @use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
 
-.tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-  overflow-x: auto;
-  border-bottom: 1px solid $borderGrey;
+nav {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  margin-bottom: 24px;
+  padding: 4px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
 }
 
-.tab-item {
-  padding: 10px 14px;
-  border: none;
-  border-bottom: 3px solid transparent;
-  background: none;
+a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: $borderRadiusLight;
   color: $textColorLight;
   font-weight: 600;
   white-space: nowrap;
-  cursor: pointer;
-  &:hover {
-    color: $textColor;
+  transition: background-color 0.15s, color 0.15s;
+  mat-icon {
+    font-size: 20px;
   }
-  &:focus-visible {
-    outline-offset: -3px;
+  &:hover {
+    color: $primary;
+    text-decoration: none;
   }
   &.active {
-    border-bottom-color: $primary;
-    color: $primary;
+    background-color: $primary;
+    color: $onPrimary;
+  }
+}
+
+.count {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: $breakpoint-sm) {
+  nav {
+    display: flex;
+  }
+  a {
+    flex: 1;
+    padding: 0 10px;
   }
 }

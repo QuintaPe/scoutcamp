@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
+import { MANAGER_ROUTES } from '@app/core/routes';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ErrorService } from '@app/core/services/errors.service';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
@@ -22,6 +23,8 @@ import { formatDate, formatDay, getFullName } from '@utils/functions';
 })
 export class UserConversationComponent implements OnChanges {
   @Input() id = '';
+  /** Campamento desde el que se ha abierto, si lo gestiona quien mira. */
+  @Input() camping?: string;
 
   protected conversation: any = null;
   /** Del más antiguo al más reciente. */
@@ -121,6 +124,18 @@ export class UserConversationComponent implements OnChanges {
 
   /** Ruta hasta aquí, como en el resto de vistas; el último elemento es el título. */
   get breadcrumb(): any[] {
+    if (this.camping) {
+      const own = this.conversation?.participants.find((item: any) => item.id?._id === this.camping)?.id;
+      return [
+        { name: this.translate.instant('campsite.campsites'), route: MANAGER_ROUTES.CAMPINGS.url },
+        {
+          name: own?.name ?? this.translate.instant('campsite.campsite'),
+          route: MANAGER_ROUTES.setViewCamping(this.camping),
+          queryParams: { tab: 'messages' },
+        },
+        { name: this.conversation ? this.receiverName : '' },
+      ];
+    }
     return [
       { name: this.translate.instant('internalMail.internalMail'), route: `${this.authService.user.role}/conversations` },
       { name: this.conversation ? this.receiverName : '' },

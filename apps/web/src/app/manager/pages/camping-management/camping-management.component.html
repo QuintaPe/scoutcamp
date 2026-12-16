@@ -3,11 +3,8 @@
     <app-button color="secondary" icon="visibility" [text]="'management.viewPage' | translate" (onClick)="go('/campings/' + id)" />
     <app-button color="secondary" icon="edit" [text]="'common.edit' | translate" (onClick)="go('/manager/campings/' + id + '/edit')" />
   </div>
-  <app-tabs [tabs]="tabs" (onTabChange)="setActiveTab($event)"/>
-  @if (actualTab === 0) {
-    <app-camping-bookings [id]="id" />
-  }
-  @if (actualTab === 1) {
-    <app-camping-conversations [id]="id" />
-  }
+  <app-tabs [tabs]="tabs" [active]="showMessages ? 'messages' : 'bookings'" [label]="name" />
+  <!-- Las dos siguen montadas: así cada pestaña sabe cuánto tiene pendiente y cambiar es inmediato. -->
+  <div [hidden]="showMessages"><app-camping-bookings [id]="id" (pendingChange)="setCount('bookings', $event)" /></div>
+  <div [hidden]="!showMessages"><app-camping-messages [id]="id" (unreadChange)="setCount('messages', $event)" /></div>
 </app-panel>
