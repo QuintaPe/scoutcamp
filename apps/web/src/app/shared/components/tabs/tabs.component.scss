@@ -1,23 +1,59 @@
 @use 'colors' as *;
 @use 'variables' as *;
-@use 'mixins' as *;
+@use 'breakpoints' as *;
 
+nav {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  margin-bottom: 24px;
+  padding: 4px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
+}
 
-.tabs {
+a {
   display: flex;
-  justify-content: flex-end;
-  border-bottom: 1px solid $primary;
-  .tab-item {
-    margin-left: 10px;
-    padding: 10px;
-    border-radius: $borderRadiusLight $borderRadiusLight 0 0;
-    border: 1px solid $primary-icon;
-    border-bottom: none;
-    color: $textColorLight;
-    cursor: pointer;
-    &.active {
-      background-color: $primary !important;
-      color: white !important;
-    }
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: $borderRadiusLight;
+  color: $textColorLight;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+  mat-icon {
+    font-size: 20px;
+  }
+  &:hover {
+    color: $primary;
+    text-decoration: none;
+  }
+  &.active {
+    background-color: $primary;
+    color: $onPrimary;
+  }
+}
+
+.count {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: $breakpoint-sm) {
+  nav {
+    display: flex;
+  }
+  a {
+    flex: 1;
+    padding: 0 10px;
   }
 }

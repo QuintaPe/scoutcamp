@@ -1,48 +1,33 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy, output } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
 import { SkeletonComponent } from '../skeleton/skeleton.component';
-import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-button',
     templateUrl: './button.component.html',
     styleUrl: './button.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule, SkeletonComponent, FormsModule]
+    imports: [MatIconModule, SkeletonComponent]
 })
-export class ButtonComponent implements OnInit {
-  @Input() text: String = '';
-  @Input() color: String = 'primary';
-  @Input() type: String = 'button';
-  @Input() disabled: Boolean = false;
-  @Input() loading: Boolean = false;
-  @Input() size: String  = '';
-  @Input() class: String = '';
-  @Input() icon: String = '';
-  @Input() iconRight: String = '';
-  @Input() style?: Object;
-  @Input() number: number | null = null;
-  readonly onClick = output<number>();
+export class ButtonComponent {
+  @Input() text = '';
+  @Input() color: 'primary' | 'secondary' | 'success' | 'danger' = 'primary';
+  @Input() type: 'submit' | 'reset' | 'button' = 'button';
+  @Input() disabled = false;
+  @Input() loading = false;
+  @Input() class = '';
+  @Input() icon = '';
+  @Input() iconRight = '';
+  readonly onClick = output<void>();
 
-  inputNumber: number;
-  validTypes: String[] = ['submit', 'reset', 'button'];
-  classes?:string;
-
-
-  ngOnInit(): void {
-    this.inputNumber = this.number !== null ? this.number : 0;
-    this.classes = `button-app btn btn-${this.color} ${this.size ? `btn-${this.size}` : ''}
-      ${this.class} ${this.icon ? 'btn-icon' : ''} ${this.iconRight ? 'btn-icon-right' : ''}`;
-  }
-
-  handleInputFocus(event: FocusEvent) {
-    event.stopPropagation();
+  get classes(): string {
+    return `button-app button-${this.color} ${this.loading ? 'loading' : ''} ${this.class}`;
   }
 
   emitEvent() {
     if (!this.loading && !this.disabled) {
-      this.onClick.emit(this.inputNumber);
+      this.onClick.emit();
     }
   }
 }

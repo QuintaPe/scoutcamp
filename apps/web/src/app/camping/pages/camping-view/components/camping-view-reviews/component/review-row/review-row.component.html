@@ -1,14 +1,14 @@
-<div class="reviews">
+<div class="reviews" [class.clamp]="clamp">
   @for (review of reviewsArray; track $index) {
     <div class="review">
       <div class="review-user">
         <app-avatar
-          [title]="$safeNavigationMigration(review?.user?.attributes?.firstname) + ' ' + $safeNavigationMigration(review?.user?.attributes?.lastname)"
+          [title]="review.loading ? '' : review.user.attributes.firstname + ' ' + review.user.attributes.lastname"
           [size]="40"
           [src]="$safeNavigationMigration(review?.user?.attributes?.avatar?._id)"
           [loading]="$safeNavigationMigration(review?.loading)"
           />
-        <div class="d-flex flex-column ms-3">
+        <div class="author">
           @if (!review?.loading) {
             <div>
               {{ review?.user?.attributes?.firstname + " " + review?.user?.attributes?.lastname }}

@@ -1,13 +1,18 @@
-import { Component, inject, TemplateRef, OnInit, ChangeDetectionStrategy, viewChild } from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { Component, inject, Input, OnChanges, SimpleChanges, TemplateRef, OnInit, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { User } from '@app/core/models/user';
 import { ADMIN_ROUTES } from '@app/core/routes';
+import { userMedia } from '@app/camping/components/media-cells';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
+import { AuthService } from '@app/auth/services/auth.service';
+import { ListToolbarComponent } from '@shared/components/list-toolbar/list-toolbar.component';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { formatDate, getFullName } from '@utils/functions';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
 import { TableComponent } from '../../../shared/components/table/table.component';
 import { ProfileComponent } from '../../../shared/components/Profile/profile.component';
@@ -17,19 +22,30 @@ import { ProfileComponent } from '../../../shared/components/Profile/profile.com
     templateUrl: './admin-users.component.html',
     styleUrl: './admin-users.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [PanelComponent, TableComponent, ProfileComponent, TranslatePipe]
+    imports: [ListToolbarComponent, PanelComponent, TableComponent, ProfileComponent, TranslatePipe]
 })
 
-export class AdminUsersComponent implements OnInit {
-  tableFlagRefresh = 0;
+export class AdminUsersComponent implements OnInit, OnChanges {
+  /** Búsqueda y filtro, de la dirección. */
+  @Input() q?: string;
+  @Input() filter?: string;
+  refresh = 0;
   editUser!: User;
   columns: any;
 
+  protected readonly options = [
+    { value: '', name: 'list.all' },
+    { value: 'user', name: 'list.users' },
+    { value: 'manager', name: 'list.managers' },
+    { value: 'admin', name: 'list.admins' },
+  ];
+
+  private authService = inject(AuthService);
   private userService = inject(UserService);
   private conversationService = inject(ConversationService);
   private translate = inject(TranslateService);
   private dialogService = inject(DialogService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
   public dialogRef: MatDialogRef<PopupComponent>;
   private router = inject(Router);
 
@@ -38,27 +54,29 @@ export class AdminUsersComponent implements OnInit {
   setColumns = () => {
     this.columns = [
       {
-        field: 'attributes',
-        type: 'avatar',
-        width: '44',
-        fieldName: (row: any) => row.attributes.firstname,
-        preRender: (v: any) => v.avatar?._id,
-      },
-      {
-        field: 'attributes',
-        name: 'Nombre',
-        type: 'html',
-        preRender: (v: any, row: any) => `
-          <div>${v.firstname} ${v.lastname}</div>
-          <div class='fs-sm fc-secondary'>${row.email}</div>
-        `,
+        type: 'media',
+        name: this.translate.instant('common.name'),
+        media: (user: User) => userMedia(user, user.email),
       },
       {
         field: 'role',
+        type: 'badge',
         name: this.translate.instant('user.role'),
-        type: 'html',
-        width: '100',
-        preRender: (v: string) => this.translate.instant(`user.roles.${v}`),
+        sortable: true,
+        badge: ({ role }: User) => ({
+          text: this.translate.instant(`user.roles.${role}`),
+          tone: ({ manager: 'success', admin: 'info' } as Record<string, string>)[role] ?? '',
+        }),
+      },
+      {
+        name: this.translate.instant('user.phone'),
+        preRender: (_: unknown, { attributes }: User) => attributes?.phone || '—',
+      },
+      {
+        field: 'createdAt',
+        name: this.translate.instant('list.since'),
+        sortable: true,
+        preRender: (date: string) => (date ? formatDate(date) : '—'),
       },
       {
         field: 'id',
@@ -68,12 +86,13 @@ export class AdminUsersComponent implements OnInit {
           {
             icon: 'edit',
             text: this.translate.instant('common.edit'),
-            onClick: (id: string, row: any) => this.openEditPopup(row),
+            onClick: (_id: string, row: any) => this.openEditPopup(row),
           },
           {
             icon: 'delete_outline',
             text: this.translate.instant('common.delete'),
-            onClick: (id: string) => this.handleDeleteUser(id),
+            onClick: (id: string, row: User) => this.handleDeleteUser(id, row),
+            hidden: (row: User) => row._id === this.authService.user?._id,
           },
           {
             icon: 'chat_bubble_outline',
@@ -91,53 +110,44 @@ export class AdminUsersComponent implements OnInit {
     this.translate.onLangChange.subscribe(() => this.setColumns());
   }
 
-  handleDeleteUser = async (id: string) => {
-    const confirmed = await this.dialogService.open(
-      'confirmDanger', 'Estas seguro?'
-    );
-    if (confirmed) {
-      const ref = this.dialogService.openLoading();
-      try {
-        await this.userService.deleteUser(id);
-        ref.close();
-        this.tableFlagRefresh += 1;
-      } catch (err) {
-        ref.close();
-        await this.dialogService.open('danger', 'Error');
-      }
+  ngOnChanges(changes: SimpleChanges): void {
+    // La primera carga la hace la propia tabla.
+    if (Object.values(changes).some((change) => !change.firstChange)) {
+      this.refresh += 1;
+    }
+  }
+
+  handleDeleteUser = async (id: string, user: User) => {
+    const confirmed = await this.dialogService.open('deleteUser', { name: getFullName(user.attributes).trim() || user.email });
+    if (confirmed && await this.dialogService.withLoading(() => this.userService.deleteUser(id))) {
+      this.refresh += 1;
     }
   };
 
-  getUsers = (page: any, size: any, search: any, filters: any, sort: any) => {
-    return this.userService.getUsers({ page, size, search, filters, sort });
+  getUsers = (page: number, size: number, _search: string, _filters: unknown, sort: string) => {
+    return this.userService.getUsers({
+      page, size, search: this.q, filters: this.filter ? { role: this.filter } : {}, sort: sort || '-createdAt',
+    });
   };
 
   openEditPopup(user: User) {
     this.editUser = user;
-    this.dialogRef = this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('campsite.addLodging'),
-        template: this.editUserTemplate(),
-      },
-      width: '80vw',
-    });
+    this.dialogRef = this.popupService.open(
+      this.translate.instant('user.modifyProfile'),
+      this.editUserTemplate(),
+      { width: '860px', form: true },
+    );
   }
 
   onUserEdited() {
     this.dialogRef.close();
-    this.tableFlagRefresh += 1;
+    this.refresh += 1;
   }
 
   openChat = async (id: string) => {
-    const ref = this.dialogService.openLoading();
-
-    try {
-      const conversation = await this.conversationService.createConversation('User', id);
+    const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('User', id));
+    if (conversation) {
       this.router.navigateByUrl(ADMIN_ROUTES.setConversation(conversation._id));
-    } catch (err) {
-      await this.dialogService.open('danger', 'Error');
     }
-
-    ref.close();
   }
 }

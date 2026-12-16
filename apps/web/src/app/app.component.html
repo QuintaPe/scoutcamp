@@ -1,11 +1,18 @@
-<app-nav-bar />
+<app-nav-bar [wide]="!showFooter" />
 
-<div class="app-container">
+<main class="app-container">
   <router-outlet />
   @if (errorService.getError(); as error) {
-    <div class="alert" [class]="['alert-danger']" role="alert">
-      <strong>{{ getMessageError(error) }}</strong>
-      <mat-icon (click)="errorService.clearError()">X</mat-icon>
+    <div class="toast-error" role="alert">
+      <mat-icon aria-hidden="true">error_outline</mat-icon>
+      <span>{{ getMessageError(error) }}</span>
+      <button type="button" [attr.aria-label]="'common.close' | translate" (click)="errorService.clearError()">
+        <mat-icon>close</mat-icon>
+      </button>
     </div>
   }
-</div>
+</main>
+
+@if (showFooter) {
+  <app-footer />
+}

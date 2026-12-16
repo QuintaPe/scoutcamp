@@ -1,0 +1,96 @@
+@use 'colors' as *;
+@use 'variables' as *;
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 14px 16px;
+  border: 1px solid $borderStrong;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
+  color: $textColor;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  field-sizing: content; // crece con lo que se escribe
+  &::placeholder {
+    color: $textColorLight;
+  }
+  &:focus {
+    border-color: $primary;
+    outline: none;
+    box-shadow: 0 0 0 1px $primary;
+  }
+}
+
+textarea.invalid {
+  border-color: $danger;
+}
+
+.tips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -8px;
+  button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 4px 14px 4px 10px;
+    border: 1px solid $borderGrey;
+    border-radius: 99px;
+    background-color: $surface;
+    color: $primary;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    &:hover {
+      border-color: $primary;
+      background-color: $primary-15;
+    }
+    mat-icon {
+      font-size: 16px;
+    }
+  }
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
+}
+
+fieldset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  legend {
+    margin-bottom: 6px;
+    padding: 0;
+    font-weight: 600;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid $borderStrong;
+    border-radius: $borderRadiusLight;
+    background-color: $surface;
+    color: $textColor;
+    font: inherit;
+    &:focus {
+      border-color: $primary;
+      outline: none;
+      box-shadow: 0 0 0 1px $primary;
+    }
+  }
+  &.invalid input {
+    border-color: $danger;
+  }
+}

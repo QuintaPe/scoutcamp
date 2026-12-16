@@ -1,0 +1,77 @@
+@if (image && !imageFailed) {
+  <img class="photo" [src]="image" alt="" (error)="imageFailed = true" />
+}
+
+<div class="heading">
+  @if (showUser) {
+    <app-avatar
+      [size]="44"
+      [title]="getFullName(booking.user?.attributes)"
+      [src]="booking.user?.attributes?.avatar?._id ?? ''"
+    />
+  }
+  <div class="names">
+    @if (showUser) {
+      <strong>{{ getFullName(booking.user?.attributes) }}</strong>
+    }
+    @if (booking.camping?.name) {
+      <a [class.main]="!showUser" [routerLink]="['/campings', booking.camping._id]" mat-dialog-close>{{ booking.camping.name }}</a>
+      <span class="muted">{{ booking.camping.location?.locality }}</span>
+    }
+  </div>
+  <app-booking-status [status]="booking.status" />
+</div>
+
+<dl class="stay">
+  <div>
+    <dt>{{ 'campsite.entryDate' | translate }}</dt>
+    <dd>{{ formatDay(booking.entryDate) }}</dd>
+    @if (hoursOf(booking.camping?.checkInTime); as hours) {
+      <dd class="muted">{{ hours.from }} – {{ hours.to }}</dd>
+    }
+  </div>
+  <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+  <div>
+    <dt>{{ 'campsite.exitDate' | translate }}</dt>
+    <dd>{{ formatDay(booking.exitDate) }}</dd>
+    @if (hoursOf(booking.camping?.checkOutTime); as hours) {
+      <dd class="muted">{{ hours.from }} – {{ hours.to }}</dd>
+    }
+  </div>
+</dl>
+
+<dl class="lines">
+  @if (units) {
+    <div>
+      <dt>{{ 'campsite.lodgings' | translate }}</dt>
+      <dd>{{ units }}</dd>
+    </div>
+  }
+  <div class="total">
+    <dt>{{ 'common.total' | translate }} · {{ nights }} {{ (nights === 1 ? 'campsite.night' : 'campsite.nights') | translate }}</dt>
+    <dd>{{ price }}</dd>
+  </div>
+</dl>
+
+@if (!showUser && booking.status === 'accepted' && contactOf(booking.camping?.contactInformation); as contact) {
+  <h3>{{ 'details.contact.title' | translate }}</h3>
+  <ul>
+    @if (contact.phone) {
+      <li><mat-icon aria-hidden="true">phone</mat-icon><a [href]="'tel:' + contact.phone">{{ contact.phone }}</a></li>
+    }
+    @if (contact.email) {
+      <li><mat-icon aria-hidden="true">mail_outline</mat-icon><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></li>
+    }
+  </ul>
+}
+
+<h3>{{ 'campsite.leaderData' | translate }}</h3>
+<ul>
+  <li><mat-icon aria-hidden="true">person_outline</mat-icon>{{ getFullName(booking.manager) }}</li>
+  @if (booking.manager?.email; as email) {
+    <li><mat-icon aria-hidden="true">mail_outline</mat-icon><a [href]="'mailto:' + email">{{ email }}</a></li>
+  }
+  @if (booking.manager?.phone; as phone) {
+    <li><mat-icon aria-hidden="true">phone</mat-icon><a [href]="'tel:' + phone">{{ phone }}</a></li>
+  }
+</ul>

@@ -1,24 +1,14 @@
 <div class="panel">
-  <div class="panel-container  {{ class }} {{ fullHeight ? 'full' : '' }}">
-    @if (title) {
-      <h3 class="panel-title">{{ title }}</h3>
-    }
-    @if (breadcrumb) {
-      <div class="panel-breadcrumb">
-        @for (path of breadcrumb; track path; let last = $last) {
-          <div
-            (click)="path.route ? router.navigateByUrl(path.route) : null"
-            class="d-flex align-items-center"
-            [class.cursor-pointer]="path.route"
-            >
-            <h3 class="panel-title">{{ path.name }}</h3>
-            @if (!last) {
-              <mat-icon class="mx-1">keyboard_arrow_right</mat-icon>
-            }
-          </div>
-        }
-      </div>
-    }
-    <ng-content />
-  </div>
+  <app-breadcrumb />
+  @if (title !== '') {
+    <div class="panel-head">
+      <h1 class="panel-title">@if (title) {
+        {{ title }}
+      } @else {
+        <app-skeleton width="260px" height="1.1em" />
+      }</h1>
+      <ng-content select="[panelAction]" />
+    </div>
+  }
+  <ng-content />
 </div>

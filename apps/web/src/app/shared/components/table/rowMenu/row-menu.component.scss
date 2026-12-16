@@ -1,26 +1,15 @@
 @use 'colors' as *;
-@use 'variables' as *;
-@use 'breakpoints' as *;
 
-.row-menu {
-  background-color: white;
-  box-shadow: 0px 3px 6px #00000029;
-  border-radius: 5px;
-  min-width: 100px;
-  min-height: auto;
-  overflow: hidden;
-  .row-menu-item {
-    display: flex;
-    align-items: center;
-    padding: 5px 10px;
-    cursor: pointer;
-    &:hover {
-      background-color: $primary-15;
-    }
-    .material-icons-outlined {
-      margin-right: 8px;
-      color: $textColor;
-      font-weight: 100;
-    }
+.menu-trigger {
+  display: flex;
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: $svgColor;
+  cursor: pointer;
+  &:hover {
+    background-color: $primary-15;
+    color: $textColor;
   }
 }

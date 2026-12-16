@@ -1,0 +1,79 @@
+@use 'colors' as *;
+@use 'breakpoints' as *;
+
+footer {
+  padding-top: 84px;
+  // Hilera de pinos sobre el borde superior. La ondulación baja hasta el suelo
+  // del degradado en los extremos: así no se ven juntas con el zoom del navegador.
+  background:
+    url('/assets/svg/pines.svg') repeat-x center top,
+    linear-gradient($bg 72px, var(--color-primary-deep) 72px);
+  color: $onPrimary;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px 64px;
+  width: var(--content-width);
+  margin: 0 auto;
+  padding: 40px 0 24px;
+}
+
+.brand {
+  p {
+    max-width: 34ch;
+    margin: 12px 0 0;
+    opacity: 0.85;
+  }
+}
+
+nav {
+  display: flex;
+  gap: 32px 72px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+a {
+  display: inline-block;
+  padding: 6px 0;
+  opacity: 0.85;
+  &:hover {
+    opacity: 1;
+  }
+  &:focus-visible {
+    outline-color: currentColor;
+    opacity: 1;
+  }
+}
+
+.capitalize::first-letter {
+  text-transform: uppercase;
+}
+
+.copyright {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  font-size: 14px;
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 28px;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+  }
+}

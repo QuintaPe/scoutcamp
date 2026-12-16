@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy, in
 import { DocumentService } from '@core/services/document.service';
 import environment from 'src/environments/environment';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 @Component({
@@ -9,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
     templateUrl: './input-avatar.component.html',
     styleUrl: './input-avatar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule]
+    imports: [MatIconModule, TranslatePipe]
 })
 
 export class InputAvatarComponent implements OnChanges {
@@ -18,13 +19,13 @@ export class InputAvatarComponent implements OnChanges {
   @Input() class:string = '';
   @Input() type:string = 'user';
   @Input() preText:string = '';
-  @Input() size:number = 200;
+  @Input() size:number = 120;
   @Input() isRequired:boolean = false;
-  @Input() isDisabled:boolean = false;
   @Input() isPublic:boolean = false;
   @Input() value: any = null;
   readonly valueChange = output<any>();
 
+  failed = false;
   uploading = false;
   file: any = null
   FILES_BASE_URL = environment.api.FILES_BASE_URL
@@ -42,6 +43,7 @@ export class InputAvatarComponent implements OnChanges {
     try {
       const fileInfo = await this.documentService.uploadDocument(fileData, this.isPublic);
       this.file = fileInfo;
+      this.failed = false;
       this.valueChange.emit(fileInfo);
     } catch  {}
 

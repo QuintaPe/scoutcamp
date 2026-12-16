@@ -1,23 +1,42 @@
-@use 'variables' as *;
-@use 'mixins' as *;
+@use 'colors' as *;
 
-.booking-info,
-.user-info {
-  @include box;
-  padding: 30px;
-  margin-bottom: 30px;
+section + section {
+  margin-top: 40px;
 }
 
-
-.camping-info {
+h2 {
   display: flex;
   align-items: center;
-}
-
-.booking-info {
-  .booking-info--dates {
-    text-align: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  span {
+    padding: 1px 10px;
+    border-radius: 99px;
+    background-color: $primary-15;
+    color: $primary;
+    font-size: 14px;
   }
 }
 
+.list {
+  display: grid;
+  gap: 16px;
+}
 
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  color: $textColorLight;
+  text-align: center;
+  mat-icon {
+    font-size: 40px;
+  }
+  p {
+    margin: 0;
+  }
+}

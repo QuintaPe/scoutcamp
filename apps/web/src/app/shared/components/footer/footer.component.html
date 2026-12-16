@@ -1,0 +1,29 @@
+<footer>
+  <div class="content">
+    <div class="brand">
+      <app-logo />
+      <p>{{ 'common.slogan' | translate }}</p>
+    </div>
+    <nav [attr.aria-label]="'common.footerMenu' | translate">
+      <div>
+        <h2>{{ 'common.explore' | translate }}</h2>
+        <ul>
+          <li><a routerLink="/campings">{{ 'campsite.campsites' | translate }}</a></li>
+          @if (!authService.user) {
+            <li><a [routerLink]="'/' + SIGNUP_MANAGER_URL">{{ 'common.addCampsite' | translate }}</a></li>
+          }
+          <li><a class="capitalize" routerLink="/terms">{{ 'auth.termsAndConditions' | translate }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{ 'common.account' | translate }}</h2>
+        <ul>
+          @for (link of accountLinks; track link.url) {
+            <li><a [routerLink]="link.url">{{ link.label | translate }}</a></li>
+          }
+        </ul>
+      </div>
+    </nav>
+    <p class="copyright">© {{ year }} ScoutCamp</p>
+  </div>
+</footer>

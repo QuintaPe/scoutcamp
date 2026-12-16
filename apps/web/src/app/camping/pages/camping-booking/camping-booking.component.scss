@@ -1,27 +1,118 @@
+@use 'breakpoints' as *;
 @use 'colors' as *;
 @use 'variables' as *;
-@use 'mixins' as *;
 
-.camping-info,
-.booking-info,
-.user-info,
-.payment-info {
-  @include box;
-  padding: 30px;
-  margin-bottom: 30px;
+.booking-page {
+  width: min(1100px, 100% - 48px);
+  margin: 32px auto 56px;
+  h1 {
+    margin: 0 0 24px;
+    font-size: clamp(28px, 4vw, 36px);
+  }
+  p {
+    margin: 0;
+  }
 }
 
-.camping-booking-view {
-  padding: 20px 50px;
-  min-height: calc(100vh);
-  .camping-info {
-    display: flex;
-    align-items: center;
-  }
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: start;
+  gap: 24px;
+}
 
-  .booking-info {
-    .booking-info--dates {
-      text-align: center;
-    }
+.card {
+  padding: 24px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadius;
+  background-color: $surface;
+  h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+  margin-top: 24px;
+}
+
+.summary {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: $boxShadowMedium;
+  > a {
+    color: $primary;
+    font-weight: 600;
+  }
+}
+
+.camping {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  img {
+    width: 96px;
+    height: 72px;
+    border-radius: $borderRadiusLight;
+    object-fit: cover;
+  }
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  dt {
+    color: $textColorLight;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.muted {
+  color: $textColorLight;
+  font-size: 14px;
+}
+
+.unavailable {
+  color: $danger;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 0;
+  color: $textColorLight;
+}
+
+@media (max-width: $breakpoint-lg) {
+  .booking-page {
+    width: calc(100% - 32px);
+    margin-top: 20px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .fields {
+    grid-template-columns: 1fr;
   }
 }

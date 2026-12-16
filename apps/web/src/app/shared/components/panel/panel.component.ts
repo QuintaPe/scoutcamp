@@ -1,20 +1,15 @@
-import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { MatIconModule } from '@angular/material/icon';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
+import { SkeletonComponent } from '../skeleton/skeleton.component';
 
 @Component({
     selector: 'app-panel',
     templateUrl: './panel.component.html',
     styleUrl: './panel.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIconModule]
+    imports: [BreadcrumbComponent, SkeletonComponent]
 })
 export class PanelComponent {
-  router = inject(Router);
-
-  @Input() title: string = '';
-  @Input() breadcrumb: any = null;
-  @Input() class: string = '';
-  @Input() fullHeight: boolean = false;
-
+  /** Vacío, sin cabecera; null, cabecera a la espera del título. */
+  @Input() title: string | null = '';
 }

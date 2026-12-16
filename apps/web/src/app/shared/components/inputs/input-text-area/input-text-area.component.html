@@ -1,10 +1,8 @@
 <div
   class="input-container {{ class }}"
-  [class]="{
-    invalid: !control?.valid && control?.touched,
-    filled: control?.value || value,
-    disabled: isDisabled,
-  }"
+  [class.invalid]="!control?.valid && control?.touched"
+  [class.filled]="control?.value || value"
+  [class.pretext]="preText"
   >
   @if (icon) {
     <div class="icon">
@@ -14,7 +12,7 @@
 
   @if (control) {
     <textarea
-      [id]="preText"
+      [id]="inputId"
       class="input"
       [style.min-height.px]="minHeight"
       [placeholder]="placeholder"
@@ -25,18 +23,17 @@
 
   @if (!control) {
     <textarea
-      [id]="preText"
+      [id]="inputId"
       class="input"
       [style.min-height.px]="minHeight"
       [placeholder]="placeholder"
-      [disabled]="isDisabled"
       [(ngModel)]="value"
       (ngModelChange)="emitEvent()"
       autocomplete="off"
     ></textarea>
   }
 
-  <label class="label" [for]="preText" [class.icon-label]="icon">
+  <label class="label" [for]="inputId" [class.icon-label]="icon">
     {{ preText }}
     @if (isRequired) {
       <span class="is_required">*</span>

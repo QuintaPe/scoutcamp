@@ -2,23 +2,24 @@
   class="input-container
   {{ !this.control?.valid && this.control?.touched ? 'invalid' : '' }}
   {{ this.control?.value || this.value ? 'filled' : '' }}
-  {{ this.isDisabled ? 'disabled' : '' }}
   {{ this.preText ? 'pretext' : ''}}
   {{ this.class }}"
   >
   <ng-container>
-    <div class="icon">
-      <mat-icon>{{ this.icon }}</mat-icon>
-    </div>
+    @if (icon) {
+      <div class="icon">
+        <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
+      </div>
+    }
     @if (this.control) {
       <input
         class="input"
-        [id]="preText"
-        [type]="this.type"
+        [id]="inputId"
+        [attr.aria-label]="preText ? null : placeholder"
+        [type]="showPassword ? 'text' : type"
         [placeholder]="this.placeholder"
         [formControl]="this.control"
-        [readonly]="this.isDisabled"
-        autocomplete="off"
+        [attr.autocomplete]="autocomplete"
         (wheel)="onInputWheel()"
         (keypress)="preventNonNumericalInput($event)"
         />
@@ -27,21 +28,32 @@
     @if (!this.control) {
       <input
         class="input"
-        [id]="preText"
-        [type]="this.type"
+        [id]="inputId"
+        [attr.aria-label]="preText ? null : placeholder"
+        [type]="showPassword ? 'text' : type"
         [placeholder]="this.placeholder"
-        [disabled]="this.isDisabled"
         [(ngModel)]="value"
         (ngModelChange)="this.emitEvent()"
-        autocomplete="off"
+        [attr.autocomplete]="autocomplete"
         (wheel)="onInputWheel()"
         (keypress)="preventNonNumericalInput($event)"
         />
     }
   </ng-container>
 
+  @if (type === 'password') {
+    <button
+      type="button"
+      class="toggle-password"
+      [attr.aria-label]="(showPassword ? 'auth.hidePassword' : 'auth.showPassword') | translate"
+      (click)="showPassword = !showPassword"
+      >
+      <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+  }
+
   @if (preText) {
-    <label class="label {{ this.icon ? 'icon-label' : '' }} " [for]="preText">
+    <label class="label {{ this.icon ? 'icon-label' : '' }} " [for]="inputId">
       {{ preText }}
       @if (isRequired) {
         <span class="is_required">*</span>

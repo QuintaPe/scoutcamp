@@ -29,8 +29,11 @@ export class CampingService {
     return fetch('GET', 'campings', { opts });
   }
 
-  async getAvailableCampings(lat: number, lng: number, entryDate: string, exitDate:string, capacity: number, opts: any) {
-    return fetch('GET', 'campings/availables', { lat, lng, entryDate, exitDate, capacity, opts });
+  async getAvailableCampings(
+    opts: { page: number; size: number },
+    search: { lat?: number; lng?: number; entryDate?: string; exitDate?: string; capacity?: number } = {},
+  ) {
+    return fetch('GET', 'campings/availables', { ...search, opts });
   }
 
   async getFavoriteCampings(opts: any) {
@@ -64,15 +67,11 @@ export class CampingService {
     });
   }
 
-  async deleteCampingBooking(id: string, booking: string) {
-    return fetch('DELETE', `campings/${id}/bookings/${booking}`)
-  }
-
   async changeBookingStatus(id: string, booking: string, status: string) {
     return fetch('PUT', `campings/${id}/bookings/${booking}/status/${status}`)
   }
 
-  async getAvailableLodgings(id: string, entryDate: Date, exitDate: Date, opts: Object) {
+  async getAvailableLodgings(id: string, entryDate: string, exitDate: string, opts: Object) {
     return fetch('GET', `campings/${id}/lodgings/availables`, {
       entryDate, exitDate, opts,
     });

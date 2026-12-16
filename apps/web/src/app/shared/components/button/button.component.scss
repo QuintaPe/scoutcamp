@@ -1,212 +1,72 @@
 @use 'colors' as *;
 @use 'variables' as *;
-@use 'breakpoints' as *;
 
-.btn.button-app {
-  min-width: 115px;
-  border-radius: $borderRadiusLight;
-  text-align: center;
-  cursor: pointer;
+:host {
+  display: inline-block;
+}
+
+.button-app {
   position: relative;
-  outline: none;
-  padding: 8px 25px;
-  line-height: 1;
-  transition: all 0.5s;
-  outline: none;
-  & > span {
-    color: #fff;
-    font-size: 14px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1px;
-  }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px var(--button-padding, 20px);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: $borderRadiusLight;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
 
-  &:active,
-  &:focus,
-  &:visited {
-    outline: none;
-    box-shadow: $boxShadow;
-  }
-
-  &.btn-sm {
-    padding-top: 7px;
-    padding-bottom: 7px;
-  }
-
-  &.btn-primary,
-  &.btn-primary:disabled {
-    background: $primary-75;
-    border-color: $primary;
-    &:hover,
-    &:active,
-    &:visited,
-    &:focus {
-      background-color: $primary !important;
-      opacity: 0.9;
-    }
-    i{
-      color: #fff !important;
-    }
-  }
-  &.btn-secondary,
-  &.btn-outline-primary {
-    color: $primary;
-    border-color: $primary;
-    background-color: white;
-    border-radius: 5px;
-    letter-spacing: 0.96px;
-    box-shadow: 0px 3px 6px #0000000f;
-    i, span {
-      color: $primary;
-    }
-
-    &:hover{
-      border-color: $primary !important;
-      background-color: var(--primary-color-15) !important;
-      span{
-        color: $primary !important;
-      }
-    }
-    &:active {
-      background: white;
-    }
-    &.onBgColor{
-      &:hover{
-        background-color: white !important;
-        opacity: 0.9;
-      }
-    }
-  }
-  &.btn-transparent{
-    background-color: transparent;
-    &:hover{
-      background-color: var(--primary-color-15) !important;
-    }
-  }
-
-  &.btn-danger,
-  &.btn-danger i{
-    background-color: $danger !important;
-    color: #fff !important;
+  mat-icon {
+    font-size: 20px;
   }
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.7;
+    opacity: 0.55;
   }
+
   &.loading {
     cursor: progress;
   }
-  &[class*='-outline'] {
-    background-color: white;
-  }
+}
 
-  &.btn-icon{
-    padding-left: 40px !important;
-    & > span.icon-left {
-      font-size: 20px;
-      position: absolute;
-      left: 10px;
-      top: 0;
-      bottom: 0;
-    }
+.button-primary,
+.button-success {
+  background-color: $primary;
+  color: $onPrimary;
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
   }
-  &.btn-icon-right{
-    padding-right: 40px !important;
-    & > span.icon-right {
-      font-size: 20px;
-      position: absolute;
-      right: 10px;
-      top: 0;
-      bottom: 0;
-      margin-top: auto;
-      margin-bottom: auto;
-    }
-  }
-  .btn-loader {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
+}
 
-  .input-button {
-    margin-left: 10px;
-    padding: 0 5px;
-    border: none;
-    border-radius: $borderRadiusLight;
-    width: 37px;
+.button-secondary {
+  background-color: $surface;
+  border-color: $borderStrong;
+  color: $primary;
+  &:hover:not(:disabled) {
+    border-color: $primary;
     background-color: $primary-15;
-    text-align: center;
-    &:focus {
-      outline: none;
-      border: none;
-    }
-    appearance: textfield !important;
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-    }
   }
 }
 
-.buttons-column {
-  display: flex;
-  justify-content: stretch;
-  flex-direction: column;
-  align-items: stretch;
-  & > .btn:not(:first-child) {
-    margin-top: 15px;
+.button-danger {
+  background-color: $danger;
+  color: $onDanger;
+  &:hover:not(:disabled) {
+    background-color: $danger-hover;
   }
 }
 
-
-
-@media (min-width: $breakpoint-sm){
-  .btn.button-app {
-    &.btnIcon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      min-width: 48px;
-      max-width: 48px;
-      height: 48px;
-      border-radius: 50% !important;
-      padding: 0 !important;
-      position: relative;
-      span {
-        display: none;
-        position: absolute;
-        right: 53px;
-        top: 0;
-        bottom: 0;
-        margin-top: auto;
-        margin-bottom: auto;
-        height: 24px;
-        box-shadow: $boxShadow;
-        padding: 5px;
-        color: $textColor;
-        text-transform: none !important;
-        line-height: 1;
-        white-space: nowrap;
-        z-index: 10;
-        background-color: green;
-      }
-      i {
-        position: relative !important;
-        left: 0 !important;
-        top: 0 !important;
-        margin: 0;
-        width: 24px;
-        height: auto;
-      }
-      &:hover{
-        span{
-          display: block !important;
-        }
-      }
-    }
-  }
+.btn-loader {
+  position: absolute;
+  inset: 0;
 }

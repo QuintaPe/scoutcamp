@@ -1,37 +1,72 @@
 @use 'colors' as *;
 @use 'variables' as *;
-@use 'breakpoints' as *;
-
 
 .conversation-row {
-  gap: 20px;
-  padding: 10px;
-  margin-bottom: 20px;
-  border: 1px solid $primary-50;
-  border-radius: $borderRadiusLight;
-  overflow: hidden;
-  cursor: pointer;
-  position: relative;
-  .conversation-row--header {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    margin-bottom: 10px;
-    font-weight: bold;
-    app-skeleton:not(:first-child) {
-      flex: auto;
-    }
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.2s;
+  &:is(a):hover {
+    box-shadow: $boxShadowMedium;
   }
-  .conversation-row--message {
+  &.unread {
+    border-color: $primary;
+    background-color: $primary-15;
+  }
+}
 
+.content {
+  flex: 1;
+  min-width: 0;
+  app-skeleton {
+    display: block;
+    margin: 6px 0;
   }
-  .unread-circle {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    background-color: $primary;
-    border-radius: 50%;
-    top: 5px;
-    right: 5px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  time {
+    color: $textColorLight;
+    font-size: 14px;
   }
+}
+
+.name {
+  font-weight: 600;
+}
+
+.subject,
+.message {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message {
+  color: $textColorLight;
+}
+
+.unread .message,
+.unread .name {
+  color: $textColor;
+  font-weight: 700;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: $accent;
 }

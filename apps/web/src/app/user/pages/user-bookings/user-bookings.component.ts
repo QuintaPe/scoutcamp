@@ -1,200 +1,116 @@
 import { Component, OnInit, inject, TemplateRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
 import { CampingService } from '@app/camping/services/camping.service';
-import { Camping } from '@app/core/models/camping';
-import { USER_ROUTES } from '@app/core/routes';
+import { CAMPINGS_ROUTES, USER_ROUTES } from '@app/core/routes';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
-import { PopupComponent } from '@app/shared/components/popup/popup.component';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import { UserService } from '@app/user/services/user.service';
+import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { daysBetweenDates, formatDate, formatNumber } from '@utils/functions';
+import { daysBetweenDates, formatDay } from '@utils/functions';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
-import { TableComponent } from '../../../shared/components/table/table.component';
-import { CampingRowComponent } from '../../../camping/components/camping-row/camping-row.component';
-import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
-import { InputStarsComponent } from '../../../shared/components/inputs/input-stars/input-stars.component';
-import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { MatIconModule } from '@angular/material/icon';
+import { BookingCardComponent } from './booking-card/booking-card.component';
+import { BookingReviewComponent } from './booking-review/booking-review.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
     selector: 'app-user-bookings',
     templateUrl: './user-bookings.component.html',
     styleUrl: './user-bookings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [PanelComponent, TableComponent, CampingRowComponent, InputTextComponent, InputStarsComponent, InputTextAreaComponent, ButtonComponent, TranslatePipe]
+    imports: [EmptyStateComponent, BookingDetailComponent, BookingCardComponent, MatIconModule, PanelComponent, SkeletonComponent, BookingReviewComponent, ButtonComponent, TranslatePipe]
 })
 
 export class UserBookingsComponent implements OnInit {
-  protected columns:any = []
+  /** Próximas y anteriores; null mientras se cargan. */
+  protected groups: { title: string; bookings: any[] }[] | null = null;
+  protected failed = false;
   protected translate = inject(TranslateService);
   protected userService = inject(UserService);
   protected authService = inject(AuthService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
   private dialogService = inject(DialogService);
   protected campingService = inject(CampingService);
   private conversationService = inject(ConversationService);
   private router = inject(Router);
 
   protected actualBooking: any = null;
-  protected formatDate = formatDate;
-  protected daysBetweenDates = daysBetweenDates;
 
-  protected rating = 0;
-  protected review = '';
   protected popupRef: any;
-  protected loading = false;
-  protected tableFlagRefresh: number = 0;
 
   readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
   readonly popupRatingTemplate = viewChild<TemplateRef<any>>('popupRatingTemplate');
 
-  setColumns = () => {
-    this.columns = [
-      {
-        field: 'camping',
-        name: this.translate.instant('campsite.lodging'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (camping: Camping) => camping.name,
-      },
-      {
-        field: 'entryDate',
-        name: this.translate.instant('campsite.entryDate'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (entryDate: Date) => formatDate(entryDate),
-      },
-      {
-        field: 'exitDate',
-        name: this.translate.instant('campsite.exitDate'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (exitDate: Date) => formatDate(exitDate),
-      },
-      {
-        field: 'totalCost',
-        name: this.translate.instant('campsite.price'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (price: number) => formatNumber(price, { currency: '€' }),
-      },
-      {
-        field: 'status',
-        name: this.translate.instant('campsite.status'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (status: string) => this.translate.instant('campsite.' + status),
-      },
-      {
-        type: 'menu',
-        width: 40,
-        buttons: [
-          {
-            icon: 'remove_red_eye',
-            text: this.translate.instant('common.view'),
-            onClick: this.showBookInfo,
-          },
-          {
-            icon: 'cancel',
-            text: this.translate.instant('campsite.cancelBooking'),
-            onClick: this.cancelBooking,
-            hidden: (row: any) => row.status === 'cancelled' || daysBetweenDates(new Date(), row.entryDate) > 0
-          },
-          {
-            icon: 'star_outline',
-            text: (row: any) => this.translate.instant(row?.relation?.review ? 'campsite.yourReview' : 'campsite.addReview'),
-            onClick: this.ratingCamping,
-            hidden: (row: any) => row.status !== 'accepted' || (!row.relation?.review && (daysBetweenDates(new Date(), row.exitDate) > 7 || daysBetweenDates(new Date(), row.exitDate) < 0) )
-          },
-          {
-            icon: 'chat_bubble_outline',
-            text: this.translate.instant('internalMail.internalMail'),
-            onClick: (_:any, row:any) => this.openChat(row),
-          },
-        ],
-      },
-    ];
-  }
-
   ngOnInit(): void {
-    this.setColumns();
-    this.translate.onLangChange.subscribe(() => this.setColumns());
+    this.load();
   }
 
-  getUserBookings = async (
-    page: number,
-    size: number,
-    search: string,
-    filters: any,
-    sort: string
-  ) => {
-    return this.userService.getUserBooking(this.authService.user._id, {
-      page, size, search, filters, sort: sort || '-entryDate',
-    })
-
-  };
-
-  showBookInfo = (id: string, row: any) => {
-    this.actualBooking = row;
-    this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('campsite.viewBooking'),
-        template: this.popupInfoTemplate(),
-      },
-      width: '80vw',
-    });
-  }
-
-  cancelBooking = async (id: string, row: any) => {
-    const confirmed = await this.dialogService.open('confirmDanger', this.translate.instant('campsite.confirmCancelBooking'));
-    if (confirmed) {
-      const ref = this.dialogService.openLoading();
-      try {
-        await this.campingService.changeBookingStatus(row.camping._id, id, 'cancelled');
-        ref.close();
-        this.tableFlagRefresh += 1;
-      } catch (err) {
-        ref.close();
-      }
+  async load() {
+    this.failed = false;
+    try {
+      const { items } = await this.userService.getUserBooking(this.authService.user._id, {
+        page: 0, size: 0, sort: '-entryDate',
+      });
+      // Próximas: las que siguen en pie y aún no han terminado, la más cercana primero.
+      const isUpcoming = ({ status, exitDate }: any) =>
+        ['pending', 'accepted'].includes(status) && daysBetweenDates(new Date(), exitDate) <= 0;
+      this.groups = [
+        { title: 'user.upcomingBookings', bookings: items.filter(isUpcoming).reverse() },
+        { title: 'user.pastBookings', bookings: items.filter((booking: any) => !isUpcoming(booking)) },
+      ].filter(({ bookings }) => bookings.length);
+    } catch {
+      this.failed = true;
     }
   }
 
-  ratingCamping = (id: string, row: any) => {
+  showBookInfo = (row: any) => {
     this.actualBooking = row;
-    this.rating = row.relation?.review?.rating || 1;
-    this.review = row.relation?.review?.review || '';
-    this.popupRef = this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant(row?.relation?.review ? 'campsite.yourReview' : 'campsite.addReview'),
-        template: this.popupRatingTemplate(),
-      },
-      width: '80vw',
-    });
+    this.popupService.open(
+      this.translate.instant('campsite.bookingData'),
+      this.popupInfoTemplate(),
+    );
   }
 
-  async sendReview() {
-    this.loading = true;
-    await this.campingService.createCampingRelation(this.actualBooking.camping._id, {
-      review: { rating: this.rating, review: this.review }
+  cancelBooking = async (row: any) => {
+    const confirmed = await this.dialogService.open('cancelBooking', {
+      name: row.camping.name,
+      entry: formatDay(row.entryDate, this.translate.getCurrentLang()),
+      exit: formatDay(row.exitDate, this.translate.getCurrentLang()),
     });
-    this.loading = false;
+    if (confirmed
+      && await this.dialogService.withLoading(() => this.campingService.changeBookingStatus(row.camping._id, row._id, 'cancelled'))) {
+      this.load();
+    }
+  }
+
+  ratingCamping = (row: any) => {
+    this.actualBooking = row;
+    this.popupRef = this.popupService.open(
+      this.translate.instant(row?.relation?.review ? 'campsite.yourReview' : 'campsite.addReview'),
+      this.popupRatingTemplate(),
+      { form: !row.relation?.review },
+    );
+  }
+
+  onReviewSent() {
     this.popupRef.close();
+    this.load();
+  }
+
+  explore() {
+    this.router.navigateByUrl(CAMPINGS_ROUTES.CAMPINGS.url);
   }
 
   openChat = async (row: any) => {
-    const ref = this.dialogService.openLoading();
-
-    try {
-      const conversation = await this.conversationService.createConversation('Camping', row.camping._id);
+    const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('Camping', row.camping._id));
+    if (conversation) {
       this.router.navigateByUrl(USER_ROUTES.setConversation(conversation._id));
-    } catch (err) {
-      await this.dialogService.open('danger', 'Error');
     }
-
-    ref.close();
   }
 }
 

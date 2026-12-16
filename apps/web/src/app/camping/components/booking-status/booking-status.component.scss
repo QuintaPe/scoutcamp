@@ -1,0 +1,30 @@
+span {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background-color: var(--status-bg);
+  color: var(--status-text);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pending {
+  --status-bg: var(--color-warning-bg);
+  --status-text: var(--color-warning);
+}
+
+.accepted {
+  --status-bg: var(--color-success-bg);
+  --status-text: var(--color-primary);
+}
+
+.rejected {
+  --status-bg: var(--color-danger-bg);
+  --status-text: var(--color-danger-hover);
+}
+
+.cancelled {
+  --status-bg: var(--color-surface-disabled);
+  --status-text: var(--color-text-muted);
+}

@@ -4,29 +4,35 @@
 
 .reviews {
   display: flex;
-  margin-top: 10px;
-  gap: 5px;
+    gap: 12px;
   flex-wrap: wrap;
   .review {
-    width: calc(50% - 5px);
+    width: calc(50% - 6px);
     display: flex;
     flex-direction: column;
     gap: 10px;
     border: 1px solid $borderGrey;
     border-radius: $borderRadiusLight;
-    padding: 20px;
+    padding: 16px;
+    background-color: $surface;
     .review-user {
       display: flex;
       align-items: center;
+      gap: 16px;
+    }
+    .author {
+      flex: 1;
     }
     .review-description {
-      height: 70px;
+      overflow-wrap: anywhere;
+    }
+  }
+  &.clamp .review-description {
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
-    }
   }
 }
 

@@ -2,9 +2,8 @@
 @use 'variables' as *;
 
 .avatar{
-  border-radius: 35%;
+  border-radius: 50%;
   overflow: hidden;
-  box-shadow: $boxShadowLight;
   background-color: $primary-15;
   line-height: 0;
   img {
@@ -17,9 +16,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: $primary-50;
+    background-color: $primary-30;
+    color: $primary;
     .letter-img {
-      font-size: 50%;
+      font-size: 42%;
       font-weight: 600;
     }
   }

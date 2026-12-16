@@ -20,7 +20,7 @@ export class MyCampingsComponent {
   campingRowType: Type<any> = CampingRowComponent
   private campingService = inject(CampingService);
   private router = inject(Router);
-  protected componentInputs = ["_id", "name", "description", "images", "location"];
+  protected componentInputs = ["_id", "name", "images", "location", "summary"];
 
   handleNewCamping = () => {
     this.router.navigateByUrl(MANAGER_ROUTES.NEW_CAMPING.url)

@@ -1,18 +1,48 @@
+@use 'colors' as *;
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
 .app-container {
-  margin-top: 60px;
   position: relative;
-  overflow: hidden;
-  .alert {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow-x: clip;
+  .toast-error {
     position: fixed;
-    top: 100px;
-    right: 50px;
-    animation: slideInOut 5s;
+    top: calc(var(--header-height) + 16px);
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 12px 14px;
+    border-radius: $borderRadiusLight;
+    background-color: $danger;
+    box-shadow: $boxShadow;
+    color: $onDanger;
+    font-weight: 500;
+    animation: slideInOut 5s forwards;
     z-index: 1001;
-    .mat-icon {
-      font-size: 15px;
-      font-weight: bold;
-      margin-left: 10px;
+    button {
+      display: flex;
+      padding: 4px;
+      border: none;
+      border-radius: 50%;
+      background: none;
+      color: inherit;
       cursor: pointer;
+      &:focus-visible {
+        outline-color: currentColor;
+      }
+      mat-icon {
+        font-size: 18px;
+      }
     }
   }
 }

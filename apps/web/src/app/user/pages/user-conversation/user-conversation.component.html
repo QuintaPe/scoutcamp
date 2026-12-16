@@ -1,78 +1,79 @@
-<app-panel class="conversation" [breadcrumb]="breadcrumb">
-  <app-input-text
-    class="mb-3"
-    [preText]="'internalMail.subject' | translate"
-    [placeholder]="'internalMail.subject' | translate"
-    [(value)]="subject"
-    [loading]="loading || sending"
-    [isDisabled]="disabledSubject"
-    />
-  <app-input-text-area
-    [preText]="'internalMail.message' | translate"
-    [placeholder]="'internalMail.message' | translate"
-    [(value)]="message"
-    [loading]="loading || sending"
-    />
-  <div class="buttons mt-1">
-    <app-button
-      [text]="'common.send' | translate"
-      (onClick)="sendMessage()"
-      [loading]="loading || sending"
-      [disabled]="!message || !subject"
-      />
-  </div>
-
-  @if (sending) {
-    <div class="conversation-row mt-3">
-      <div class="conversation-row--header">
-        <app-skeleton width="40px" height="40px" />
-        <div class="d-flex flex-column">
-          <app-skeleton width="50%" />
-          <app-skeleton class="mt-1" width="140px" height="12px" />
-        </div>
-      </div>
-      <div class="conversation-row--message">
-        <app-skeleton class="mb-1" width="100%" />
-        <app-skeleton class="mb-1" width="70%" />
-      </div>
-    </div>
+<app-panel [title]="conversation ? receiverName : null">
+  @if (loading) {
+    <p class="subject"><app-skeleton class="subject-line" width="180px" height="16px" /></p>
+  } @else if (conversation && conversation.status !== 'pending' && subject) {
+    <p class="subject">{{ subject }}</p>
   }
 
-  @for (prevMessage of messages; track prevMessage) {
-    <div class="mt-3">
-      @if (!loading) {
-        <div class="conversation-row">
-          <div class="conversation-row--header">
-            <app-avatar
-              [title]="getFullName($safeNavigationMigration(prevMessage.sender?.attributes))"
-              [size]="40"
-              [src]="$safeNavigationMigration(prevMessage.sender?.attributes?.avatar?._id)"
-              />
-            <div class="d-flex flex-column">
-              {{ getFullName($safeNavigationMigration(prevMessage.sender?.attributes)) }}
-              <span class="fs-sm fc-secondary">{{ formatDate(prevMessage.createdAt, 'd/m/Y H:i:s')}}</span>
-            </div>
-          </div>
-          <div class="conversation-row--message">
-            {{ prevMessage.message }}
-          </div>
-        </div>
-      }
+  <div class="chat">
+  @if (failed) {
+    <div class="state" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <p>{{ 'common.loadError' | translate }}</p>
+      <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="load()" />
+    </div>
+  } @else {
+    <div #log class="messages" role="log" tabindex="0" [attr.aria-label]="'internalMail.messages' | translate">
       @if (loading) {
-        <div class="conversation-row">
-          <div class="conversation-row--header">
-            <app-skeleton width="40px" height="40px" />
-            <div class="d-flex flex-column">
-              <app-skeleton width="50%" />
-              <app-skeleton class="mt-1" width="140px" height="12px" />
+        <div class="line first"><app-skeleton width="220px" height="40px" /></div>
+        <div class="line first own"><app-skeleton width="160px" height="40px" /></div>
+        <div class="line first"><app-skeleton width="260px" height="40px" /></div>
+      } @else {
+        @for (item of messages; track item._id; let i = $index) {
+          @if (startsDay(i)) {
+            <p class="day">{{ formatDayLabel(item.createdAt) }}</p>
+          }
+          <div class="line" [class.own]="isOwn(item)" [class.first]="startsGroup(i)">
+            @if (!isOwn(item)) {
+              <div class="face">
+                @if (startsGroup(i)) {
+                  <app-avatar [size]="36" [title]="getFullName(item.sender?.attributes)" [src]="senderAvatar(item)" />
+                }
+              </div>
+            }
+            <div class="text">
+              @if (startsGroup(i)) {
+                <div class="by">
+                  @if (!isOwn(item)) {
+                    <strong>{{ getFullName(item.sender?.attributes) }}</strong>
+                  }
+                  <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'HH:mm' }}</time>
+                </div>
+              }
+              <p class="bubble" [title]="item.createdAt | date: 'dd/MM/yyyy HH:mm'">{{ item.message }}</p>
             </div>
           </div>
-          <div class="conversation-row--message">
-            <app-skeleton class="mb-1" width="100%" />
-            <app-skeleton class="mb-1" width="70%" />
+        } @empty {
+          <div class="state">
+            <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>
+            <p>{{ 'internalMail.firstMessage' | translate }}</p>
           </div>
-        </div>
+        }
       }
     </div>
+
+    <form (ngSubmit)="sendMessage()">
+      @if (conversation?.status === 'pending') {
+        <app-input-text [preText]="'internalMail.subject' | translate" [(value)]="subject" />
+      }
+      <div class="composer">
+        <textarea
+          name="message"
+          rows="1"
+          [placeholder]="'internalMail.write' | translate"
+          [attr.aria-label]="'internalMail.message' | translate"
+          [(ngModel)]="message"
+          (keydown.enter)="onEnter($event)"
+        ></textarea>
+        <button
+          type="submit"
+          [attr.aria-label]="'common.send' | translate"
+          [disabled]="loading || sending || !message.trim() || !subject?.trim()"
+        >
+          <mat-icon aria-hidden="true">send</mat-icon>
+        </button>
+      </div>
+    </form>
   }
+  </div>
 </app-panel>

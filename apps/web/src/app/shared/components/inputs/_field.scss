@@ -1,0 +1,127 @@
+// Aspecto común de todos los campos: borde fino, etiqueta sobre el borde y
+// anillo de foco.
+@use 'colors' as *;
+@use 'variables' as *;
+
+@mixin field-box {
+  position: relative;
+  display: flex;
+  width: 100%;
+  background-color: $surface;
+  border: 1px solid $borderStrong;
+  border-radius: $borderRadiusLight;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    border-color: $primary;
+  }
+
+  &:focus-within {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px $primary-30;
+  }
+}
+
+@mixin floating-label {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  z-index: 1;
+  padding: 0 4px;
+  background: linear-gradient($surface, $surface) center / 100% 4px no-repeat;
+  color: $textColorLight;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@mixin field {
+  .input-container {
+    @include field-box;
+
+    .label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 1;
+      padding: 0 4px;
+      color: $textColorLight;
+      font-size: 16px;
+      line-height: 22px;
+      cursor: text;
+      pointer-events: none;
+      transition: top 0.15s, left 0.15s, font-size 0.15s;
+      &.icon-label {
+        left: 40px;
+      }
+    }
+
+    &:focus-within .label,
+    &.filled .label {
+      @include floating-label;
+    }
+
+    &:focus-within .label {
+      color: $primary;
+    }
+
+    .icon {
+      display: flex;
+      align-items: center;
+      padding-left: 12px;
+      color: $svgColor;
+    }
+
+    .arrow-options-icon {
+      position: absolute;
+      right: 10px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      color: $svgColor;
+      pointer-events: none;
+    }
+
+    .input {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: inherit;
+      outline: none; // el foco lo pinta el contenedor
+      background: transparent;
+      color: $textColor;
+      font-size: 16px;
+      &::placeholder {
+        color: $textColorLight;
+        opacity: 1;
+      }
+    }
+
+    // Con etiqueta, el texto de ayuda solo se ve al enfocar: si no, se pisan.
+    &.pretext:not(.filled):not(:focus-within) .input {
+      &::placeholder {
+        opacity: 0;
+      }
+      &[type='date'] {
+        color: transparent;
+      }
+    }
+
+    &.invalid {
+      border-color: $danger;
+      .label {
+        color: $danger;
+      }
+      &:focus-within {
+        box-shadow: 0 0 0 3px color-mix(in srgb, $danger 20%, transparent);
+      }
+    }
+  }
+
+  .input-loader {
+    position: absolute;
+    inset: 0;
+  }
+}

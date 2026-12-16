@@ -1,177 +1,121 @@
-import { Input, Component, inject, ChangeDetectorRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Input, Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
+import { PriceSummaryComponent } from '@app/camping/components/price-summary/price-summary.component';
+import { Lodging } from '@app/camping/models/lodging';
 import { BookingService } from '@app/camping/services/booking.service';
 import { CampingService } from '@app/camping/services/camping.service';
-import { AUTH_ROUTES, CAMPINGS_ROUTES } from '@app/core/routes';
-import { InputSelectComponent } from '@app/shared/components/inputs/input-select/input-select.component';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import {
-  convertArrayToObject,
-  daysBetweenDates,
-  formatDate,
-  formatNumber,
-  isEmptyObject,
-} from '@utils/functions';
-import { InputDateRangeComponent } from '../../../../../shared/components/inputs/input-date-range/input-date-range.component';
-import { ButtonComponent } from '../../../../../shared/components/button/button.component';
-import { TableComponent } from '../../../../../shared/components/table/table.component';
-import { KeyValuePipe } from '@angular/common';
+import { CAMPINGS_ROUTES } from '@app/core/routes';
+import { ButtonComponent } from '@shared/components/button/button.component';
+import { InputDateRangeComponent } from '@shared/components/inputs/input-date-range/input-date-range.component';
+import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
+import { daysBetweenDates } from '@utils/functions';
 
+/** Elección de fechas y alojamientos, con el precio total. */
 @Component({
     selector: 'app-camping-view-booking',
     templateUrl: './camping-view-booking.component.html',
     styleUrl: './camping-view-booking.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [InputDateRangeComponent, ButtonComponent, TableComponent, KeyValuePipe, TranslatePipe]
+    imports: [InputDateRangeComponent, ButtonComponent, SkeletonComponent, PriceSummaryComponent, MatIconModule, TranslatePipe]
 })
 export class CampingViewBookingComponent implements OnInit {
-  @Input() camping: string = '';
-  @Input() entryDate: Date | null = null;
-  @Input() exitDate: Date | null = null;
+  @Input() camping = '';
+  @Input() entryDate = '';
+  @Input() exitDate = '';
 
-  lodgings: { [key: string]: any } = {};
+  protected lodgings: Lodging[] = [];
+  /** Unidades elegidas de cada alojamiento, por id. */
+  protected amounts: Record<string, number> = {};
+  protected loading = true;
+  protected failed = false;
+  private lastRequest = 0;
 
-  auxEntryDate?: Date;
-  auxExitDate?: Date;
-  tableFlagRefresh = 0;
-  showOnlyAvailables: boolean = false;
-  lodgingsColumns: any;
-  availableColumns: any;
-
-
-  lodgingsToBook: { [key: string]: number } = {};
-
-  private translate = inject(TranslateService);
-  private cd = inject(ChangeDetectorRef);
   private router = inject(Router);
   private campingService = inject(CampingService);
   private bookingService = inject(BookingService);
   protected authService = inject(AuthService);
-  isEmptyObject = isEmptyObject;
-  formatDate = formatDate;
 
-  setColumns = () => {
-    this.lodgingsColumns = [
-      {
-        field: 'name',
-        name: this.translate.instant('campsite.lodging'),
-        sort: 'asc',
-        sortable: true,
-      },
-      {
-        field: 'capacity',
-        name: this.translate.instant('campsite.capacity'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (cap: string) => cap,
-      },
-    ];
-
-    this.availableColumns = [
-      ...this.lodgingsColumns,
-      {
-        name: '',
-        type: 'component',
-        component: InputSelectComponent,
-        componentInputs: (row: any) => ({
-          value: this.lodgingsToBook[row.id],
-          options: Array.from({ length: row.availables + 1 }, (_, i) => ({
-            id: i,
-            name: i || '-',
-          })),
-        }),
-        componentOutputs: (row: any) => ({
-          valueChange: (v: any) => {
-            if (v) {
-              this.lodgingsToBook[row.id] = v
-            } else {
-              delete this.lodgingsToBook[row.id];
-            }
-          },
-        }),
-      },
-    ];
-  };
-
-  ngOnInit(): void {
-    this.auxEntryDate = this.entryDate;
-    this.auxExitDate = this.exitDate;
-    this.setColumns();
-    this.translate.onLangChange.subscribe(() => this.setColumns());
-  }
-
-  refreshTable = () => {
-    this.tableFlagRefresh += 1;
-    this.cd.detectChanges();
-  };
-
-  handleDateChange(dates: any) {
-    this.auxEntryDate = dates.start;
-    this.auxExitDate = dates.end;
-  }
-
-  getAvailableLodgings = async (
-    page: number,
-    size: number,
-    search: string,
-    filters: any,
-    sort: string
-  ) => {
-    if (this.auxExitDate && this.auxExitDate) {
-      this.entryDate = this.auxEntryDate;
-      this.exitDate = this.auxExitDate;
-      this.showOnlyAvailables = true;
-      const auxLodgings = await this.campingService.getAvailableLodgings(
-        this.camping, this.entryDate, this.exitDate, {
-          page, size, search, filters, sort,
+  async ngOnInit() {
+    const request = this.fetchLodgings();
+    const { entryDate, exitDate } = this;
+    await request;
+    // Al volver desde la reserva se recupera lo que se había elegido.
+    const saved = this.bookingService.getBookingData(this.camping);
+    if (saved && saved.entryDate === entryDate && saved.exitDate === exitDate && entryDate === this.entryDate) {
+      for (const lodging of this.lodgings) {
+        const amount = Math.min(saved.lodgings[lodging._id] ?? 0, lodging.availables ?? 0);
+        if (amount) {
+          this.amounts[lodging._id] = amount;
         }
-      );
-      this.lodgings = convertArrayToObject(auxLodgings.items);
-      return auxLodgings;
-    }
-    this.showOnlyAvailables = false;
-    return this.campingService.getCampingLodgings(this.camping);
-  };
-
-  getTotalFee(id: string | null = null) {
-    if (this.exitDate && this.entryDate) {
-      if (id) {
-        const fee =
-          this.lodgingsToBook[id] *
-          daysBetweenDates(this.exitDate, this.entryDate) *
-          this.lodgings[id].feePerNight;
-        return formatNumber(fee, { decimals: 2, currency: '€' });
       }
-      const num = Object.keys(this.lodgingsToBook).reduce((prev, curr) => {
-        return (
-          prev +
-          this.lodgingsToBook[curr] *
-            daysBetweenDates(this.exitDate, this.entryDate) *
-            this.lodgings[curr].feePerNight
-        );
-      }, 0);
-      return formatNumber(num, { decimals: 2, currency: '€' });
     }
-    return 0;
   }
 
-  get selectedDays() {
-    return daysBetweenDates(this.exitDate, this.entryDate);
+  get nights(): number {
+    return this.entryDate && this.exitDate ? daysBetweenDates(this.exitDate as any, this.entryDate as any) : 0;
   }
 
-  redirectBookingForm() {
+  get hasDates(): boolean {
+    return this.nights > 0;
+  }
+
+  get selected(): Lodging[] {
+    return this.lodgings.filter((lodging) => this.amounts[lodging._id]);
+  }
+
+  handleDateChange({ start, end }: { start: string | null; end: string | null }) {
+    const hadDates = this.hasDates;
+    this.entryDate = start ?? '';
+    this.exitDate = end ?? '';
+    // Lo elegido valía para las fechas anteriores.
+    this.amounts = {};
+    if (this.hasDates || hadDates) {
+      this.fetchLodgings();
+    }
+  }
+
+  async fetchLodgings() {
+    const request = ++this.lastRequest;
+    this.loading = true;
+    this.failed = false;
+    let lodgings: Lodging[] = [];
+    let failed = false;
+    try {
+      const response = this.hasDates
+        ? await this.campingService.getAvailableLodgings(this.camping, this.entryDate, this.exitDate, {})
+        : await this.campingService.getCampingLodgings(this.camping);
+      lodgings = response.items;
+    } catch {
+      failed = true;
+    }
+    if (request === this.lastRequest) {
+      this.lodgings = lodgings;
+      this.failed = failed;
+      this.loading = false;
+    }
+  }
+
+  changeAmount(lodging: Lodging, change: number) {
+    const amount = (this.amounts[lodging._id] ?? 0) + change;
+    if (amount > 0) {
+      this.amounts[lodging._id] = Math.min(amount, lodging.availables ?? 0);
+    } else {
+      delete this.amounts[lodging._id];
+    }
+  }
+
+  goToBooking() {
     this.bookingService.setBookingData({
       camping: this.camping,
-      lodgings: this.lodgingsToBook,
+      lodgings: this.amounts,
       entryDate: this.entryDate,
       exitDate: this.exitDate,
     });
 
-    if (this.authService.user) {
-      this.router.navigateByUrl(CAMPINGS_ROUTES.setBookCamping(this.camping));
-    } else {
-      this.router.navigateByUrl(AUTH_ROUTES.LOGIN.url + `?redirectTo=${CAMPINGS_ROUTES.setBookCamping(this.camping)}`);
-    }
+    // Sin sesión, la guarda de la ruta lleva primero al acceso.
+    this.router.navigateByUrl(CAMPINGS_ROUTES.setBookCamping(this.camping));
   }
 }

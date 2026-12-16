@@ -16,6 +16,7 @@ const {
   PROFILE,
   CONVERSATIONS,
   CONVERSATION,
+  CAMPING_CONVERSATION,
 } = MANAGER_ROUTES;
 
 
@@ -31,6 +32,7 @@ export const routes: Routes = [
       { path: PROFILE.path, loadComponent: () => import('./pages/edit-account/edit-account.component').then(m => m.EditAccountComponent) },
       { path: CONVERSATIONS.path, loadComponent: () => import('./pages/manager-conversations/manager-conversations.component').then(m => m.ManagerConversationsComponent) },
       { path: CONVERSATION.path, loadComponent: () => import('@app/user/pages/user-conversation/user-conversation.component').then(m => m.UserConversationComponent) },
+      { path: CAMPING_CONVERSATION.path, loadComponent: () => import('@app/user/pages/user-conversation/user-conversation.component').then(m => m.UserConversationComponent) },
       { path: '**', redirectTo: CAMPINGS.path },
     ],
   }

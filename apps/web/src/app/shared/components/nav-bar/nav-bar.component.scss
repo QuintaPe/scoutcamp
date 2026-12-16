@@ -1,96 +1,198 @@
-@use 'variables' as *;
 @use 'colors' as *;
+@use 'variables' as *;
 @use 'breakpoints' as *;
+
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 11;
+}
+
+header {
+  border-bottom: 1px solid $borderGrey;
+  background-color: $surface;
+}
 
 .nav-bar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  position: fixed;
-  top: 0;
-  height: 60px;
-  width: 100vw;
-  padding: 0px 100px;
-  background-color: white;
-  box-shadow: 11px 0 18px 0px #72727226;
-  z-index: 11;
-  .left-buttons {
-    display: flex;
-    img {
-      cursor: pointer;
-      max-height: 55px;
-    }
+  gap: 12px 40px;
+  width: var(--content-width);
+  height: calc(var(--header-height) - 1px);
+  margin: 0 auto;
+  &.wide {
+    width: auto;
+    margin: 0 24px;
   }
+}
 
-  .right-buttons {
+.links {
+  display: flex;
+  align-self: stretch;
+  gap: 28px;
+  a {
+    position: relative;
     display: flex;
     align-items: center;
-    .mail-icon {
-      color: $primary-icon;
-      margin-right: 15px;
-      cursor: pointer;
-      padding: 5px;
-      &:hover {
-        background-color: $primary-15;
-        border-radius: 50%;
-      }
+    color: $textColorLight;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background-color: $primary;
+      transform: scaleX(0);
+      transition: transform 0.2s;
     }
-    .profile-dropdown {
-      position: relative;
-
-      .profile-button {
-        background-color: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        margin: 0;
-
-        img {
-          width: 20px;
-          height: 20px;
-          border-radius: 50%;
-        }
-      }
-
-      .dropdown-content {
-        display: none;
-        position: absolute;
-        top: 50px;
-        right: 0;
-        background-color: #fff;
-        min-width: 150px;
-        z-index: 1;
-        border-radius: $borderRadiusLight;
-        box-shadow: $boxShadowLight;
-        a {
-          color: #000;
-          text-decoration: none;
-          display: flex;
-          align-items: center;
-          padding: 5px 10px;
-          gap: 8px;
-          flex-wrap: nowrap;
-          white-space: nowrap;
-          cursor: pointer;
-          color: $textColor;
-          &:hover {
-            background-color: #eee;
-          }
-        }
-      }
-
-      &:hover .dropdown-content {
-        display: block;
-      }
+    &:hover,
+    &.active {
+      color: $primary;
+    }
+    &.active::after {
+      transform: scaleX(1);
+    }
+    &:focus-visible {
+      outline-offset: -3px;
     }
   }
 }
 
-@media (max-width: $breakpoint-md) {
+.logo {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: $borderRadiusLight;
+  color: $primary;
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+// Misma forma que el selector de idioma.
+.mail-link,
+.profile-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusLight;
+  background: none;
+  color: $primary;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: $primary;
+    background-color: $primary-15;
+  }
+}
+
+.mail-link .material-icons-outlined {
+  font-size: 22px;
+}
+
+.profile-button {
+  padding: 0 8px 0 6px;
+  color: $textColor;
+  font-weight: 600;
+  .name {
+    overflow: hidden;
+    max-width: 14ch;
+    text-overflow: ellipsis;
+  }
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    color: $svgColor;
+    font-size: 18px;
+  }
+  ::ng-deep .avatar.default {
+    background-color: $primary;
+    color: $onPrimary;
+  }
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  max-width: 280px;
+  padding: 8px 12px 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid $borderGrey;
+  span {
+    overflow: hidden;
+    color: $textColorLight;
+    font-size: 14px;
+    text-overflow: ellipsis;
+  }
+}
+
+.separator {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid $borderGrey;
+  opacity: 1;
+}
+
+// En tableta solo cabe el primer enlace.
+@media (max-width: $breakpoint-lg - 0.02px) {
+  .links a:not(:first-child) {
+    display: none;
+  }
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
   .nav-bar {
-    padding: 20px;
-    &.isRole {
-      padding-left: 70px;
+    gap: 12px;
+    &.wide {
+      margin: 0 16px;
     }
+  }
+  // Sin sitio: en el móvil se llega desde la portada y el menú de usuario.
+  .links {
+    display: none;
+  }
+  .actions {
+    --button-padding: 12px;
+    gap: 6px;
+  }
+  // En el móvil el correo ya está en la barra inferior y en el menú de usuario.
+  .mail-link {
+    display: none;
+  }
+  // Sin sitio para el nombre, pero se sigue leyendo en voz alta.
+  .profile-button {
+    position: relative;
+    .name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+// En pantallas muy estrechas basta con el acceso: el registro está enlazado ahí.
+@media (max-width: 360px) {
+  .signup {
+    display: none;
   }
 }

@@ -1,57 +1,62 @@
+@use 'colors' as *;
+@use 'variables' as *;
 @use 'breakpoints' as *;
 
-.language-selector {
-  margin-right: 15px;
-  position: relative;
-  height: 100%;
-
-  img {
-    height: 100%;
-    width: 25px;
-    cursor: pointer;
-  }
-}
-
-.language-options {
-  display: flex !important;
+.language-button {
+  display: flex;
   align-items: center;
-  position: absolute;
-  top: 0;
-  right: 100%;
-  width: 0;
-  height: 50px;
-  padding: 10px;
-  transition: width 0.3s ease;
-
-  &.show {
-    width: 100px;
+  gap: 4px;
+  height: 44px;
+  padding: 0 8px 0 10px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusLight;
+  background: none;
+  color: $textColor;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: $primary;
+    background-color: $primary-15;
   }
-
-  .language-option {
-    margin: 5px;
-    width: 35px;
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    color: $svgColor;
+    font-size: 18px;
+  }
+  img {
+    margin-right: 4px;
   }
 }
 
-@media (max-width: $breakpoint-md) {
-  .language-options {
-    top: 45px;
-    right: 0px;
-    flex-direction: column;
-    width: 25px;
-    height: 0;
-    padding: 0;
-    overflow: hidden;
-    transition: height 0.3s ease;
+img {
+  width: 24px;
+  height: 24px;
+}
 
-    &.show {
-      width: 25px;
-      height: 120px;
-    }
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  .material-icons {
+    margin-left: auto;
+    color: $primary;
+    font-size: 20px;
+  }
+}
 
-    .language-option {
-      margin: 5px;
-      width: 100% !important;
+// En el móvil basta con la bandera.
+@media (max-width: $breakpoint-sm) {
+  .language-button {
+    gap: 0;
+    padding: 0 6px;
+    > span {
+      display: none;
     }
   }
 }

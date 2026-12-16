@@ -1,0 +1,24 @@
+@use 'colors' as *;
+@use 'variables' as *;
+
+button {
+  display: flex;
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background-color: $surface;
+  box-shadow: $boxShadowLight;
+  color: $svgColor;
+  cursor: pointer;
+  &:hover,
+  &.liked {
+    color: $accent;
+  }
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+  mat-icon {
+    font-size: 22px;
+  }
+}

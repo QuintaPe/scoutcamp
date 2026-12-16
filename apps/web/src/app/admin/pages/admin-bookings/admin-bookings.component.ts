@@ -1,74 +1,85 @@
-import { Component, OnInit, inject, TemplateRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, inject, TemplateRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { AuthService } from '@app/auth/services/auth.service';
-import { Camping } from '@app/core/models/camping';
-import { PopupComponent } from '@app/shared/components/popup/popup.component';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import { UserService } from '@app/user/services/user.service';
+import { campingMedia } from '@app/camping/components/media-cells';
+import { BookingStatusComponent } from '@app/camping/components/booking-status/booking-status.component';
+import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
+import { ListToolbarComponent } from '@shared/components/list-toolbar/list-toolbar.component';
+import { daysBetweenDates, formatNumber, formatRange, getFullName } from '@utils/functions';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { daysBetweenDates, formatDate, formatNumber, getFullName } from '@utils/functions';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
 import { TableComponent } from '../../../shared/components/table/table.component';
-import { AvatarComponent } from '../../../shared/components/Avatar/avatar.component';
-import { CampingRowComponent } from '../../../camping/components/camping-row/camping-row.component';
-import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
 
 @Component({
     selector: 'app-admin-bookings',
     templateUrl: './admin-bookings.component.html',
     styleUrl: './admin-bookings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [PanelComponent, TableComponent, AvatarComponent, CampingRowComponent, InputTextComponent, TranslatePipe]
+    imports: [BookingDetailComponent, ListToolbarComponent, PanelComponent, TableComponent, TranslatePipe]
 })
 
-export class AdminBookingsComponent implements OnInit {
+export class AdminBookingsComponent implements OnInit, OnChanges {
+  /** Búsqueda y filtro, de la dirección. */
+  @Input() q?: string;
+  @Input() filter?: string;
+  protected refresh = 0;
+  protected readonly options = [
+    { value: '', name: 'list.allBookings' },
+    { value: 'pending', name: 'list.pending' },
+    { value: 'accepted', name: 'list.accepted' },
+    { value: 'rejected', name: 'list.rejected' },
+    { value: 'cancelled', name: 'list.cancelled' },
+  ];
+
   protected columns:any = []
   protected translate = inject(TranslateService);
   protected userService = inject(UserService);
   protected authService = inject(AuthService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
   protected actualBooking: any = null;
   readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
 
-  protected formatDate = formatDate;
-  protected daysBetweenDates = daysBetweenDates;
-  protected getFullName = getFullName;
 
   setColumns = () => {
     this.columns = [
       {
-        field: 'camping',
-        name: this.translate.instant('campsite.lodging'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (camping: Camping) => camping.name,
+        type: 'media',
+        name: this.translate.instant('campsite.campsite'),
+        media: ({ camping }: any) => campingMedia(camping),
+      },
+      {
+        type: 'text',
+        name: this.translate.instant('list.bookedBy'),
+        text: ({ user }: any) => ({ title: getFullName(user?.attributes).trim() || '—', subtitle: user?.email }),
       },
       {
         field: 'entryDate',
-        name: this.translate.instant('campsite.entryDate'),
-        sort: 'asc',
+        type: 'text',
+        name: this.translate.instant('list.stay'),
         sortable: true,
-        preRender: (entryDate: Date) => formatDate(entryDate),
-      },
-      {
-        field: 'exitDate',
-        name: this.translate.instant('campsite.exitDate'),
-        sort: 'asc',
-        sortable: true,
-        preRender: (exitDate: Date) => formatDate(exitDate),
+        text: ({ entryDate, exitDate }: any) => {
+          const nights = daysBetweenDates(exitDate, entryDate);
+          return {
+            title: formatRange(entryDate, exitDate, this.translate.getCurrentLang() ?? 'es'),
+            subtitle: `${nights} ${this.translate.instant(nights === 1 ? 'campsite.night' : 'campsite.nights')}`,
+          };
+        },
       },
       {
         field: 'totalCost',
         name: this.translate.instant('campsite.price'),
-        sort: 'asc',
         sortable: true,
-        preRender: (price: number) => formatNumber(price, { currency: '€' }),
+        preRender: (price: number) => formatNumber(price, { currency: ' €' }),
       },
       {
         field: 'status',
         name: this.translate.instant('campsite.status'),
-        sort: 'asc',
         sortable: true,
-        preRender: (status: string) => this.translate.instant('campsite.' + status),
+        type: 'component',
+        component: BookingStatusComponent,
+        componentInputs: ({ status }: any) => ({ status }),
+        componentOutputs: () => ({}),
       },
       {
         type: 'menu',
@@ -79,12 +90,6 @@ export class AdminBookingsComponent implements OnInit {
             text: this.translate.instant('common.view'),
             onClick: this.showBookInfo,
           },
-          // {
-          //   icon: 'cancel',
-          //   text: this.translate.instant('campsite.cancelBooking'),
-          //   onClick: this.cancelBooking,
-          //   hidden: (row: any) => row.status === 'cancelled'
-          // },
         ],
       },
     ];
@@ -95,26 +100,24 @@ export class AdminBookingsComponent implements OnInit {
     this.translate.onLangChange.subscribe(() => this.setColumns());
   }
 
-  getUserBookings = async (
-    page: number,
-    size: number,
-    search: string,
-    filters: any,
-    sort: string
-  ) => {
+  ngOnChanges(changes: SimpleChanges): void {
+    // La primera carga la hace la propia tabla.
+    if (Object.values(changes).some((change) => !change.firstChange)) {
+      this.refresh += 1;
+    }
+  }
+
+  getBookings = (page: number, size: number, _search: string, _filters: unknown, sort: string) => {
     return this.userService.getUserBooking(this.authService.user._id, {
-      page, size, search, filters, sort,
-    })
+      page, size, search: this.q, filters: this.filter ? { status: this.filter } : {}, sort: sort || '-entryDate',
+    });
   };
 
-  showBookInfo = (id: string, row: any) => {
+  showBookInfo = (_id: string, row: any) => {
     this.actualBooking = row;
-    this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('campsite.viewBooking'),
-        template: this.popupInfoTemplate(),
-      },
-      width: '80vw',
-    });
+    this.popupService.open(
+      this.translate.instant('campsite.bookingData'),
+      this.popupInfoTemplate(),
+    );
   }
 }

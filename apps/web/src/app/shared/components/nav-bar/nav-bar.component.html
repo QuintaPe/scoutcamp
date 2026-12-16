@@ -1,79 +1,71 @@
-<!-- Navbar -->
-<nav class="nav-bar" [class.isRole]="isRole">
-  <div class="left-buttons">
-    <img
-      src="assets/svg/logo-text.svg"
-      alt="ScoutCamp-logo"
-      (click)="router.navigateByUrl('/')"
-      />
-  </div>
-  <div class="right-buttons">
+<header>
+  <div class="nav-bar" [class.wide]="wide">
+  <a class="logo" [routerLink]="homeUrl" aria-label="ScoutCamp">
+    <app-logo [compact]="!authService.user" />
+  </a>
+
+  @if (links.length) {
+    <nav class="links" [attr.aria-label]="'common.mainMenu' | translate">
+      @for (link of links; track link.url) {
+        <a [routerLink]="link.url" routerLinkActive="active" ariaCurrentWhenActive="page">{{ link.label | translate }}</a>
+      }
+    </nav>
+  }
+
+  <div class="actions">
     <app-language-selector />
-    @if (authService.user) {
-      <span class="material-icons-outlined mail-icon"
-        [routerLink]="[authService.user.role, 'conversations']"
+    @if (authService.user; as user) {
+      <a
+        class="mail-link"
+        [routerLink]="['/', user.role, 'conversations']"
+        [attr.aria-label]="'internalMail.internalMail' | translate"
         >
-        mail
-      </span>
-    }
-    @if (!authService.user) {
-      <div class="d-flex align-items-center">
-        <app-button
-          [text]="'auth.login' | translate"
-          color="secondary"
-          (onClick)="router.navigateByUrl(LOGIN_URL)"
+        <span class="material-icons-outlined" aria-hidden="true">mail</span>
+      </a>
+      <button
+        type="button"
+        class="profile-button"
+        [matMenuTriggerFor]="userMenu"
+        [attr.title]="'common.userMenu' | translate"
+        >
+        <app-avatar
+          aria-hidden="true"
+          [title]="user.attributes.firstname"
+          [size]="32"
+          [src]="user.attributes.avatar?._id ?? ''"
           />
-        <app-button
-          [text]="'auth.signup' | translate"
-          (onClick)="router.navigateByUrl(SIGNUP_URL)"
-          class="ms-2"
-          />
-      </div>
-    }
-    @if (authService.user) {
-      <div class="profile-dropdown">
-        <button class="profile-button">
-          <app-avatar
-            [title]="authService.user.attributes.firstname"
-            [size]="50"
-            [src]="$safeNavigationMigration(authService.user.attributes.avatar?._id)"
-            />
-        </button>
-        <div class="dropdown-content">
-          @if (authService.user.role === 'manager') {
-            <a
-              [routerLink]="[authService.user.role, 'campings']"
-              >
-              <span class="material-icons-outlined">forest</span>
-              {{ "user.myCampings" | translate }}
-            </a>
-          }
-          @if (authService.user.role === 'user') {
-            <a
-              [routerLink]="[authService.user.role, 'bookings']"
-              >
-              <span class="material-icons-outlined">sticky_note_2</span>
-              {{ "user.myBookings" | translate }}
-            </a>
-          }
-          @if (authService.user.role === 'user') {
-            <a
-              [routerLink]="[authService.user.role, 'favorites']"
-              >
-              <span class="material-icons-outlined">favorite_border</span>
-              {{ "campsite.favorites" | translate }}
-            </a>
-          }
-          <a [routerLink]="[authService.user.role, 'profile']">
-            <span class="material-icons-outlined">person</span>
-            {{ "user.profile" | translate }}
-          </a>
-          <a [routerLink]="['auth', 'logout']">
-            <mat-icon>logout</mat-icon>
-            {{ "auth.logout" | translate }}
-          </a>
+        <span class="name">{{ user.attributes.firstname }}</span>
+        <mat-icon aria-hidden="true">expand_more</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <div class="user-info">
+          <strong>{{ user.attributes.firstname }} {{ user.attributes.lastname }}</strong>
+          <span>{{ user.email }}</span>
         </div>
-      </div>
+        @for (item of navItems[user.role]; track item.path) {
+          <a mat-menu-item [routerLink]="['/', user.role, item.path]">
+            <mat-icon fontSet="material-icons-outlined">{{ item.icon }}</mat-icon>
+            <span>{{ item.label | translate }}</span>
+          </a>
+        }
+        <hr class="separator" />
+        <button mat-menu-item (click)="authService.logout()">
+          <mat-icon>logout</mat-icon>
+          <span>{{ 'auth.logout' | translate }}</span>
+        </button>
+      </mat-menu>
+    } @else {
+      <app-button
+        [text]="'auth.login' | translate"
+        color="secondary"
+        (onClick)="router.navigateByUrl(LOGIN_URL)"
+        />
+      <app-button
+        class="signup"
+        [text]="'auth.signup' | translate"
+        (onClick)="router.navigateByUrl(SIGNUP_URL)"
+        />
     }
   </div>
-</nav>
+  </div>
+</header>

@@ -1,7 +1,8 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy, output } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, output } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
+import { nextInputId } from '../input-id';
 
 @Component({
     selector: 'app-input-text-area',
@@ -18,13 +19,13 @@ export class InputTextAreaComponent {
   @Input() preText:string = '';
   @Input() placeholder:string = '';
   @Input() isRequired:boolean = false;
-  @Input() isDisabled:boolean = false;
   @Input() value: string = '';
   @Input() control: any = null;
   @Input() name: string = '';
   @Input() error: string = '';
   @Input() loading:boolean = false;
   readonly valueChange = output<string>();
+  protected readonly inputId = nextInputId();
 
 
 

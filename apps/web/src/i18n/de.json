@@ -1,5 +1,221 @@
 {
+  "list": {
+    "searchUsers": "Nach Name oder E-Mail suchen",
+    "searchCampings": "Nach Name oder Ort suchen",
+    "searchBookings": "Nach Campingplatz oder Person suchen",
+    "clear": "Suche löschen",
+    "filter": "Filtern",
+    "all": "Alle",
+    "users": "Benutzer",
+    "managers": "Verwalter",
+    "admins": "Administratoren",
+    "allBookings": "Alle",
+    "pending": "Ausstehend",
+    "accepted": "Angenommen",
+    "rejected": "Abgelehnt",
+    "cancelled": "Storniert",
+    "since": "Registriert",
+    "manager": "Verwalter",
+    "bookedBy": "Gebucht von",
+    "stay": "Aufenthalt"
+  },
+  "management": {
+    "publicPage": "Öffentliche Seite",
+    "conversation": "Unterhaltung",
+    "read": "Gelesen",
+    "you": "Du",
+    "toAnswer": "Zu beantworten",
+    "upcoming": "Bevorstehend",
+    "past": "Vergangen",
+    "here": "Gerade vor Ort",
+    "nextArrival": "Nächste Anreise",
+    "none": "Keine geplant",
+    "accepted": "Angenommene Buchungen",
+    "answer": "Buchungen beantworten",
+    "viewBookings": "Buchungen ansehen",
+    "viewPage": "Seite ansehen",
+    "writeGroup": "Der Gruppe schreiben",
+    "reject": "Ablehnen"
+  },
+  "dialogs": {
+    "acceptBooking": {
+      "title": "Buchung annehmen",
+      "text": "{{name}}, vom {{entry}} bis {{exit}}. Wir informieren die Gruppe per E-Mail.",
+      "back": "Zurück",
+      "action": "Annehmen"
+    },
+    "rejectBooking": {
+      "title": "Buchung ablehnen",
+      "text": "{{name}}, vom {{entry}} bis {{exit}}. Wir informieren die Gruppe per E-Mail. Danach kannst du sie nicht mehr annehmen.",
+      "back": "Zurück",
+      "action": "Ablehnen"
+    },
+    "cancelBooking": {
+      "title": "Deine Buchung stornieren",
+      "text": "{{name}}, vom {{entry}} bis {{exit}}. Wir informieren den Campingplatz. Das lässt sich nicht rückgängig machen.",
+      "back": "Behalten",
+      "action": "Stornieren"
+    },
+    "cancelGroupBooking": {
+      "title": "Buchung stornieren",
+      "text": "{{name}}, vom {{entry}} bis {{exit}}. Wir informieren die Gruppe per E-Mail. Das lässt sich nicht rückgängig machen.",
+      "back": "Behalten",
+      "action": "Stornieren"
+    },
+    "deleteCamping": {
+      "title": "Campingplatz löschen",
+      "text": "„{{name}}“ wird mit allen Unterkünften gelöscht. Das lässt sich nicht rückgängig machen.",
+      "back": "Zurück",
+      "action": "Löschen"
+    },
+    "deleteUser": {
+      "title": "Benutzer löschen",
+      "text": "Das Konto von {{name}} wird gelöscht. Das lässt sich nicht rückgängig machen.",
+      "back": "Zurück",
+      "action": "Löschen"
+    },
+    "leave": {
+      "title": "Nicht gespeicherte Änderungen",
+      "text": "Wenn du jetzt gehst, gehen sie verloren.",
+      "back": "Weiter bearbeiten",
+      "action": "Ohne Speichern gehen"
+    },
+    "booked": {
+      "title": "Buchung gesendet",
+      "text": "Der Campingplatz muss sie noch annehmen. Wir schreiben dir, sobald er antwortet.",
+      "action": "Meine Buchungen"
+    },
+    "recoverySent": {
+      "title": "Sieh in dein Postfach",
+      "text": "Wir haben dir eine Anleitung zum Ändern des Passworts geschickt.",
+      "action": "Verstanden"
+    },
+    "passwordChanged": {
+      "title": "Passwort geändert",
+      "text": "Du kannst dich jetzt mit dem neuen anmelden.",
+      "action": "Anmelden"
+    }
+  },
+  "details": {
+    "info": {
+      "title": "Name und Beschreibung",
+      "hint": "Das Erste, was Gruppen lesen. Erzähle, was ihn besonders macht."
+    },
+    "photos": {
+      "title": "Fotos",
+      "hint": "Mindestens 3. Zeige die Umgebung, die Unterkünfte und die Gemeinschaftsbereiche."
+    },
+    "map": {
+      "title": "Punkt auf der Karte",
+      "hint": "Suche den Ort oder klicke auf die Karte. Wir füllen die Adresse für dich aus."
+    },
+    "address": {
+      "title": "Adresse",
+      "hint": "Prüfe sie: Gruppen nutzen sie für die Anreise."
+    },
+    "hours": {
+      "title": "Zeiten",
+      "hint": "Optional. Wann Gruppen ankommen können und abreisen müssen.",
+      "from": "Von",
+      "to": "Bis"
+    },
+    "contact": {
+      "title": "Kontakt des Campingplatzes",
+      "hint": "Optional. Nur Gruppen mit angenommener Buchung sehen ihn."
+    },
+    "amenities": {
+      "hint": "Was die Gruppe bei der Ankunft vorfindet.",
+      "example": "Zum Beispiel: ausgestattete Küche für 60 Personen",
+      "kitchen": "Ausgestattete Küche",
+      "showers": "Warme Duschen",
+      "dining": "Überdachter Speisebereich",
+      "power": "Strom",
+      "parking": "Parkplatz",
+      "campfire": "Lagerfeuerplatz"
+    },
+    "rules": {
+      "hint": "Was während des Aufenthalts zu beachten ist.",
+      "example": "Zum Beispiel: Nachtruhe ab 23:00 Uhr",
+      "silence": "Nachtruhe ab 23:00 Uhr",
+      "fire": "Feuer nur an der markierten Stelle",
+      "pets": "Keine Haustiere erlaubt",
+      "waste": "Müll bei der Abreise mitnehmen"
+    },
+    "nearestLocations": {
+      "hint": "Orte, Geschäfte und Gesundheitszentren, mit Entfernung.",
+      "example": "Zum Beispiel: Supermarkt und Arzt in 5 km"
+    }
+  },
+  "photos": {
+    "drop": "Ziehe deine Fotos hierher",
+    "choose": "oder wähle sie auf deinem Gerät aus",
+    "limits": "JPG, PNG oder WebP. Du kannst mehrere auf einmal hinzufügen.",
+    "addMore": "Fotos hinzufügen",
+    "release": "Zum Hinzufügen loslassen",
+    "cover": "Titelbild",
+    "makeCover": "Als Titelbild verwenden",
+    "sortHint": "Ziehe die Fotos, um sie zu sortieren. Das erste ist das Titelbild.",
+    "missing": "Es fehlen noch {{count}} Fotos.",
+    "missingOne": "Es fehlt noch 1 Foto.",
+    "uploading": "Wird hochgeladen",
+    "failed": "Hochladen fehlgeschlagen",
+    "tooBig": "Zu groß (max. 5 MB)",
+    "wrongType": "Nur JPG, PNG oder WebP"
+  },
+  "empty": {
+    "results": {
+      "title": "Keine Ergebnisse",
+      "text": "Versuche eine andere Suche oder einen anderen Filter."
+    },
+    "generic": {
+      "title": "Hier ist noch nichts",
+      "text": "Sobald es etwas gibt, erscheint es in dieser Liste."
+    },
+    "bookings": {
+      "title": "Du hast noch keine Buchungen",
+      "text": "Suche einen Campingplatz, wähle die Daten und frage deinen Platz an."
+    },
+    "campingBookings": {
+      "title": "Noch keine Buchungen",
+      "text": "Wenn jemand kommen möchte, kannst du die Buchung hier annehmen oder ablehnen."
+    },
+    "favorites": {
+      "title": "Speichere, was dir gefällt",
+      "text": "Tippe auf das Herz eines Campingplatzes, um ihn schnell wiederzufinden."
+    },
+    "conversations": {
+      "title": "Du hast keine Unterhaltungen",
+      "text": "Du kannst einem Campingplatz über deine Buchung schreiben."
+    },
+    "adminConversations": {
+      "title": "Noch kein Kontakt zur Verwaltung",
+      "text": "Nachrichten der Gruppen findest du beim jeweiligen Campingplatz."
+    },
+    "campingConversations": {
+      "title": "Noch keine Nachrichten",
+      "text": "Fragen der Gruppen erscheinen hier."
+    },
+    "campings": {
+      "title": "Füge deinen ersten Campingplatz hinzu",
+      "text": "Veröffentliche ihn mit Fotos und Unterkünften, um Buchungen zu erhalten."
+    },
+    "lodgings": {
+      "title": "Es fehlen die Unterkünfte",
+      "text": "Füge die erste hinzu, damit gebucht werden kann."
+    },
+    "search": {
+      "title": "Kein passender Campingplatz",
+      "text": "Versuche andere Daten, weniger Personen oder eine andere Gegend."
+    }
+  },
   "user": {
+    "upcomingBookings": "Anstehend",
+    "pastBookings": "Vergangen und storniert",
+    "personalData": "Persönliche Daten",
+    "personalDataHint": "Campingplätze sehen sie, wenn du buchst oder ihnen schreibst.",
+    "preferences": "Einstellungen",
+    "preferencesHint": "Die Sprache der Website und der E-Mails, die wir dir senden.",
+    "saveChanges": "Änderungen speichern",
     "firstname": "Vorname",
     "lastname": "Nachname",
     "birthDate": "Geburtsdatum",
@@ -17,20 +233,63 @@
     }
   },
   "campsite": {
+    "checkInTime": "Anreise",
+    "checkOutTime": "Abreise",
+    "contactEmail": "Kontakt-E-Mail",
+    "details": "Details",
+    "privateBath": "Privates Bad",
+    "unitsHint": "Jede wird einzeln gebucht. Gib ihnen die Namen, die ihr verwendet.",
+    "addUnit": "Einheit hinzufügen",
+    "reviewQuestion": "Wie war der Aufenthalt?",
+    "chooseScore": "Wähle eine Bewertung",
+    "reviewText": "Erzähl davon (optional)",
+    "reviewHint": "Sie erscheint auf der Seite des Campingplatzes und kann nicht geändert werden.",
+    "sendReview": "Bewertung senden",
+    "scores": {
+      "1": "Sehr schlecht",
+      "2": "Schlecht",
+      "3": "Mittelmäßig",
+      "4": "Gut",
+      "5": "Ausgezeichnet"
+    },
+    "writeTo": "Campingplatz anschreiben",
+    "explore": "Campingplätze ansehen",
+    "type": "Typ",
+    "streetNumber": "Nummer",
+    "community": "Region",
+    "coords": "Punkt auf der Karte",
+    "changeSelection": "Daten oder Unterkünfte ändern",
+    "bookingInfo": "Der Lagerplatz muss die Buchung annehmen. Es wird jetzt nichts berechnet.",
+    "people": "Personen",
+    "from": "Ab",
+    "perNight": "/ Nacht",
+    "night": "Nacht",
+    "nights": "Nächte",
+    "featured": "Ausgewählte Lagerplätze",
+    "seeAll": "Alle ansehen",
+    "allCampsites": "Alle Lagerplätze",
+    "heroTitle": "Finde einen Lagerplatz für deine Gruppe",
+    "heroText": "Suche Pfadfinderzentren und Lagerplätze, wähle deine Daten und buche.",
+    "bookStay": "Buche deinen Aufenthalt",
+    "pickDates": "Wähle deine Daten, um freie Unterkünfte zu sehen.",
+    "noLodgings": "An diesen Daten ist nichts mehr frei. Versuche andere.",
+    "availables": "{{ count }} frei",
+    "addFavorite": "Zu Favoriten hinzufügen",
+    "removeFavorite": "Aus Favoriten entfernen",
+    "about": "Über den Lagerplatz",
+    "addOne": "Hinzufügen",
+    "removeOne": "Entfernen",
+    "managerText": "Veröffentliche deine Anlage und verwalte Buchungen an einem Ort.",
     "campsite": "Campingplatz",
     "campsites": "Campingplätze",
     "favorites": "Favoriten",
-    "availableCampsitesList": "Liste verfügbarer Campingplätze",
     "createCampsite": "Campingplatz erstellen",
     "updateCampsite": "Campingplatz aktualisieren",
     "showingCampsitesNear": "Zeige Campingplätze in der Nähe von",
-    "deleteQuestion": "Sind Sie sicher, dass Sie diesen Campingplatz löschen möchten?",
-    "lodging": "Unterkunft",
     "lodgings": "Unterkünfte",
     "addLodging": "Unterkunft hinzufügen",
     "editLodging": "Unterkunft bearbeiten",
     "book": "Buchen",
-    "booking": "Buchung",
     "bookings": "Buchungen",
     "name": "Name",
     "description": "Beschreibung",
@@ -48,25 +307,15 @@
     "postalCode": "Postleitzahl",
     "info": "Informationen",
     "location": "Standort",
-    "addNameDescription": "Geben Sie einen Namen und eine Beschreibung für Ihren Campingplatz ein",
-    "addImages": "Fügen Sie mindestens 3 Bilder Ihres Campingplatzes hinzu",
-    "addLocation": "Klicken Sie auf die Karte, um den Standort Ihres Campingplatzes zu markieren",
     "feePerNight": "Preis pro Nacht",
     "size": "Größe (m²)",
     "capacity": "Kapazität",
     "search": "Suche",
     "unit": "Einheit",
     "units": "Einheiten",
-    "confirmDeleteBooking": "Sind Sie sicher, dass Sie diese Buchung löschen möchten?",
-    "confirmAcceptBooking": "Sind Sie sicher, dass Sie diese Buchung akzeptieren möchten?",
-    "confirmRejectBooking": "Sind Sie sicher, dass Sie diese Buchung ablehnen möchten?",
-    "confirmCancelBooking": "Sind Sie sicher, dass Sie diese Buchung stornieren möchten?",
-    "acceptBooking": "Buchung akzeptieren",
-    "rejectBooking": "Buchung ablehnen",
     "cancelBooking": "Buchung stornieren",
     "entryDate": "Eintrittsdatum",
     "exitDate": "Austrittsdatum",
-    "totalNights": "Anzahl der Nächte",
     "bookingData": "Buchungsdaten",
     "leaderData": "Kontaktinformationen des Pfadfindergruppenleiters",
     "reviews": "Bewertungen",
@@ -76,7 +325,6 @@
     "addReview": "Bewertung hinzufügen",
     "yourReview": "Ihre Bewertung",
     "gallery": "Galerie",
-    "morePhotos": "Mehr Fotos",
     "beds": "Betten",
     "single": "Einzelbetten",
     "double": "Doppelbetten",
@@ -85,21 +333,20 @@
     "toilets": "Toiletten",
     "showers": "Duschen",
     "private": "Privat",
-    "other": "Andere",
-    "bookedSuccessfully": "Die Buchung wurde erfolgreich durchgeführt",
     "price": "Preis",
     "viewBooking": "Buchung anzeigen",
-    "reviewCamping": "Campingplatz bewerten",
-    "rating": "Bewertung",
     "status": "Status",
     "pending": "Ausstehend",
     "accepted": "Akzeptiert",
     "rejected": "Abgelehnt",
-    "cancelled": "Storniert",
-    "sendMessage": "Nachricht senden",
-    "campingManagement": "Campingplatzverwaltung"
+    "cancelled": "Storniert"
   },
   "auth": {
+    "step": "Schritt {{ current }} von {{ total }}",
+    "newPassword": "Neues Passwort wählen",
+    "requestNewLink": "Neuen Link anfordern",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
     "login": "Anmelden",
     "createAccount": "Konto erstellen",
     "createManagerAccount": "Managerkonto erstellen",
@@ -123,15 +370,16 @@
     "addYouCampsiteQuestion": "Möchten Sie Ihren Campingplatz hinzufügen?",
     "forgotYourPassword": "Passwort vergessen?",
     "recoveryPassword": "Passwort wiederherstellen",
-    "recoveryPasswordMessage": "Sie erhalten Anweisungen zur Wiederherstellung des Passworts in Ihrer E-Mail",
-    "recoveryPasswordSended": "Die Anweisungen zur Passwortwiederherstellung wurden an Ihre E-Mail gesendet",
-    "recoveryPasswordSuccessfully": "Ihr Passwort wurde erfolgreich geändert"
+    "recoveryPasswordMessage": "Sie erhalten Anweisungen zur Wiederherstellung des Passworts in Ihrer E-Mail"
   },
   "input": {
-    "placeholderFileZone": "Dateien hier ablegen oder in den markierten Bereich klicken",
     "enterYourAvatar": "Ihr Avatar hochladen"
   },
   "internalMail": {
+    "write": "Nachricht schreiben…",
+    "messages": "Nachrichten",
+    "unread": "Ungelesen",
+    "firstMessage": "Schreibe die erste Nachricht.",
     "internalMail": "Interne E-Mail",
     "chatWithAdmin": "Chat mit einem Administrator",
     "subject": "Betreff",
@@ -139,6 +387,9 @@
     "campingConversationsInfo": "Die Gespräche mit den Benutzern befinden sich in jedem Campingplatz"
   },
   "errors": {
+    "lodgings_unavailable": "Deine Auswahl ist nicht mehr frei. Geh zurück zum Lagerplatz und wähle etwas anderes.",
+    "invalid_token": "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es in einigen Minuten erneut.",
     "required": "Das Feld {{ field }} darf nicht leer sein",
     "requiredTerms": "Sie müssen die Nutzungsbedingungen akzeptieren",
     "pattern": "Das Feld {{ field }} ist ungültig",
@@ -155,9 +406,40 @@
     "fr": "Französisch",
     "de": "Deutsch"
   },
+  "calendar": {
+    "calendar": "Kalender",
+    "open": "Kalender öffnen",
+    "close": "Kalender schließen",
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "prevYear": "Vorheriges Jahr",
+    "nextYear": "Nächstes Jahr",
+    "prevYears": "Vorherige 24 Jahre",
+    "nextYears": "Nächste 24 Jahre",
+    "chooseDate": "Datum auswählen",
+    "chooseMonth": "Monat und Jahr auswählen"
+  },
   "common": {
-    "title": "Willkommen bei ScoutCamp!",
-    "slogan": "Erkunde Abenteuer, Reserviere Erinnerungen: Dein Pfadfinderlager Portal",
+    "home": "Startseite",
+    "explore": "Entdecken",
+    "account": "Dein Konto",
+    "addCampsite": "Campingplatz eintragen",
+    "mainMenu": "Hauptmenü",
+    "collapseMenu": "Menü einklappen",
+    "expandMenu": "Menü ausklappen",
+    "userMenu": "Benutzermenü",
+    "footerMenu": "Links in der Fußzeile",
+    "breadcrumb": "Navigationspfad",
+    "actions": "Aktionen",
+    "close": "Schließen",
+    "loadError": "Die Daten konnten nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "of": "von",
+    "firstPage": "Erste Seite",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "lastPage": "Letzte Seite",
+    "slogan": "Finde dein nächstes Lager und nimm die Erinnerungen mit.",
     "name": "Name",
     "description": "Beschreibung",
     "email": "E-Mail",
@@ -174,22 +456,105 @@
     "update": "Aktualisieren",
     "delete": "Löschen",
     "accept": "Akzeptieren",
-    "confirm": "Bestätigen",
-    "cancel": "Abbrechen",
     "viewMore": "Mehr anzeigen",
     "viewLess": "Weniger anzeigen",
-    "creationDate": "Erstellungsdatum",
     "total": "Gesamt",
     "bookings": "Buchungen",
     "users": "Benutzer",
     "at": "bei",
     "empty": "Keine Elemente gefunden",
-    "selected": "Ausgewählt",
-    "unsavedChanges": "Sie haben nicht gespeicherte Änderungen. Möchten Sie wirklich verlassen?",
-    "yes": "Ja",
-    "no": "Nein",
-    "table": "Tabelle",
-    "calendar": "Kalender",
     "showPerPage": "Pro seite anzeigen"
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "intro": "Das sind die Regeln für die Nutzung von ScoutCamp. Mit einem Konto oder einer Buchung akzeptierst du sie.",
+    "updated": "Zuletzt aktualisiert: {{date}}",
+    "index": "Auf dieser Seite",
+    "summaryTitle": "Das Wichtigste",
+    "summary": {
+      "booking": "Eine Buchung ist verbindlich, sobald der Campingplatz sie annimmt.",
+      "payment": "ScoutCamp berechnet dir bei der Buchung nichts.",
+      "cancel": "Du kannst vor der Anreise über dein Konto stornieren.",
+      "data": "Der Campingplatz erhält nur die Daten, die er für euren Aufenthalt braucht."
+    },
+    "sections": {
+      "service": {
+        "title": "Was ScoutCamp ist",
+        "text": [
+          "ScoutCamp bringt Gruppen, die einen Platz zum Zelten suchen, mit Betreibern von Campingplätzen und Pfadfinderzentren zusammen.",
+          "Die Campingplätze gehören uns nicht und werden nicht von uns betrieben. Die Vereinbarung über jeden Aufenthalt besteht zwischen Gruppe und Campingplatz."
+        ]
+      },
+      "account": {
+        "title": "Dein Konto",
+        "text": [
+          "Zum Buchen oder Veröffentlichen eines Campingplatzes brauchst du ein Konto und musst volljährig sein. Deine Angaben müssen richtig und aktuell sein.",
+          "Bewahre dein Passwort sicher auf: Für alles, was über dein Konto geschieht, bist du verantwortlich. Wenn du glaubst, dass jemand Zugriff hatte, ändere es und gib uns Bescheid."
+        ]
+      },
+      "booking": {
+        "title": "Buchungen",
+        "text": [
+          "Mit einer Buchung sendest du eine Anfrage. Der Campingplatz kann sie annehmen oder ablehnen; die Antwort schicken wir dir per E-Mail.",
+          "Wer bucht, handelt im Namen der Gruppe und sorgt dafür, dass alle die Regeln des Campingplatzes kennen und einhalten."
+        ]
+      },
+      "payment": {
+        "title": "Preise und Zahlung",
+        "text": [
+          "Den angezeigten Preis legt der Campingplatz fest; er richtet sich nach Nächten und gewählten Unterkünften.",
+          "ScoutCamp berechnet bei der Buchung nichts. Wie und wann gezahlt wird, vereinbarst du direkt mit dem Campingplatz."
+        ]
+      },
+      "cancel": {
+        "title": "Stornierungen",
+        "text": [
+          "Du kannst vor dem Anreisetag unter „Meine Buchungen“ stornieren. Auch der Campingplatz kann eine angenommene Buchung stornieren, wenn er sie nicht erfüllen kann.",
+          "In beiden Fällen informieren wir die andere Seite per E-Mail. Wurde schon etwas bezahlt, regeln Gruppe und Campingplatz die Rückzahlung."
+        ]
+      },
+      "campsites": {
+        "title": "Wenn du einen Campingplatz betreibst",
+        "text": [
+          "Du sorgst dafür, dass Informationen, Fotos, Preise und Verfügbarkeit stimmen und dass die gesetzlich nötigen Genehmigungen und Versicherungen vorliegen.",
+          "Beantworte Anfragen so bald wie möglich und halte angenommene Buchungen ein."
+        ]
+      },
+      "conduct": {
+        "title": "Richtige Nutzung",
+        "text": [
+          "Nicht erlaubt sind das Auftreten als andere Person, falsche oder beleidigende Inhalte, Werbung und Versuche, auf fremde Daten zuzugreifen.",
+          "Wir können Inhalte entfernen oder Konten schließen, die gegen diese Bedingungen verstoßen."
+        ]
+      },
+      "content": {
+        "title": "Bewertungen und Fotos",
+        "text": [
+          "Bewertungen müssen eine eigene Erfahrung schildern. Sie sind öffentlich und lassen sich nach dem Senden nicht ändern.",
+          "Was du veröffentlichst, bleibt deins, aber du erlaubst uns, es auf ScoutCamp zu zeigen. Lade nur Fotos hoch, die du nutzen darfst, und frage die abgebildeten Personen, besonders bei Minderjährigen."
+        ]
+      },
+      "data": {
+        "title": "Deine Daten",
+        "text": [
+          "Wir nutzen deine Daten für dein Konto, deine Buchungen und Nachrichten. Bei einer Buchung erhält der Campingplatz deinen Namen und die angegebenen Kontaktdaten.",
+          "In deinem Profil kannst du deine Daten ansehen und korrigieren. Für eine Kopie oder die Löschung schreib der Verwaltung über die interne Post."
+        ]
+      },
+      "liability": {
+        "title": "Haftung",
+        "text": [
+          "Wir arbeiten daran, dass die Website gut läuft, können aber nicht garantieren, dass sie immer verfügbar oder fehlerfrei ist.",
+          "Der Zustand der Anlagen und der Ablauf des Aufenthalts liegen bei Campingplatz und Gruppe. Deine gesetzlichen Rechte werden dadurch nicht eingeschränkt."
+        ]
+      },
+      "changes": {
+        "title": "Änderungen und Kontakt",
+        "text": [
+          "Wir können diese Bedingungen aktualisieren. Über wichtige Änderungen informieren wir dich, bevor sie gelten.",
+          "Es gilt das Recht des Landes, aus dem der Dienst angeboten wird; dein Verbraucherschutz am Wohnort bleibt bestehen. Bei Fragen schreib der Verwaltung über die interne Post."
+        ]
+      }
+    }
   }
 }

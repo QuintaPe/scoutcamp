@@ -1,15 +1,63 @@
 @use 'colors' as *;
 @use 'variables' as *;
+@use 'breakpoints' as *;
 
-.camping-gallery {
-  margin-bottom: 20px;
-  padding: 25px;
+// Una foto grande y hasta cuatro pequeñas.
+.gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-auto-rows: 210px;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: $borderRadius;
+
+  > button {
+    padding: 0;
+    border: none;
+    background-color: $surfaceMuted;
+    cursor: pointer;
+    &:first-child {
+      grid-row: span 2;
+    }
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+    &:hover img {
+      opacity: 0.92;
+    }
+  }
+
   img {
-    position: relative !important;
-    background-color: $primary-15;
-    height: 225px;
+    display: block;
     width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: $borderRadiusLight;
+  }
+
+  &[data-count='1'] {
+    grid-template-columns: 1fr;
+  }
+  &[data-count='2'] > button {
+    grid-row: span 2;
+  }
+  &[data-count='5'] {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.more {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+
+@media (max-width: $breakpoint-md) {
+  .gallery {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: 130px;
+    > button:not(:first-child) {
+      display: none;
+    }
   }
 }

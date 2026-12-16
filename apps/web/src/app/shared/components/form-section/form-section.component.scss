@@ -1,0 +1,57 @@
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 40px;
+  padding: 28px 0;
+  border-bottom: 1px solid $borderGrey;
+  &:first-of-type {
+    padding-top: 0;
+  }
+}
+
+.about {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  p {
+    margin: 2px 0 0;
+    color: $textColorLight;
+    font-size: 15px;
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  padding: 11px;
+  border-radius: $borderRadiusMedium;
+  background-color: $primary-15;
+  color: $primary;
+  mat-icon {
+    font-size: 24px;
+  }
+}
+
+.fields {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

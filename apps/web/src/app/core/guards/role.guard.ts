@@ -1,8 +1,7 @@
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
-import { TranslateService } from '@ngx-translate/core';
 
 export const allowedRole = (role: string | string[]): boolean => {
   const authService = inject(AuthService);
@@ -18,12 +17,16 @@ export const allowedRole = (role: string | string[]): boolean => {
   return true;
 }
 
+/** Pide acceder y, después, vuelve a la página que se quería ver. */
+export const loggedIn: CanActivateFn = (_route, state) => {
+  return !!inject(AuthService).user
+    || inject(Router).createUrlTree(['/auth/login'], { queryParams: { redirectTo: state.url } });
+}
+
 export const canExit = async (component:any): Promise<Boolean> => {
   if (component.haveChanges) {
     const dialogService = inject(DialogService);
-    const translate = inject(TranslateService);
-    const confirmMessage = translate.instant('common.unsavedChanges')
-    const confirmed = await dialogService.open('confirmDanger', confirmMessage);
+    const confirmed = await dialogService.open('leave');
     if (confirmed) {
       component.haveChanges = false;
     }

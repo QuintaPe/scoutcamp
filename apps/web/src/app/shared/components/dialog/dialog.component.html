@@ -1,51 +1,16 @@
-<div class="dialog">
-  <div class="dialog-content">
-    @if (data.type !== 'loading') {
-      <h4 class="fw-b">{{ data.text }}</h4>
-      <div class="buttons mt-3">
-        @if (data.type === 'confirm') {
-          <app-button
-            color="danger"
-            [text]="'common.cancel' | translate"
-            (onClick)="close(false)"
-            />
-          <app-button
-            color="success"
-            [text]="'common.confirm' | translate"
-            (onClick)="close(true)"
-            />
-        }
-        @if (data.type === 'confirmDanger') {
-          <app-button
-            color="secondary"
-            [text]="'common.cancel' | translate"
-            (onClick)="close(false)"
-            />
-          <app-button
-            color="danger"
-            [text]="'common.confirm' | translate"
-            (onClick)="close(true)"
-            />
-        }
-        @if (data.type === 'success') {
-          <app-button
-            color="success"
-            [text]="'common.accept' | translate"
-            (onClick)="close(true)"
-            />
-        }
-        @if (data.type === 'danger') {
-          <app-button
-            color="danger"
-            [text]="'common.accept' | translate"
-            (onClick)="close(true)"
-            />
-        }
-      </div>
-    }
-
-    @if (data.type === 'loading') {
-      <app-loader mode="dialog" />
-    }
+@if (data) {
+  @let texts = 'dialogs.' + data.name + '.';
+  <div class="dialog">
+    <span class="icon" [class.danger]="data.tone === 'danger'"><mat-icon aria-hidden="true">{{ data.icon }}</mat-icon></span>
+    <h2 id="dialog-title">{{ texts + 'title' | translate }}</h2>
+    <p id="dialog-text">{{ texts + 'text' | translate: data.params }}</p>
+    <div class="actions">
+      @if (!data.notice) {
+        <app-button class="w-100" color="secondary" [text]="texts + 'back' | translate" (onClick)="dialogRef.close(false)" />
+      }
+      <app-button class="w-100" [color]="data.tone" [text]="texts + 'action' | translate" (onClick)="dialogRef.close(true)" />
+    </div>
   </div>
-</div>
+} @else {
+  <app-loader mode="dialog" />
+}

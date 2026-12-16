@@ -1,0 +1,43 @@
+@use 'colors' as *;
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.photo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: $borderRadiusLight;
+  background-color: $surfaceMuted;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  mat-icon {
+    color: $borderStrong;
+    font-size: 28px;
+  }
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  strong {
+    font-weight: 600;
+  }
+  span {
+    color: $textColorLight;
+    font-size: 14px;
+  }
+}

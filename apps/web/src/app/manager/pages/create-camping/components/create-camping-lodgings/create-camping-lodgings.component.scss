@@ -1,0 +1,114 @@
+@use 'colors' as *;
+@use 'variables' as *;
+
+.lodgings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+}
+
+.lodging {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 210px;
+  padding: 20px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  &:hover {
+    border-color: $primary;
+    box-shadow: $boxShadowMedium;
+    .edit {
+      color: $primary;
+    }
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  padding: 11px;
+  border-radius: $borderRadiusMedium;
+  background-color: $primary-15;
+  color: $primary;
+  mat-icon {
+    font-size: 26px;
+  }
+}
+
+.title {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  strong {
+    font-family: var(--font-title);
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  span {
+    color: $textColorLight;
+    font-size: 14px;
+  }
+}
+
+.edit {
+  align-self: flex-start;
+  color: $svgColor;
+  font-size: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  span {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: $textColorLight;
+    font-size: 14px;
+  }
+  b {
+    color: $textColor;
+    font-weight: 600;
+  }
+}
+
+.price {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid $borderGrey;
+  font-size: 14px;
+  strong {
+    font-size: 20px;
+  }
+}
+
+.new {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed $borderStrong;
+  background: none;
+  color: $primary;
+  font-weight: 600;
+  &:hover {
+    background-color: $primary-15;
+    box-shadow: none;
+  }
+  mat-icon {
+    font-size: 30px;
+  }
+}

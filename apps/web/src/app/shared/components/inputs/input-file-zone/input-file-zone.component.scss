@@ -1,122 +1,249 @@
 @use 'colors' as *;
 @use 'variables' as *;
 
-.input_filezone {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    margin-bottom: 20px;
-    input[type='file'] {
-      display: none;
-    }
-    .input_file_img {
-      border-radius: 50%;
-      width: 100px;
-      height: 100px;
-      margin-left: 10px;
-    }
-    .file-upload-label-wrapper {
-      width: 100%;
-      justify-content: center;
-      align-items: center;
-    }
-    .image-preview-label {
-      cursor: pointer;
-    }
-    .image-preview-label:hover {
-      opacity: 0.8;
-    }
-    .custom-file-upload {
-      cursor: pointer;
-      padding: 15px;
-      background-color: white;
-      border: 2px dashed $primary;
-      height: 100px;
-      width: 100%;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      img {
-        margin-bottom: 10px;
-        width: 24px;
-        height: 24px;
-      }
-      &:hover, &.loading {
-        background-color: $primary-15;
-      }
-    }
-    &.disabled .custom-file-upload {
-      background-color: $primary-15 !important;
-      cursor: default !important;
-    }
+.zone {
+  position: relative;
+  border-radius: $borderRadiusMedium;
+}
 
-    &.invalid .custom-file-upload {
-      border: 2px dashed red;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, calc(50% - 6px)), 1fr));
+  gap: 12px;
+}
+
+.photo,
+.tile,
+.placeholder {
+  aspect-ratio: 4 / 3;
+  border-radius: $borderRadiusMedium;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background-color: $surfaceMuted;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+  }
+  .pending {
+    opacity: 0.45;
+  }
+  &.failed {
+    border: 1px solid $danger;
+  }
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.sortable {
+  cursor: grab;
+}
+
+.placeholder {
+  border: 2px dashed $primary;
+  background-color: $primary-15;
+}
+
+// La que se arrastra y cómo se apartan las demás.
+.cdk-drag-preview {
+  box-shadow: var(--shadow-lg);
+  cursor: grabbing;
+}
+
+.cdk-drag-animating,
+.cdk-drop-list-dragging .sortable:not(.cdk-drag-placeholder) {
+  transition: transform 0.2s ease-out;
+}
+
+.cover {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 99px;
+  background-color: $surface;
+  font-size: 14px;
+  font-weight: 600;
+  mat-icon {
+    color: $accent;
+    font-size: 18px;
+  }
+}
+
+.action {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background-color: $surface;
+  box-shadow: $boxShadowLight;
+  color: $textColor;
+  cursor: pointer;
+  mat-icon {
+    font-size: 20px;
+  }
+  &:hover {
+    color: $danger;
+  }
+  &.left {
+    right: auto;
+    left: 8px;
+    &:hover {
+      color: $accent;
     }
   }
+}
 
-  .output-image {
-    position: relative;
-    .pre_text {
-      position: absolute;
-      font-size: 14px;
-      left: 10px;
-      top: -11px;
-      z-index: 1;
-      color: $primary;
-      font-weight: bold;
-      padding: 0 2px;
-      &::before {
-        content: "";
-        height: 3px;
-        position: absolute;
-        left: 0px;
-        top: 10px;
-        width: 100%;
-        z-index: -1;
-        background-color: white;
-      }
-    }
-    .file-upload {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      border-radius: 5px;
-      background-color: $primary-15;
-      padding: 10px;
-      border: 2px solid $primary;
-      cursor: pointer;
-      margin-bottom: 20px;
-      img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-      }
-      .default-img {
-        text-align: center;
-      }
-      .close-icon {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 20px;
-      }
-
-      input[type="file"] {
-        position: absolute;
-        left: 0;
-        top: 0;
-        opacity: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-      }
-    }
+.add {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed $borderStrong;
+  color: $primary;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+  &:hover,
+  &:focus-within {
+    border-color: $primary;
+    background-color: $primary-15;
   }
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.tile {
+  gap: 6px;
+  padding: 8px;
+  mat-icon {
+    font-size: 30px;
+  }
+}
+
+.empty {
+  gap: 4px;
+  padding: 40px 20px;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
+  strong {
+    color: $textColor;
+    font-size: 18px;
+  }
+  small {
+    margin-top: 10px;
+    color: $textColorLight;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+.icon {
+  display: flex;
+  margin-bottom: 10px;
+  padding: 16px;
+  border-radius: 50%;
+  background-color: $primary-15;
+  mat-icon {
+    font-size: 32px;
+  }
+}
+
+.choose {
+  text-decoration: underline;
+}
+
+.invalid .add {
+  border-color: $danger;
+}
+
+.overlay,
+.problem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.overlay {
+  z-index: 2;
+  gap: 8px;
+  border: 2px dashed $primary;
+  border-radius: $borderRadiusMedium;
+  background-color: color-mix(in srgb, $primary 14%, rgb(255 255 255 / 88%));
+  color: $primary;
+  font-size: 18px;
+  font-weight: 600;
+  pointer-events: none;
+  mat-icon {
+    font-size: 36px;
+  }
+}
+
+.problem {
+  gap: 4px;
+  padding: 12px;
+  background-color: rgb(255 255 255 / 85%);
+  color: $danger;
+  font-size: 14px;
+  font-weight: 600;
+  button {
+    padding: 4px 8px;
+    border: none;
+    background: none;
+    color: $primary;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  width: 34px;
+  height: 34px;
+  margin: auto;
+  border: 3px solid rgb(255 255 255 / 80%);
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: $textColorLight;
+  font-size: 14px;
+  strong {
+    color: $textColor;
+  }
+}

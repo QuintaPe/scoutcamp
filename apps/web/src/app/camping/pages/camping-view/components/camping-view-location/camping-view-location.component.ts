@@ -1,6 +1,5 @@
 import { Input, Component, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { MapInfoWindow, MapMarker, GoogleMap } from '@angular/google-maps';
-import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
@@ -8,7 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     templateUrl: './camping-view-location.component.html',
     styleUrl: './camping-view-location.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatIcon, GoogleMap, MapMarker, MapInfoWindow, TranslatePipe]
+    imports: [GoogleMap, MapMarker, MapInfoWindow, TranslatePipe]
 })
 export class CampingViewLocationComponent {
   @Input() name?: string = '';
@@ -22,7 +21,9 @@ export class CampingViewLocationComponent {
   protected street: string;
   protected city: string;
 
-  async ngOnInit(): Promise<void> {
+  protected readonly mapsAvailable = typeof google !== 'undefined';
+
+  ngOnInit(): void {
     const { street, streetNumber, city, community, coords, country, locality, postalCode } = this.location;
     const coord = {
       lat: coords?.coordinates[0] || 0,

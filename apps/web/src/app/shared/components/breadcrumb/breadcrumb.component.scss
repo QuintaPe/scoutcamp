@@ -1,0 +1,49 @@
+@use 'colors' as *;
+
+nav {
+  margin-bottom: 8px;
+}
+
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+a {
+  padding: 4px 0;
+  color: $primary;
+  font-weight: 600;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+span {
+  color: $textColorLight;
+}
+
+a,
+span {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+mat-icon {
+  flex: none;
+  margin: 0 4px;
+  color: $svgColor;
+  font-size: 18px;
+}

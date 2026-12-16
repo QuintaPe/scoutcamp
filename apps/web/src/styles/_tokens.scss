@@ -1,0 +1,64 @@
+@use 'breakpoints' as *;
+
+// Tokens de diseño: la única fuente de colores, tipografía, radios y sombras.
+// Los ficheros _colors y _variables solo les ponen nombre en Sass.
+:root {
+  color-scheme: light;
+
+  // Marca
+  --color-primary: #17603a;
+  --color-primary-hover: #0f4a2b;
+  --color-primary-deep: #123f29;
+  --color-on-primary: #ffffff;
+  --color-accent: #b4512d;
+
+  // Superficies
+  --color-bg: #f8f5ee;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f4ee;
+  --color-surface-disabled: #eeebe3;
+  --color-border: #dedacf;
+  --color-border-strong: #85897f;
+
+  // Texto
+  --color-text: #1e2a23;
+  --color-text-muted: #5c665f;
+  --color-icon: #68736b;
+
+  // Estados
+  --color-danger: #b3382f;
+  --color-danger-hover: #8f2a23;
+  --color-on-danger: #ffffff;
+  --color-danger-bg: #f8e1de;
+  --color-success-bg: #dcefe3;
+  --color-warning: #744c00;
+  --color-warning-bg: #fbecc8;
+  --color-info: #22506b;
+  --color-info-bg: #e5f0f5;
+  --color-info-border: #bcd6e2;
+
+  // Tipografía
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-title: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+
+  // Medidas comunes
+  --header-height: 72px;
+  --content-width: min(1200px, 100% - 48px);
+
+  // Radios
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  // Sombras, teñidas de verde para que no ensucien el fondo crema
+  --shadow-sm: 0 1px 3px rgb(30 42 35 / 10%);
+  --shadow-md: 0 4px 14px rgb(30 42 35 / 10%);
+  --shadow-lg: 0 12px 32px rgb(30 42 35 / 14%);
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
+  :root {
+    --header-height: 64px;
+    --content-width: calc(100% - 32px);
+  }
+}

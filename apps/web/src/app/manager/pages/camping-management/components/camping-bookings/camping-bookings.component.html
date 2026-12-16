@@ -1,0 +1,39 @@
+@if (failed) {
+  <div class="state" role="alert">
+    <mat-icon aria-hidden="true">cloud_off</mat-icon>
+    <p>{{ 'common.loadError' | translate }}</p>
+    <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="load()" />
+  </div>
+} @else if (!groups) {
+  <h2 aria-hidden="true"><app-skeleton width="140px" height="20px" /></h2>
+  <div class="list">
+    @for (i of [1, 2, 3]; track i) {
+      <app-group-booking-card [loading]="true" />
+    }
+  </div>
+} @else {
+  @for (group of groups; track group.title) {
+    <section class="appear">
+      <h2>{{ group.title | translate }} <span [class.waiting]="group.title === 'management.toAnswer'">{{ group.bookings.length }}</span></h2>
+      <div class="list">
+        @for (booking of group.bookings.slice(0, group.shown); track booking._id) {
+          <app-group-booking-card
+            [booking]="booking"
+            (view)="showInfo(booking)"
+            (chat)="openChat(booking)"
+            (statusChange)="changeStatus(booking, $event)"
+          />
+        }
+      </div>
+      @if (group.bookings.length > group.shown) {
+        <app-button class="more" color="secondary" [text]="'common.viewMore' | translate" (onClick)="showMore(group)" />
+      }
+    </section>
+  } @empty {
+    <app-empty-state kind="campingBookings" />
+  }
+}
+
+<ng-template #popupInfoTemplate>
+  <app-booking-detail [booking]="actualBooking" [showUser]="true" />
+</ng-template>

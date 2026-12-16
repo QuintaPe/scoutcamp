@@ -1,65 +1,69 @@
-<div class="d-flex justify-content-center">
+<div class="cover" aria-hidden="true"></div>
+
+<div class="identity">
   <app-input-avatar
     [preText]="'input.enterYourAvatar' | translate"
-    [isRequired]="true"
     [isPublic]="true"
-    [(value)]="this.user.attributes.avatar"
+    [(value)]="user.attributes.avatar"
   />
-</div>
-<div class="row mt-4">
-  <div class="col-12">
-    <app-input-text
-      [preText]="'common.email' | translate"
-      [(value)]="this.user.email"
-      [isDisabled]="true"
-      [loading]="loading"
-    />
+  <div class="who">
+    <strong>{{ getFullName(user.attributes) }}</strong>
+    <span>{{ user.email }}</span>
   </div>
-  <div class="col-12 col-md-4">
+  <span class="role">{{ 'user.roles.' + user.role | translate }}</span>
+</div>
+
+<section>
+  <div class="about">
+    <h2>{{ 'user.personalData' | translate }}</h2>
+    @if (isOwn) {
+      <p>{{ 'user.personalDataHint' | translate }}</p>
+    }
+  </div>
+  <div class="fields">
     <app-input-text
       [preText]="'common.name' | translate"
-      [(value)]="this.user.attributes.firstname"
+      [(value)]="user.attributes.firstname"
       [loading]="loading"
     />
-  </div>
-  <div class="col-12 col-md-8">
     <app-input-text
       [preText]="'user.lastname' | translate"
-      [(value)]="this.user.attributes.lastname"
+      [(value)]="user.attributes.lastname"
       [loading]="loading"
     />
-  </div>
-  <div class="col-12 col-md-4">
     <app-input-text
       [preText]="'user.birthDate' | translate"
-      [(value)]="this.user.attributes.birthDate"
+      [(value)]="user.attributes.birthDate"
       type="date"
       [loading]="loading"
     />
-  </div>
-  <div class="col-12 col-md-4">
     <app-input-text
-      type="number"
       [preText]="'user.phone' | translate"
-      [(value)]="this.user.attributes.phone"
+      [(value)]="user.attributes.phone"
+      type="tel"
       [loading]="loading"
     />
   </div>
-  <div class="col-12 col-md-4">
+</section>
+
+<section>
+  <div class="about">
+    <h2>{{ 'user.preferences' | translate }}</h2>
+    @if (isOwn) {
+      <p>{{ 'user.preferencesHint' | translate }}</p>
+    }
+  </div>
+  <div class="fields">
     <app-input-select
       [preText]="'user.lang' | translate"
       [placeholder]="'user.lang' | translate"
-      [(value)]="this.user.lang"
-      [options]="this.langs"
+      [(value)]="user.lang"
+      [options]="langs"
       [loading]="loading"
     />
   </div>
-</div>
+</section>
 
-<div class="d-flex justify-content-end">
-  <app-button
-    [text]="'common.update' | translate"
-    (onClick)="this.updateProfile()"
-    [loading]="loading"
-  />
+<div class="buttons">
+  <app-button [text]="'user.saveChanges' | translate" [loading]="loading" (onClick)="updateProfile()" />
 </div>

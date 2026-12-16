@@ -1,15 +1,24 @@
 import { Injectable, inject, TemplateRef } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { PopupComponent } from './popup.component';
+
+interface PopupOptions {
+  width?: string;
+  /** Con formulario no se cierra al pulsar fuera ni con Esc: se perdería lo escrito. */
+  form?: boolean;
+}
 
 @Injectable({ providedIn: 'root' })
 export class PopupService {
-  dialog = inject(MatDialog);
+  private dialog = inject(MatDialog);
 
-  open(headerText: string, template: TemplateRef<any>): void {
-    this.dialog.open(PopupComponent, {
+  open(headerText: string, template: TemplateRef<any>, { width = '560px', form = false }: PopupOptions = {}): MatDialogRef<PopupComponent> {
+    return this.dialog.open(PopupComponent, {
       data: { headerText, template },
-      width: '80vw',
+      ariaLabel: headerText,
+      width,
+      maxWidth: 'calc(100vw - 32px)',
+      disableClose: form,
     });
   }
 }

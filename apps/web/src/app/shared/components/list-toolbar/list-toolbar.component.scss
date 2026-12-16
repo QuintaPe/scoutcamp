@@ -1,0 +1,76 @@
+@use 'colors' as *;
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.search {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid $borderStrong;
+  border-radius: 99px;
+  background-color: $surface;
+  &:focus-within {
+    border-color: $primary;
+    box-shadow: 0 0 0 1px $primary;
+  }
+  mat-icon {
+    flex: none;
+    color: $svgColor;
+    font-size: 20px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: $textColor;
+    font: inherit;
+    &::placeholder {
+      color: $textColorLight;
+    }
+  }
+  button {
+    display: flex;
+    padding: 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  button {
+    min-height: 38px;
+    padding: 4px 16px;
+    border: 1px solid $borderGrey;
+    border-radius: 99px;
+    background-color: $surface;
+    color: $textColor;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    &:hover {
+      border-color: $primary;
+    }
+    &[aria-pressed='true'] {
+      border-color: $primary;
+      background-color: $primary;
+      color: $onPrimary;
+    }
+  }
+}

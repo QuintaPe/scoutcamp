@@ -1,72 +1,161 @@
-import { Component, OnInit, Input, inject, ChangeDetectionStrategy } from '@angular/core';
-import { AuthService } from '@app/auth/services/auth.service';
-import { ConversationService } from '@app/core/services/conversation.service';
+import { Component, ElementRef, OnChanges, Input, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { formatDate, getFullName } from '@utils/functions';
-import { PanelComponent } from '../../../shared/components/panel/panel.component';
-import { InputTextComponent } from '../../../shared/components/inputs/input-text/input-text.component';
-import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
-import { ButtonComponent } from '../../../shared/components/button/button.component';
-import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
-import { AvatarComponent } from '../../../shared/components/Avatar/avatar.component';
+import { AuthService } from '@app/auth/services/auth.service';
+import { MANAGER_ROUTES } from '@app/core/routes';
+import { TrailService } from '@app/core/services/trail.service';
+import { ConversationService } from '@app/core/services/conversation.service';
+import { ErrorService } from '@app/core/services/errors.service';
+import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
+import { ButtonComponent } from '@shared/components/button/button.component';
+import { InputTextComponent } from '@shared/components/inputs/input-text/input-text.component';
+import { PanelComponent } from '@shared/components/panel/panel.component';
+import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
+import { formatDate, formatDay, getFullName } from '@utils/functions';
 
 @Component({
     selector: 'app-user-conversation',
     templateUrl: './user-conversation.component.html',
     styleUrl: './user-conversation.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [PanelComponent, InputTextComponent, InputTextAreaComponent, ButtonComponent, SkeletonComponent, AvatarComponent, TranslatePipe]
+    imports: [FormsModule, DatePipe, PanelComponent, MatIconModule, AvatarComponent, InputTextComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
 })
-
-export class UserConversationComponent implements OnInit {
+export class UserConversationComponent implements OnChanges {
   @Input() id = '';
-  protected conversation: any;
-  protected messages:any = Array(10).fill({ sender: null, loading: true });
+  /** Campamento desde el que se ha abierto, si lo gestiona quien mira. */
+  @Input() camping?: string;
+
+  protected conversation: any = null;
+  /** Del más antiguo al más reciente. */
+  protected messages: any[] = [];
   protected subject = '';
   protected message = '';
-  protected receiver: any;
   protected loading = true;
+  protected failed = false;
   protected sending = false;
-  protected disabledSubject = false
-  protected breadcrumb: any;
+  protected readonly getFullName = getFullName;
 
+  private readonly log = viewChild<ElementRef<HTMLElement>>('log');
   private translate = inject(TranslateService);
   private conversationService = inject(ConversationService);
+  private errorService = inject(ErrorService);
   private authService = inject(AuthService);
-  protected getFullName = getFullName;
-  protected formatDate = formatDate;
+  private trail = inject(TrailService);
 
-  private setBreadcrumb(receiverName: string) {
-    this.breadcrumb = [
-      { name: this.translate.instant('internalMail.internalMail'), route: `${this.authService.user.role}/conversations` },
-      { name: receiverName },
-    ];
+  // También al pasar de una conversación a otra, que reutiliza la vista.
+  ngOnChanges() {
+    this.message = '';
+    this.load();
   }
 
-  async ngOnInit() {
-   this.setBreadcrumb('')
-   const { messages, conversation } = await this.conversationService.getConversation(this.id);
-   this.conversation = conversation;
-   this.messages = messages;
-   this.subject = conversation.subject;
-   this.receiver = conversation.participants.find((p: any) => p?.id?._id !== conversation?.participant?._id).id;
-   this.loading = false;
-   this.disabledSubject = conversation?.status !== 'pending';
-   const receiverName = this.receiver
-    ? this.receiver.name || getFullName(this.receiver.attributes)
-    : this.translate.instant('user.roles.admin');
-   this.setBreadcrumb(receiverName)
-   this.translate.onLangChange.subscribe(() => this.setBreadcrumb(receiverName));
+  async load() {
+    const { id } = this;
+    this.loading = true;
+    this.failed = false;
+    this.conversation = null;
+    this.messages = [];
+    try {
+      const { messages, conversation } = await this.conversationService.getConversation(id);
+      if (id !== this.id) return; // ya se ha abierto otra
+      this.conversation = conversation;
+      this.messages = messages.reverse(); // la API los da del más reciente al más antiguo
+      this.subject = conversation.subject ?? '';
+      this.nameTrail();
+    } catch {
+      if (id !== this.id) return;
+      this.failed = true;
+    }
+    this.loading = false;
+    this.scrollToEnd();
+  }
 
+  senderAvatar(message: any): string {
+    const avatar = message.sender?.attributes?.avatar;
+    return avatar?._id ?? avatar ?? '';
+  }
+
+  isOwn(message: any): boolean {
+    return message.sender?._id === this.authService.user._id;
   }
 
   async sendMessage() {
+    if (this.sending || !this.message.trim() || !this.subject?.trim()) {
+      return;
+    }
     this.sending = true;
-    const auxMessage = await this.conversationService.sendMessage(this.id, this.subject, this.message);
-    this.messages.unshift(auxMessage);
-    this.message = '';
+    try {
+      this.messages.push(await this.conversationService.sendMessage(this.id, this.subject, this.message.trim()));
+      this.message = '';
+      this.conversation.status = 'opened';
+      this.scrollToEnd();
+      } catch (error: any) {
+      this.errorService.setError(error);
+    }
     this.sending = false;
-    this.disabledSubject = true;
+  }
+
+  /** Intro envía y Mayús+Intro salta de línea; con teclado táctil, Intro siempre salta. */
+  onEnter(event: Event) {
+    const { shiftKey, isComposing } = event as KeyboardEvent;
+    if (!shiftKey && !isComposing && matchMedia('(pointer: fine)').matches) {
+      event.preventDefault();
+      this.sendMessage();
+    }
+  }
+
+  startsDay(index: number): boolean {
+    const previous = this.messages[index - 1];
+    return !previous || formatDate(previous.createdAt) !== formatDate(this.messages[index].createdAt);
+  }
+
+  /** Los mensajes seguidos de una persona van juntos, con el nombre solo en el primero. */
+  startsGroup(index: number): boolean {
+    return this.startsDay(index) || this.messages[index - 1].sender?._id !== this.messages[index].sender?._id;
+  }
+
+  /** «Hoy», «Ayer» o la fecha. */
+  formatDayLabel(date: string): string {
+    const lang = this.translate.getCurrentLang() ?? 'es';
+    const days = Math.round((new Date(date).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000);
+    const label = days >= -1
+      ? new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(days, 'day')
+      : formatDay(date, lang);
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
+  /** Pone nombre en la ruta de navegación a la conversación y, si es de un campamento, a este. */
+  private nameTrail() {
+    if (!this.camping) {
+      this.trail.setName(`/${this.authService.user.role}/conversations/${this.id}`, this.receiverName);
+      return;
+    }
+    this.trail.setName('/' + MANAGER_ROUTES.setCampingConversation(this.camping, this.id), this.receiverName);
+    const own = this.conversation.participants.find((item: any) => item.id?._id === this.camping)?.id;
+    if (own) {
+      this.trail.setName('/' + MANAGER_ROUTES.setViewCamping(this.camping), own.name);
+    }
+  }
+
+  /** La otra parte; undefined si es la administración. */
+  get receiver(): any {
+    // `participant` es el id con el que participa el usuario; la administración no tiene.
+    const { participants, participant } = this.conversation;
+    return participants.find((item: any) => (item.id?._id ?? null) !== (participant ?? null))?.id;
+  }
+
+  get receiverName(): string {
+    const { receiver } = this;
+    return receiver
+      ? receiver.name || getFullName(receiver.attributes)
+      : this.translate.instant('user.roles.admin');
+  }
+
+  private scrollToEnd() {
+    setTimeout(() => {
+      const log = this.log()?.nativeElement;
+      log?.scrollTo({ top: log.scrollHeight });
+    });
   }
 }
-

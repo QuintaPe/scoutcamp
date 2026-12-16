@@ -1,0 +1,124 @@
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
+
+:host {
+  display: block;
+}
+
+article {
+  padding: 20px 24px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin: 0;
+    color: $textColorLight;
+    font-size: 15px;
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 18px 0;
+}
+
+dt {
+  color: $textColorLight;
+  font-size: 14px;
+}
+
+dd {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 16px;
+  border-top: 1px solid $borderGrey;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: $borderRadiusLight;
+  background: none;
+  color: $primary;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover {
+    background-color: $primary-15;
+  }
+  mat-icon {
+    font-size: 18px;
+  }
+  &.danger {
+    margin-left: auto;
+    color: $danger;
+    &:hover {
+      background-color: var(--color-danger-bg);
+    }
+  }
+}
+
+.price {
+  margin-left: auto;
+  text-align: right;
+  dd {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
+  article {
+    padding: 16px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+  }
+  .price {
+    margin-left: 0;
+    text-align: left;
+  }
+  .actions app-button {
+    flex: 1 1 40%;
+  }
+  .link {
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+}

@@ -1,7 +1,12 @@
-<app-panel class="create-camping" [title]="'campsite.campsites' | translate">
+<app-panel [title]="'campsite.campsites' | translate">
+  <app-list-toolbar [placeholder]="'list.searchCampings' | translate" [search]="q" />
   <app-table
-    [fetch]="getCampings"
+    empty="results"
     [columns]="columns"
-    [pageSize]="10"
+    [fetch]="getCampings"
+    [forceFetch]="refresh"
+    [resetPageOnFetch]="true"
+    [clickableRows]="true"
+    (onClickRow)="openPage($event)"
   />
 </app-panel>

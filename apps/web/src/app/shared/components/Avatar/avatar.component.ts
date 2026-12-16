@@ -26,5 +26,12 @@ export class AvatarComponent {
   @Input() loading: boolean = false;
   FILES_BASE_URL = environment.api.FILES_BASE_URL;
 
+  /** Foto que no se pudo cargar: se enseña la inicial. */
+  protected failedSrc = '';
+
+  get showImage(): boolean {
+    return !!this.src && this.src !== this.failedSrc;
+  }
+
   public readonly contentTemplate = viewChild(CdkPortal);
 }

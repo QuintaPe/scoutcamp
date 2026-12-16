@@ -1,4 +1,5 @@
 import User from '../models/user.js';
+import { textSearch } from '../helpers/textSearch.js';
 import { NotFound, Unauthorized } from '../errors.js';
 
 const isAdmin = (req) => req.user.role === 'admin';
@@ -15,14 +16,17 @@ const editableFields = (req) => {
   return Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined));
 };
 
+const USER_TEXT = ['attributes.firstname', 'attributes.lastname', 'email'];
+
 const userCtrl = {};
 
 userCtrl.getUsers = async (req, res) => {
   if (!isAdmin(req)) {
     throw new Unauthorized();
   }
-  const { page, size, filters, sort } = req.query.opts ?? {};
-  res.json(await User.search(null, filters, size, page, sort));
+  const { page, size, search, filters, sort } = req.query.opts ?? {};
+  const query = { ...filters, ...textSearch(search, USER_TEXT) };
+  res.json(await User.search(null, query, size, page, sort));
 };
 
 userCtrl.getUser = async (req, res) => {

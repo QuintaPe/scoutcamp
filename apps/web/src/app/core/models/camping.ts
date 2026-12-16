@@ -69,13 +69,14 @@ export class Camping {
     streetNumber: '',
     coords: { type: 'Point', coordinates: [] },
   };
-  available: boolean = true;
+  available?: boolean;
   images: any[] = [];
-  checkInTime: CheckTime = { from: '00:00', to: '01:00'};
-  checkOutTime: CheckTime = { from: '00:00', to: '01:00'};
-  cancellationPolicy: string = '';
-  contactInformation: ContactInformation = { phone: '1', email: 'a' };
-  paymentMethods: string[] = [];
+  // El formulario no los pide: sin valor no se envían y la API conserva los que hubiera.
+  checkInTime?: CheckTime;
+  checkOutTime?: CheckTime;
+  cancellationPolicy?: string;
+  contactInformation?: ContactInformation;
+  paymentMethods?: string[];
   owner: string = '';
   lodgings: CampingLodging[] = [];
 
@@ -84,16 +85,16 @@ export class Camping {
     this.name = options.name || this.name;
     this.description = options.description || this.description;
     this.location = options.location || this.location;
-    this.available = options.available || this.available;
+    this.available = options.available;
     this.images = options.images || this.images;
     this.amenities = options.amenities || this.amenities;
     this.rules = options.rules || this.rules;
     this.nearestLocations = options.nearestLocations || this.nearestLocations;
-    this.checkInTime = options.checkInTime || this.checkInTime;
-    this.checkOutTime = options.checkOutTime || this.checkOutTime;
-    this.cancellationPolicy = options.cancellationPolicy || this.cancellationPolicy;
-    this.contactInformation = options.contactInformation || this.contactInformation;
-    this.paymentMethods = options.paymentMethods || this.paymentMethods;
+    this.checkInTime = options.checkInTime;
+    this.checkOutTime = options.checkOutTime;
+    this.cancellationPolicy = options.cancellationPolicy;
+    this.contactInformation = options.contactInformation;
+    this.paymentMethods = options.paymentMethods;
     this.owner = options.owner || this.owner;
     this.lodgings = options.lodgings || this.lodgings;
   }

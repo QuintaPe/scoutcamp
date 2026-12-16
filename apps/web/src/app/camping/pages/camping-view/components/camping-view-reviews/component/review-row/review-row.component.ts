@@ -15,6 +15,8 @@ export class ReviewRowComponent {
   @Input() reviews!: any;
   @Input() loading!: boolean;
   @Input() loadingItems!: number;
+  /** Recorta los textos largos a tres líneas. */
+  @Input() clamp = false;
 
   get reviewsArray () {
     const aux = [...this.reviews];

@@ -3,8 +3,8 @@
 <div align="center">
 
 ![ScoutCamp](https://img.shields.io/badge/ScoutCamp-TFG%20UMA-2E7D32?style=for-the-badge)
-![Angular](https://img.shields.io/badge/Angular-18-DD0031?style=for-the-badge&logo=angular)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.4-3178C6?style=for-the-badge&logo=typescript)
+![Angular](https://img.shields.io/badge/Angular-22-DD0031?style=for-the-badge&logo=angular)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript)
 ![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb)
 ![Google Cloud](https://img.shields.io/badge/Cloud%20Storage-Documentos-4285F4?style=for-the-badge&logo=googlecloud)
@@ -52,9 +52,13 @@
 
 <div align="center">
 
-| Inicio | Inicio de sesión |
-|:------:|:----------------:|
-| ![Inicio](docs/screenshots/home.png) | ![Inicio de sesión](docs/screenshots/login.png) |
+| Inicio | Campamentos |
+|:------:|:-----------:|
+| ![Inicio](docs/screenshots/home.png) | ![Campamentos](docs/screenshots/campings.png) |
+| **Ficha del campamento** | **Mis reservas** |
+| ![Ficha del campamento](docs/screenshots/camping.png) | ![Mis reservas](docs/screenshots/bookings.png) |
+| **Panel del gestor** | **Inicio de sesión** |
+| ![Panel del gestor](docs/screenshots/manager.png) | ![Inicio de sesión](docs/screenshots/login.png) |
 
 </div>
 
@@ -64,7 +68,7 @@
 
 | App | Paquete | Qué es | Stack | Despliegue |
 |-----|---------|--------|-------|------------|
-| [`apps/web`](apps/web) | `@scoutcamp/web` | Cliente web | Angular 18 · Angular Material · Bootstrap 5 · Google Maps · ngx-translate | ▲ Vercel |
+| [`apps/web`](apps/web) | `@scoutcamp/web` | Cliente web | Angular 22 · Angular Material · Google Maps · ngx-translate | ▲ Vercel |
 | [`apps/api`](apps/api) | `@scoutcamp/api` | API REST | Express 5 · Mongoose (MongoDB) · Cloud Storage · Nodemailer · i18n | 🖥️ VPS (PM2 + nginx) |
 
 ```
@@ -82,12 +86,13 @@ scoutcamp/
 │   └── web/                  # Cliente Angular
 │       └── src/app/
 │           ├── auth/         # Login y registro
-│           ├── user/         # Explorar y reservar
+│           ├── user/         # Reservas, favoritos y correo del usuario
 │           ├── manager/      # Gestión de un campamento
 │           ├── admin/        # Panel de administración
-│           ├── camping/      # Ficha del campamento
+│           ├── camping/      # Explorar, ficha y reserva
 │           ├── core/         # Servicios, guardas y modelos
 │           └── shared/       # Componentes y pipes comunes
+│       └── src/styles/       # Tema: colores, tipografía y estilos base
 ├── .github/workflows/        # CI por app y despliegue de la API
 ├── package.json              # npm workspaces y scripts globales
 └── package-lock.json         # Un único lockfile

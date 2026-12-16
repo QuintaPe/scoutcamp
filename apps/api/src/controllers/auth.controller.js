@@ -7,6 +7,8 @@ import { sendEmail } from '../mailer.js';
 import { HandledError } from '../errors.js';
 
 const SALT_ROUNDS = 10;
+// Nadie puede registrarse como administrador.
+const SIGNUP_ROLES = ['user', 'manager'];
 const authCtrl = {};
 
 authCtrl.login = async (req, res) => {
@@ -26,6 +28,9 @@ authCtrl.signup = async (req, res) => {
   const { _id, password, confirmPassword, ...data } = req.body;
   if (!password || password !== confirmPassword) {
     throw new HandledError('password_mismatch', 'Password mismatch');
+  }
+  if (!SIGNUP_ROLES.includes(data.role)) {
+    throw new HandledError('invalid_role', 'Invalid role');
   }
   const user = await new User({ ...data, password: await bcrypt.hash(password, SALT_ROUNDS) }).save();
   user.password = undefined;
@@ -48,9 +53,17 @@ authCtrl.forgotPassword = async (req, res) => {
   res.json({ message: 'Password reset email sent' });
 };
 
+const readResetToken = (token) => {
+  try {
+    return jwt.verify(token, config.jwtSecret).userId;
+  } catch {
+    throw new HandledError('invalid_token', 'Invalid or expired link');
+  }
+};
+
 authCtrl.resetPassword = async (req, res) => {
   const { newPassword, confirmPassword } = req.body;
-  const { userId } = jwt.verify(req.params.token, config.jwtSecret);
+  const userId = readResetToken(req.params.token);
   if (!newPassword || newPassword !== confirmPassword) {
     throw new HandledError('password_mismatch', 'Password mismatch');
   }

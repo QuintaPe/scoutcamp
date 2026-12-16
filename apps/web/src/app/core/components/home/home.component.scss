@@ -1,32 +1,114 @@
 @use 'breakpoints' as *;
+@use 'colors' as *;
+@use 'variables' as *;
 
-.home {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - 110px);
-  h1, h5 {
-    text-align: center;
-    margin-bottom: 10px;
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-primary-deep);
+  color: $onPrimary;
+  // La escena va centrada, como el contenido: la tienda queda siempre sobre el
+  // buscador. Se atenúa por el lado del texto.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/assets/svg/camp-wide.svg') center / cover no-repeat;
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 35%) calc(50% - 200px), #000 calc(50% + 120px));
   }
-  h5 { margin-bottom: 50px }
-  .img-container {
-    margin-top: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    flex: auto;
-    img {
-      min-height: 278px;
-      max-height: calc(100vh - 453px);
-    }
+}
+
+.hero-content {
+  position: relative;
+  display: grid;
+  gap: 72px;
+  width: var(--content-width);
+  margin: 0 auto;
+  padding: 72px 0 56px;
+}
+
+.hero-text {
+  h1 {
+    max-width: 14ch;
+    margin: 0 0 16px;
+    color: inherit;
+    font-size: clamp(36px, 5.5vw, 64px);
+    line-height: 1.05;
+  }
+  p {
+    max-width: 44ch;
+    margin: 0;
+    font-size: 18px;
+    opacity: 0.9;
+  }
+}
+
+.featured {
+  width: var(--content-width);
+  margin: 56px auto;
+}
+
+.featured-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  h2 {
+    margin: 0;
+    font-size: 28px;
+  }
+  a {
+    color: $primary;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 24px;
+}
+
+.managers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: var(--content-width);
+  margin: 0 auto 56px;
+  padding: 32px;
+  border-radius: $borderRadius;
+  background-color: $primary-15;
+  h2 {
+    margin: 0 0 4px;
+    font-size: 24px;
+  }
+  p {
+    margin: 0;
+    color: $textColorLight;
+  }
+}
+
+// Con menos ancho, la tienda se acerca al centro y sube sobre el buscador.
+@media (max-width: $breakpoint-lg - 0.02px) {
+  .hero::before {
+    bottom: 48px;
+    background-position-x: calc(50% - 140px);
   }
 }
 
 @media (max-width: $breakpoint-md) {
-  .home {
-    .img-container {
-      height: auto;
-    }
+  .hero-content {
+    gap: 32px;
+    padding: 32px 0;
+  }
+  .hero::before {
+    opacity: 0.35;
+  }
+  .featured {
+    margin: 40px auto;
   }
 }

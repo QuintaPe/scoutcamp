@@ -52,8 +52,6 @@ export class AuthService {
   logout(): void {
     this.user = null;
     localStorage.removeItem('token');
-    localStorage.removeItem('lang');
-    this.translate.use(this.translate.getBrowserLang() || 'es');
     this.router.navigateByUrl('auth/login');
   }
 

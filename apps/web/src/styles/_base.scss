@@ -1,0 +1,87 @@
+// Estilos base de los elementos HTML.
+@use 'colors' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+}
+
+label {
+  display: inline-block;
+}
+
+button,
+input,
+textarea {
+  margin: 0;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid $borderGrey;
+}

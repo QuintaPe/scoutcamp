@@ -3,14 +3,13 @@ import {
   inject,
   TemplateRef,
   Input,
+  OnChanges,
   ChangeDetectionStrategy,
   viewChild
 } from '@angular/core';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { PopupComponent } from '@app/shared/components/popup/popup.component';
-import { MatDialog } from '@angular/material/dialog';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import environment from 'src/environments/environment';
-import { NgOptimizedImage } from '@angular/common';
 import { ButtonComponent } from '../../../../../shared/components/button/button.component';
 import { ImageViewerComponent } from '../../../../../shared/components/image-viewer/image-viewer.component';
 
@@ -19,31 +18,39 @@ import { ImageViewerComponent } from '../../../../../shared/components/image-vie
     templateUrl: './camping-view-gallery.component.html',
     styleUrl: './camping-view-gallery.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NgOptimizedImage, ButtonComponent, ImageViewerComponent, TranslatePipe]
+    imports: [ButtonComponent, ImageViewerComponent, TranslatePipe]
 })
-export class CampingViewGalleyComponent {
+export class CampingViewGalleyComponent implements OnChanges {
   @Input() images!: any[];
 
   private translate = inject(TranslateService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
 
   readonly galleryTemplate = viewChild<TemplateRef<any>>('galleryTemplate');
 
-  get firstImages (): string[] {
-    return this.images.slice(0, 6).map(image => environment.api.FILES_BASE_URL + image._id)
+  protected photos: string[] = [];
+  protected preview: string[] = [];
+
+  ngOnChanges(): void {
+    this.setPhotos(this.images.map((image) => environment.api.FILES_BASE_URL + image._id));
   }
 
-  get campingImages (): string[] {
-    return this.images.map(image => environment.api.FILES_BASE_URL + image._id)
+  /** Una foto que no carga se quita de la galería. */
+  removePhoto(photo: string) {
+    this.setPhotos(this.photos.filter((item) => item !== photo));
+  }
+
+  private setPhotos(photos: string[]) {
+    this.photos = photos;
+    // Con cuatro fotos la rejilla dejaría un hueco: se enseñan tres.
+    this.preview = this.photos.slice(0, this.photos.length >= 5 ? 5 : 3);
   }
 
   openGalleryPopup() {
-    this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('campsite.gallery'),
-        template: this.galleryTemplate()
-      },
-      width: '80vw',
-    });
+    this.popupService.open(
+      this.translate.instant('campsite.gallery'),
+      this.galleryTemplate(),
+      { width: '1100px' },
+    );
   }
 }

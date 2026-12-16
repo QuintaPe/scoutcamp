@@ -1,18 +1,18 @@
-<app-panel class="create-camping" [title]="'campsite.campsites' | translate">
-  <div class="buttons mb-4">
-    <app-button
-      icon="add"
-      [text]="'campsite.createCampsite' | translate"
-      (onClick)="handleNewCamping()"
-      color="secondary"
-    />
-  </div>
+<app-panel [title]="'user.myCampings' | translate">
+  <app-button
+    panelAction
+    icon="add"
+    [text]="'campsite.createCampsite' | translate"
+    (onClick)="handleNewCamping()"
+  />
   <app-table
     mode="component"
     [rowComponent]="campingRowType"
     [componentInputs]="componentInputs"
-    [externalInputs]="{ canEdit: true }"
+    empty="campings"
     [fetch]="getCampings"
     [pageSize]="10"
-  />
+  >
+    <app-button emptyAction icon="add" [text]="'campsite.createCampsite' | translate" (onClick)="handleNewCamping()" />
+  </app-table>
 </app-panel>

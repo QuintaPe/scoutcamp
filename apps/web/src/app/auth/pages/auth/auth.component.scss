@@ -1,40 +1,105 @@
 @use 'breakpoints' as *;
+@use 'colors' as *;
 
+// Sin encapsular: da estilo a los formularios de acceso.
 .auth-page {
-  display: flex;
-  gap: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100dvh - var(--header-height));
+
   .auth-form {
-    width: 65%;
-    height: 100%;
+    width: min(440px, 100% - 48px);
     margin: auto;
-    max-width: 600px;
+    padding: 40px 0;
   }
-  .app-logo {
-    width: 35%;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 34px;
+  }
+
+  .intro {
+    margin: -12px 0 0;
+    color: $textColorLight;
+  }
+
+  a {
+    color: $primary;
+    font-weight: 600;
+  }
+
+  .aside-link {
+    margin-top: -12px;
+    font-size: 15px;
+    text-align: right;
+  }
+
+  .links {
+    display: grid;
+    gap: 6px;
+    padding-top: 20px;
+    border-top: 1px solid $borderGrey;
+    font-size: 15px;
+    p {
+      margin: 0;
+    }
+  }
+
+  .terms {
     display: flex;
     align-items: center;
-    justify-content: center;
-    .login-img {
-      padding: 0 20px;
-      height: 100%;
-      max-height: 500px;
+    gap: 10px;
+    input {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      accent-color: $primary;
+    }
+  }
+
+  .form-buttons {
+    display: flex;
+    gap: 12px;
+    app-button:last-child {
+      flex: 1;
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  .auth-aside {
+    padding: 64px 48px;
+    background: url('/assets/svg/camp-tall.svg') center bottom / cover no-repeat var(--color-primary-deep);
+    color: $onPrimary;
+    p {
+      position: sticky;
+      top: calc(var(--header-height) + 64px);
+      max-width: 14ch;
+      margin: 0;
+      font-family: var(--font-title);
+      font-size: clamp(30px, 3.2vw, 44px);
+      font-weight: 700;
+      line-height: 1.1;
     }
   }
 }
 
-@media (max-width: $breakpoint-md) {
+@media (max-width: $breakpoint-lg) {
   .auth-page {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     .auth-form {
-      width: 100%;
+      margin: 0 auto;
+      padding: 32px 0 48px;
     }
-    .app-logo {
-      width: 100%;
-      position: relative;
-      .login-img {
-        padding: 30px 30px 0;
-        height: 100%;
-      }
+    .auth-aside {
+      display: none;
     }
   }
 }

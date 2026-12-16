@@ -1,63 +1,31 @@
-<input type="text" #mapSearchField class="d-none" />
+<input type="text" #mapSearchField class="search-field" />
 
-<h6 class="fw-b">{{ "campsite.addLocation" | translate }}</h6>
-<google-map
-  class="map-container"
-  width="100%"
-  [options]="mapConfigurations"
-  [center]="center"
-  >
-  @if (this.formGroup.get('coords').value.coordinates.length) {
-    <map-marker
-      [position]="latLang"
-      [options]="{ draggable: false }"
-      />
-  }
-</google-map>
+@if (mapsAvailable) {
+  <app-form-section icon="pin_drop" [title]="'details.map.title' | translate" [hint]="'details.map.hint' | translate">
+  <google-map
+    class="map-container"
+    width="100%"
+    [options]="mapConfigurations"
+    [center]="center"
+    >
+    @if (formGroup.get('coords').value?.coordinates?.length) {
+      <map-marker
+        [position]="latLang"
+        [options]="{ draggable: false }"
+        />
+    }
+  </google-map>
+  </app-form-section>
+}
 
-<div class="row mt-4">
-  <div class="col-12 col-sm-9 mb-4">
-    <app-input-text
-      [preText]="'campsite.street' | translate"
-      [control]="$safeNavigationMigration(formGroup?.controls?.['street'])"
-      [isDisabled]="true"
-      />
-  </div>
-  <div class="col-12 col-sm-3 mb-4">
-    <app-input-text
-      [preText]="'campsite.number' | translate"
-      [control]="$safeNavigationMigration(formGroup?.controls?.['streetNumber'])"
-      />
-  </div>
+<app-form-section icon="home" [title]="'details.address.title' | translate" [hint]="'details.address.hint' | translate">
+<div class="form-grid">
+  <app-input-text [preText]="'campsite.street' | translate" [control]="formGroup.controls['street']" />
+  <app-input-text [preText]="'campsite.number' | translate" [control]="formGroup.controls['streetNumber']" />
+  <app-input-text [preText]="'campsite.locality' | translate" [control]="formGroup.controls['locality']" />
+  <app-input-text [preText]="'campsite.postalCode' | translate" [control]="formGroup.controls['postalCode']" />
+  <app-input-text [preText]="'campsite.city' | translate" [control]="formGroup.controls['city']" />
+  <app-input-text [preText]="'campsite.community' | translate" [control]="formGroup.controls['community']" />
+  <app-input-text [preText]="'campsite.country' | translate" [control]="formGroup.controls['country']" />
 </div>
-<div class="row">
-  <div class="col-12 col-sm-6 mb-4">
-    <app-input-text
-      [preText]="'campsite.locality' | translate"
-      [control]="$safeNavigationMigration(formGroup?.controls?.['locality'])"
-      [isDisabled]="true"
-      />
-  </div>
-  <div class="col-12 col-sm-6 mb-4">
-    <app-input-text
-      [preText]="'campsite.postalCode' | translate"
-      [control]="$safeNavigationMigration(formGroup?.controls?.['postalCode'])"
-      />
-  </div>
-</div>
-<div class="row">
-  <div class="col-12 col-sm-6 mb-4">
-    <app-input-text
-      [preText]="'campsite.country' | translate"
-      [control]="$safeNavigationMigration(formGroup?.controls?.['country'])"
-      [isDisabled]="true"
-      />
-  </div>
-  <div class="col-12 col-sm-6 mb-4">
-    <app-input-text
-      [preText]="'campsite.city' | translate"
-      [control]="$safeNavigationMigration(formGroup?.controls?.['city'])"
-      [isDisabled]="true"
-      />
-  </div>
-</div>
+</app-form-section>

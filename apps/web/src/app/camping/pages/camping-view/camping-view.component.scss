@@ -1,99 +1,152 @@
 @use 'colors' as *;
 @use 'variables' as *;
-@use 'mixins' as *;
+@use 'breakpoints' as *;
 
 .camping-view {
-  padding: 0 !important;
-  position: relative;
-  .camping-header {
-    text-align: center;
-    height: calc(100vh - 85px);
-    margin-bottom: 45px;
-    color: white;
-    display: flex;
-    align-items: center;
-    .camping-header--wrapper {
-      width: 100%;
-      margin: 0 60px 60px;
-      .camping-header--name {
-        font-weight: 700;
-        color: #ffffff;
-      }
-      .camping-header--description {
-        margin-top: 40px;
-        max-height: calc(100vh - 450px);
-        overflow: hidden;
-      }
-      .camping-header--booking {
-        color: #ffffff;
-        background-color: $primary;
-        border-radius: 50px;
-        padding: 10px 20px;
-      }
-    }
+  width: var(--content-width);
+  margin: 32px auto 56px;
+}
+
+header {
+  margin-bottom: 20px;
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 4vw, 40px);
   }
+}
 
-  .camping-index {
-    position: absolute;
-    top: calc(100vh - 140px);
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    .camping-index-item {
-      width: calc(100% / 4 - 20px);
-      background-color: $primary;
-      padding: 10px;
-      border-radius: $borderRadiusLight;
-      cursor: pointer;
-      .camping-index-name {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 22px;
-        mat-icon {
-          font-size: 22px;
-          margin-right: 10px;
-        }
-      }
-    }
+// Espera: la misma composición que la galería y las columnas.
+.photos {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-auto-rows: 210px;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: $borderRadius;
+  :first-child {
+    grid-row: span 2;
   }
-  .camping-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-    padding: 25px;
-    .card {
-      border-radius: $borderRadiusLight;
-      box-shadow: $boxShadowLight;
-      padding: 20px;
-      width: 100%;
-      text-align: center;
-      cursor: pointer;
-      .card-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 10px;
+}
 
-        p {
-          color: #666;
-          font-size: 14px;
-        }
+.lines,
+.booking-box {
+  display: grid;
+  gap: 12px;
+}
 
-        span {
-          font-size: 14px;
-          text-align: right;
-          transition: text-decoration 0.3s;
-          cursor: pointer;
-          &:hover {
-            text-decoration: underline;
-          }
-        }
-      }
+.booking-box {
+  padding: 24px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadius;
+  background-color: $surface;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: $textColorLight;
+  mat-icon {
+    font-size: 20px;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: start;
+  gap: 48px;
+  margin-top: 32px;
+}
+
+.details {
+  display: grid;
+  gap: 32px;
+  h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+  }
+}
+
+.text {
+  max-width: 70ch;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.more {
+  margin-top: 8px;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: $primary;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+app-camping-view-booking {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 80px 0;
+  color: $textColorLight;
+  mat-icon {
+    font-size: 40px;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+.book-bar {
+  display: none;
+}
+
+@media (max-width: $breakpoint-md) {
+  .photos {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 130px;
+    :not(:first-child) {
+      display: none;
     }
   }
 }
 
+@media (max-width: $breakpoint-lg) {
+  .camping-view {
+    margin: 20px auto 0;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  app-camping-view-booking {
+    position: static;
+    grid-row: 1;
+  }
+  .booking-box {
+    grid-row: 1;
+  }
+  // Acceso a la reserva siempre a mano.
+  .book-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: block;
+    margin: 32px -16px 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid $borderGrey;
+    background-color: $surface;
+    app-button {
+      width: 100%;
+    }
+  }
+}

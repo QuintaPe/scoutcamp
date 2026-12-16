@@ -1,63 +1,99 @@
-<div class="input_filezone" [class]="{ disabled: isDisabled, invalid: control?.touched && !control?.valid}">
-  <div class="pre_text"></div>
-  <label
-    htmlFor="file-upload"
-    class="custom-file-upload"
-    [class.loading]="isLoading"
-    fileDragDrop
-    (filesChangeEmiter)="changeValue($event, true)"
-    >
-    @if (file) {
-      {{ file.name }}
-    } @else {
-      {{ "input.placeholderFileZone" | translate }}
-    }
-    <input
-      id="file-upload"
-      type="file"
-      (change)="changeValue($event)"
-      [disabled]="!control && (isDisabled || isLoading)"
-      />
-  </label>
-
-  <div class="row w-100 m-0 mt-4" cdkDropList (cdkDropListDropped)="onDropped($event)">
-    @for (file of filesToShow; track file) {
-      <div class="col-12 col-sm-6 col-lg-4 col-xl-3" cdkDrag>
-        <div class="output-image">
-          <div class="pre_text">{{ "common.image" | translate }} {{ getDisplayIndex(file) }}</div>
-          <label class="file-upload" [style.height.px]="200" [style.width.%]="100">
-            @if (file) {
-              <mat-icon
-                class="close-icon"
-                (click)="$event.preventDefault(); removeValue(file._id)"
-                >
-                close
-              </mat-icon>
-            }
-            @if (file) {
-              <img [src]="FILES_BASE_URL + file._id" [alt]="file.name" />
-            }
-            @if (!file) {
-              <mat-icon [style.fontSize.px]="170" class="default-img">
-                person_outline
-              </mat-icon>
-            }
-          </label>
+<div
+  class="zone"
+  [class.dragging]="dragging"
+  [class.invalid]="control?.touched && control?.invalid"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+  >
+  @if (isLoading) {
+    <div class="grid" aria-hidden="true">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="photo"><app-skeleton class="fill" variant="square" height="100%" /></div>
+      }
+    </div>
+  } @else if (isEmpty) {
+    <label class="add empty">
+      <span class="icon"><mat-icon aria-hidden="true">add_photo_alternate</mat-icon></span>
+      <strong>{{ 'photos.drop' | translate }}</strong>
+      <span class="choose">{{ 'photos.choose' | translate }}</span>
+      <small>{{ 'photos.limits' | translate }}</small>
+      <input type="file" multiple [accept]="TYPES" (change)="onSelect($event)" />
+    </label>
+  } @else {
+    <div class="grid" cdkDropList cdkDropListOrientation="mixed" (cdkDropListDropped)="onSorted($event)">
+      @for (image of images; track image._id; let first = $first; let i = $index) {
+        <div class="photo sortable" cdkDrag [cdkDragStartDelay]="{ touch: 200, mouse: 0 }">
+          <img [src]="FILES_BASE_URL + image._id" [alt]="('common.image' | translate) + ' ' + (i + 1)" draggable="false" />
+          @if (first) {
+            <span class="cover"><mat-icon aria-hidden="true">star</mat-icon>{{ 'photos.cover' | translate }}</span>
+          } @else {
+            <button
+              type="button"
+              class="action left"
+              [title]="'photos.makeCover' | translate"
+              [attr.aria-label]="('photos.makeCover' | translate) + ': ' + (i + 1)"
+              (click)="makeCover(image)"
+              >
+              <mat-icon>star_outline</mat-icon>
+            </button>
+          }
+          <button
+            type="button"
+            class="action"
+            [title]="'common.delete' | translate"
+            [attr.aria-label]="('common.delete' | translate) + ': ' + (i + 1)"
+            (click)="remove(image)"
+            >
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+          <div class="placeholder" *cdkDragPlaceholder></div>
         </div>
-      </div>
-    }
+      }
 
-    @for (_ of loadingPlaceholders; track _; let i = $index) {
-      <div class="col-12 col-sm-6 col-lg-4 col-xl-3" cdkDrag>
-        <div class="output-image">
-          <div class="pre_text">{{ "common.image" | translate }} {{ loadingImagesStartIndex + i + 1 }}</div>
-          <label class="file-upload" [style.height.px]="200" [style.width.%]="100">
-            <div class="flex-fill h-100">
-              <app-skeleton height="100%" [width]="100" />
+      @for (upload of uploads; track upload) {
+        <div class="photo" [class.failed]="upload.error" [attr.aria-busy]="!upload.error">
+          @if (upload.error !== 'wrongType') {
+            <img class="pending" [src]="upload.preview" alt="" />
+          }
+          @if (upload.error; as error) {
+            <div class="problem" role="alert">
+              <mat-icon aria-hidden="true">error_outline</mat-icon>
+              <span>{{ 'photos.' + error | translate }}</span>
+              @if (error === 'failed') {
+                <button type="button" (click)="retry(upload)">{{ 'common.retry' | translate }}</button>
+              }
             </div>
-          </label>
+            <button type="button" class="action" [attr.aria-label]="'common.delete' | translate" (click)="discard(upload)">
+              <mat-icon>close</mat-icon>
+            </button>
+          } @else {
+            <span class="spinner" role="status" [attr.aria-label]="'photos.uploading' | translate"></span>
+          }
         </div>
-      </div>
-    }
-  </div>
+      }
+
+      <label class="add tile">
+        <mat-icon aria-hidden="true">add_photo_alternate</mat-icon>
+        <span>{{ 'photos.addMore' | translate }}</span>
+        <input type="file" multiple [accept]="TYPES" (change)="onSelect($event)" />
+      </label>
+    </div>
+  }
+
+  @if (dragging) {
+    <div class="overlay" aria-hidden="true">
+      <mat-icon>file_download</mat-icon>
+      {{ 'photos.release' | translate }}
+    </div>
+  }
 </div>
+
+@if (!isLoading && !isEmpty) {
+  <p class="hint" aria-live="polite">
+    @if (missing) {
+      <strong>{{ (missing === 1 ? 'photos.missingOne' : 'photos.missing') | translate: { count: missing } }}</strong>
+    }
+    {{ 'photos.sortHint' | translate }}
+  </p>
+}

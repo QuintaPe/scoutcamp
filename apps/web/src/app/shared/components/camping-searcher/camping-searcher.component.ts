@@ -1,24 +1,31 @@
 import {
   Component,
+  OnChanges,
   OnInit,
   Input,
+  SimpleChanges,
   ViewEncapsulation,
   inject,
   ChangeDetectionStrategy,
   output
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ErrorService } from '@app/core/services/errors.service';
+import { CAMPINGS_ROUTES } from '@app/core/routes';
 import { ButtonComponent } from '../button/button.component';
 import { InputTextComponent } from '../inputs/input-text/input-text.component';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { InputDateRangeComponent } from '../inputs/input-date-range/input-date-range.component';
 import { InputCitiesComponent } from '../inputs/input-cities/input-cities.component';
-import { ErrorService } from '@app/core/services/errors.service';
 
+/** Buscador de campamentos. Ningún campo es obligatorio; navega a la lista. */
 @Component({
     selector: 'app-camping-searcher',
     templateUrl: 'camping-searcher.component.html',
     styleUrl: 'camping-searcher.component.scss',
     imports: [
+        FormsModule,
         InputTextComponent,
         InputCitiesComponent,
         InputDateRangeComponent,
@@ -28,89 +35,94 @@ import { ErrorService } from '@app/core/services/errors.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None
 })
-export class CampingSearcherComponent implements OnInit {
-  @Input() lat: string = '';
-  @Input() lng: string = '';
-  @Input() type: string = '';
-  @Input() entryDate: string = '';
-  @Input() exitDate: string = '';
-  @Input() capacity: string = '';
-  readonly onSearch = output();
-  readonly onInit = output<string>();
-  location = '';
-  loading = false;
-  geocoder!: google.maps.Geocoder;
+export class CampingSearcherComponent implements OnInit, OnChanges {
+  @Input() location = '';
+  @Input() lat = '';
+  @Input() lng = '';
+  @Input() type = '';
+  @Input() entryDate = '';
+  @Input() exitDate = '';
+  @Input() capacity = '';
+  /** Nombre del lugar cuando la URL solo trae coordenadas (enlaces antiguos). */
+  readonly locationResolved = output<string>();
+  protected loading = false;
 
-  private errorService = inject(ErrorService)
-  private translate = inject(TranslateService)
+  private errorService = inject(ErrorService);
+  private translate = inject(TranslateService);
+  private router = inject(Router);
 
   ngOnInit(): void {
-    this.geocoder = new google.maps.Geocoder();
-    if (this.lat && this.lng) {
-      this.geocoder.geocode(
-        { location: { lat: +this.lat, lng: +this.lng } },
-        (results, status) => {
-          if (status === google.maps.GeocoderStatus.OK) {
-            if (this.type) {
-              results = results.filter((result) => {
-                return result.types.includes(this.type);
-              });
-            }
+    if (!this.location && this.lat && this.lng) {
+      this.resolveLocation();
+    }
+  }
 
-            if (results.length > 0) {
-              this.location = results[0].formatted_address;
-              this.type = results[0].types[0];
-              this.onInit.emit(this.location);
-            }
-          }
-        }
-      );
+  ngOnChanges(changes: SimpleChanges): void {
+    // Los parámetros que no están en la URL llegan como undefined.
+    for (const name of Object.keys(changes) as ('location' | 'entryDate' | 'exitDate' | 'capacity')[]) {
+      this[name] ??= '';
     }
   }
 
   handleCityChange(place: any) {
     this.location = place.location;
-    this.lat = place.lat;
-    this.lng = place.lng;
-    this.type = place.type;
+    this.lat = place.lat ?? '';
+    this.lng = place.lng ?? '';
+    this.type = place.type ?? '';
   }
 
   handleDateChange(dates: any) {
-    this.entryDate = dates.start;
-    this.exitDate = dates.end;
+    this.entryDate = dates.start ?? '';
+    this.exitDate = dates.end ?? '';
   }
 
-  emitValues = async () => {
-    if (this.location && (!this.lat || !this.lng)) {
-      await this.geocoder.geocode({ address: this.location }, (results, status) => {
-        if (status === google.maps.GeocoderStatus.OK) {
-          const result = results[0];
-          this.location = result.formatted_address;
-          this.lat = result.geometry.location.lat().toString();
-          this.lng = result.geometry.location.lng().toString();
-          this.type = result.types[0];
-        } else {
-          this.errorService.setError({ name: 'location_not_found' });
-        }
-      });
+  async search() {
+    if (!!this.entryDate !== !!this.exitDate) {
+      const missing = this.entryDate ? 'exitDate' : 'entryDate';
+      this.errorService.setError({ name: 'required', field: this.translate.instant(`campsite.${missing}`) });
+      return;
     }
-    const emitObject: any = {
-      location: this.location,
-      lat: this.lat,
-      lng: this.lng,
-      type: this.type,
-      entryDate: this.entryDate,
-      exitDate: this.exitDate,
-      capacity: this.capacity
-    };
 
-    if (Object.keys(emitObject).some((att: string) => !emitObject[att])) {
-      this.errorService.setError({
-        name: 'required',
-        field: this.translate.instant(`campsite.${Object.keys(emitObject).find((att: string) => !emitObject[att])}`)
+    if (this.location && !(this.lat && this.lng)) {
+      this.loading = true;
+      const found = await this.geocode({ address: this.location });
+      this.loading = false;
+      if (!found) {
+        this.errorService.setError({ name: 'location_not_found' });
+        return;
+      }
+      this.handleCityChange({
+        location: found.formatted_address,
+        lat: found.geometry.location.lat(),
+        lng: found.geometry.location.lng(),
+        type: found.types[0],
       });
-    } else {
-      this.onSearch.emit(emitObject);
     }
-  };
+
+    const { location, lat, lng, type, entryDate, exitDate, capacity } = this;
+    const params = { location, lat, lng, type, entryDate, exitDate, capacity };
+    this.router.navigate(['/', CAMPINGS_ROUTES.CAMPINGS.url], {
+      queryParams: Object.fromEntries(Object.entries(params).filter(([, value]) => value)),
+    });
+  }
+
+  private async resolveLocation() {
+    const found = await this.geocode({ location: { lat: +this.lat, lng: +this.lng } }, this.type);
+    if (found) {
+      this.location = found.formatted_address;
+      this.locationResolved.emit(this.location);
+    }
+  }
+
+  private async geocode(
+    request: google.maps.GeocoderRequest,
+    type = '',
+  ): Promise<google.maps.GeocoderResult | undefined> {
+    try {
+      const { results } = await new google.maps.Geocoder().geocode(request);
+      return results.find((result) => !type || result.types.includes(type));
+    } catch {
+      return undefined; // sin resultados, o Google Maps no está disponible
+    }
+  }
 }

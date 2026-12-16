@@ -1,18 +1,4 @@
-@use 'variables' as *;
-
-//************************** All Mixins ***************************
-
-@mixin box {
-  border-radius: $borderRadiusLight;
-  background-color: white;
-  box-shadow: $boxShadow;
-}
-
-@mixin textEllipsis {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
+@use 'colors' as *;
 
 @mixin simpleScrollbar {
   &::-webkit-scrollbar {
@@ -23,9 +9,10 @@
     background-color: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background-color: #888;
+    background-color: $borderGrey;
+    border-radius: 4px;
   }
   &::-webkit-scrollbar-thumb:hover {
-    background-color: #555;
+    background-color: $svgColor;
   }
 }

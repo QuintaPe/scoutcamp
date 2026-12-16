@@ -1,0 +1,24 @@
+@use 'colors' as *;
+
+:host {
+  display: grid;
+  gap: 6px;
+  padding-top: 16px;
+  border-top: 1px solid $borderGrey;
+  font-size: 15px;
+}
+
+div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  span:last-child {
+    white-space: nowrap;
+  }
+}
+
+.total {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 700;
+}

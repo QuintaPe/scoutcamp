@@ -10,16 +10,17 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class InputStarsComponent {
   @Input() disabled = false;
-  @Input() value: number = 1;
+  /** De 1 a 5; 0 si aún no se ha elegido. */
+  @Input() value: number = 0;
   @Input() size: number = 30;
   readonly valueChange = output<any>();
 
   stars: boolean[] = Array(5).fill(true);
 
-  ngOnInit() {
-    if (this.value < 1 || this.value > 5) {
-      this.value = this.value < 1 ? 1 : 5;
-      this.valueChange.emit(this.value);
-    }
+  /** Estrella bajo el ratón, para ver la nota antes de ponerla. */
+  protected hovered = 0;
+
+  get shown(): number {
+    return this.hovered || this.value;
   }
- }
+}

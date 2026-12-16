@@ -1,10 +1,13 @@
 <app-panel [title]="'campsite.favorites' | translate">
   <app-table
     mode="component"
-    [rowComponent]="campingRowType"
+    [externalInputs]="{ wide: true }"
+    [rowComponent]="cardComponent"
     [componentInputs]="componentInputs"
     [fetch]="getFavoriteCampings"
-    [forceFetch]="forceFetch"
     [pageSize]="10"
-  />
+    empty="favorites"
+  >
+    <app-button emptyAction [text]="'campsite.explore' | translate" (onClick)="explore()" />
+  </app-table>
 </app-panel>

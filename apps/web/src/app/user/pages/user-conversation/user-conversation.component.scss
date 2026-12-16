@@ -1,26 +1,191 @@
 @use 'colors' as *;
 @use 'variables' as *;
 @use 'breakpoints' as *;
+@use 'mixins' as *;
 
+.subject {
+  margin: -20px 0 20px;
+  color: $textColorLight;
+}
 
-.conversation-row {
-  gap: 20px;
-  padding: 10px;
-  margin-bottom: 20px;
-  border: 1px solid $primary-50;
-  border-radius: $borderRadiusLight;
+.subject-line {
+  display: block;
+  padding: 4px 0;
+}
+
+// Verde suave propio; solo se desplazan los mensajes.
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--header-height) - 172px);
+  min-height: 360px;
   overflow: hidden;
-  .conversation-row--header {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    margin-bottom: 10px;
-    font-weight: bold;
-    app-skeleton:not(:first-child) {
-      flex: auto;
+  border-radius: $borderRadius;
+  background-color: color-mix(in srgb, $primary 13%, $surface);
+}
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  padding: 16px 24px;
+  overflow-y: auto;
+  @include simpleScrollbar;
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+.day {
+  margin: 8px 0 0;
+  color: $textColorLight;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.line {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  max-width: min(80%, 66ch);
+  &.first {
+    margin-top: 16px;
+  }
+  &.own {
+    align-self: flex-end;
+    .text {
+      align-items: flex-end;
+    }
+    .bubble {
+      background-color: $primary;
+      color: $onPrimary;
     }
   }
-  .conversation-row--message {
+}
 
+.face {
+  flex: 0 0 36px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.by {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  time {
+    color: $textColorLight;
+    font-size: 13px;
+  }
+}
+
+.bubble {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background-color: $surface;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  padding: 0 24px 24px;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 5px 5px 5px 18px;
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background-color: $surface;
+  &:focus-within {
+    border-color: $primary;
+    box-shadow: 0 0 0 1px $primary;
+  }
+  textarea {
+    flex: 1;
+    min-width: 0;
+    max-height: 140px;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: $textColor;
+    font: inherit;
+    line-height: 24px;
+    resize: none;
+    field-sizing: content;
+    &::placeholder {
+      color: $textColorLight;
+    }
+  }
+  button {
+    display: flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: $primary;
+    color: $onPrimary;
+    cursor: pointer;
+    &:hover:not(:disabled) {
+      background-color: $primary-hover;
+    }
+    &:disabled {
+      background-color: $surfaceMuted;
+      color: $svgColor;
+      cursor: not-allowed;
+    }
+    mat-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: auto !important;
+  color: $textColorLight;
+  text-align: center;
+  mat-icon {
+    font-size: 40px;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
+  .chat {
+    height: calc(100dvh - var(--header-height) - 212px);
+  }
+  .messages {
+    padding: 8px 12px 16px;
+  }
+  .line {
+    gap: 8px;
+    max-width: 90%;
+  }
+  form {
+    padding: 0 12px 12px;
   }
 }

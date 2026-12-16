@@ -1,56 +1,61 @@
 <div class="table-responsive">
   @if (mode === 'component') {
-    @if (rows().total && !loading) {
-      <div>
+    @if (rows().total && !showSkeleton && !failed) {
+      <div class="appear" [class.rows-grid]="grid" [class.refreshing]="loading" [attr.aria-busy]="loading">
         @for (row of rows().items; track row; let i = $index) {
           <ng-template
             [ngComponentOutlet]="rowComponent"
             [ndcDynamicInputs]="rowInputs(row)"
-            [ndcDynamicOutputs]="{ onChange: this.fetchPage }"
+            [ndcDynamicOutputs]="rowOutputs"
             />
         }
       </div>
     }
-    @if (loading) {
-      <div>
-        @for (row of [].constructor(paginator()?.pageSize || pageSize); track $index; let i = $index) {
+    @if (showSkeleton) {
+      <div [class.rows-grid]="grid">
+        @for (i of skeletonRows; track i) {
           <ng-template
             [ngComponentOutlet]="rowComponent"
-            [ndcDynamicInputs]="{ _id: i, loading: true }"
+            [ndcDynamicInputs]="skeletonInputs(i)"
             />
         }
       </div>
     }
-    @if (!rows().total) {
-      <div class="empty-svg">
-        <img src="assets/svg/empty_campsite.svg" />
-        <div>{{'common.empty' | translate }}</div>
-      </div>
-    }
+    <ng-container [ngTemplateOutlet]="stateTemplate" />
   }
 
   @if (mode === 'row') {
-    <div>
-      <table class="table mb-0">
+    <div class="scroll" [class.sheet]="!isEmpty && !failed">
+      <table class="table" [hidden]="isEmpty">
         <thead>
           <tr>
             @for (column of columns; track column) {
-              <th
-                (click)="sortTable(column)"
-                [ngStyle]="column.width ? { 'width': column.width + 'px' } : {}"
-                >
-                {{ column.name }}
+              <th [style.width.px]="column.width" [attr.aria-sort]="getSort(column)">
+                @if (column.sortable) {
+                  <button type="button" class="sort-button" (click)="sortTable(column)">
+                    {{ column.name }}
+                    <mat-icon aria-hidden="true">{{
+                      getSort(column) === 'ascending' ? 'arrow_upward'
+                      : getSort(column) === 'descending' ? 'arrow_downward'
+                      : 'unfold_more'
+                    }}</mat-icon>
+                  </button>
+                } @else if (column.name) {
+                  {{ column.name }}
+                } @else {
+                  <span class="visually-hidden">{{ 'common.actions' | translate }}</span>
+                }
               </th>
             }
           </tr>
         </thead>
-        <tbody table body>
-          @if (!loading) {
+        <tbody [class.refreshing]="loading" [attr.aria-busy]="loading">
+          @if (!showSkeleton && !failed) {
             @for (row of rows().items; track row; let i = $index) {
-              <tr (click)="onClickRow.emit(row)" [class.cursor-pointer]="clickableRows">
+              <tr class="appear" (click)="onClickRow.emit(row)" [class.cursor-pointer]="clickableRows">
                 @for (column of columns; track column) {
-                  <td>
-                    <div class="d-flex align-items-center">
+                  <td [attr.data-label]="column.name" [class]="column.type ?? ''">
+                    <div class="cell">
                       @switch (column.type) {
                         @case ('menu') {
                           <app-table-row-menu
@@ -65,11 +70,27 @@
                             [ndcDynamicOutputs]="column.componentOutputs(row)"
                             />
                         }
-                        @case ('html') {
-                          <div [innerHTML]="renderField(row, column)"></div>
+                        @case ('media') {
+                          @let media = column.media(row);
+                          <app-media-cell
+                            [image]="media.image ?? ''"
+                            [title]="media.title"
+                            [subtitle]="media.subtitle ?? ''"
+                            [avatar]="!!media.avatar"
+                            />
                         }
-                        @case ('avatar') {
-                          <app-avatar [title]="renderAvatar(row, column)" [size]="45" [src]="renderField(row, column)" />
+                        @case ('badge') {
+                          @let badge = column.badge(row);
+                          <span class="pill" [class]="badge.tone">{{ badge.text }}</span>
+                        }
+                        @case ('text') {
+                          @let text = column.text(row);
+                          <div class="lines">
+                            <span>{{ text.title }}</span>
+                            @if (text.subtitle) {
+                              <small>{{ text.subtitle }}</small>
+                            }
+                          </div>
                         }
                         @default {
                           <span>{{ renderField(row, column) }}</span>
@@ -80,45 +101,62 @@
                 }
               </tr>
             }
-          } @else {
-            @for (
-              row of [].constructor(paginator()?.pageSize || pageSize || 5); track
-              $index; let i = $index) {
-              <tr
-                >
+          }
+          @if (showSkeleton) {
+            @for (i of skeletonRows; track i) {
+              <tr>
                 @for (column of columns; track column) {
-                  <td>
-                    <app-skeleton />
+                  <td [class]="column.type ?? ''">
+                    @switch (column.type) {
+                      @case ('media') {
+                        <div class="media-skeleton">
+                          <app-skeleton width="56px" height="56px" />
+                          <div>
+                            <app-skeleton width="140px" height="16px" />
+                            <app-skeleton width="90px" height="14px" />
+                          </div>
+                        </div>
+                      }
+                      @case ('menu') {}
+                      @default {
+                        <app-skeleton width="90px" height="16px" />
+                      }
+                    }
                   </td>
                 }
               </tr>
             }
           }
         </tbody>
-        @if (!rows().total) {
-          <tfoot>
-            <tr>
-              <td [attr.colspan]="columns.length">
-                <div class="empty-svg">
-                  <img src="assets/svg/empty_campsite.svg" />
-                  <div>{{ 'common.empty' | translate }}</div>
-                </div>
-              </td>
-            </tr>
-          </tfoot>
-        }
       </table>
+      <ng-container [ngTemplateOutlet]="stateTemplate" />
     </div>
   }
 </div>
 
-@if (loading || (rows().total && showPagination)) {
+@if (showPagination && rows().total > PAGE_SIZES[0] && !failed) {
   <mat-paginator
     [length]="rows().total"
     [pageIndex]="actualPage"
-    [pageSize]="pageSize"
-    [pageSizeOptions]="[5, 10, 25, 100]"
+    [pageSize]="actualPageSize"
+    [pageSizeOptions]="PAGE_SIZES"
     [showFirstLastButtons]="true"
-    itemsPerPageLabel="Elementos por página"
+    [disabled]="loading"
+    (page)="changePage($event)"
     />
 }
+
+<ng-template #stateTemplate>
+  @if (isEmpty) {
+    <app-empty-state [kind]="empty">
+      <ng-content select="[emptyAction]" />
+    </app-empty-state>
+  }
+  @if (failed) {
+    <div class="table-state" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <p>{{ 'common.loadError' | translate }}</p>
+      <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="fetchPage()" />
+    </div>
+  }
+</ng-template>

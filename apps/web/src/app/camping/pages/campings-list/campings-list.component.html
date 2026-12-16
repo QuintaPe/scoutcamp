@@ -1,23 +1,36 @@
-<app-panel [title]="'campsite.availableCampsitesList' | translate">
+<app-panel>
   <app-camping-searcher
+    [location]="location"
     [lat]="lat"
     [lng]="lng"
     [type]="type"
     [entryDate]="entryDate"
     [exitDate]="exitDate"
     [capacity]="capacity"
-    (onInit)="location = $event"
-    (onSearch)="updateSearchParams($event)"
+    (locationResolved)="resolvedLocation = $event"
   />
 
-  <h5 class="mb-2">{{ 'campsite.showingCampsitesNear' | translate}} {{ location }}</h5>
+  <h1 class="list-title">
+    @if (lat && lng) {
+      {{ 'campsite.showingCampsitesNear' | translate }} {{ location || resolvedLocation }}
+    } @else {
+      {{ 'campsite.allCampsites' | translate }}
+    }
+  </h1>
   <app-table
     mode="component"
-    [rowComponent]="campingRowType"
+    [grid]="true"
+    [rowComponent]="cardComponent"
     [componentInputs]="componentInputs"
-    [externalInputs]="{ entryDate: this.entryDate, exitDate: this.exitDate }"
+    [externalInputs]="{ entryDate, exitDate }"
     [fetch]="getCampingList"
     [forceFetch]="forceFetch"
+    [resetPageOnFetch]="true"
     [pageSize]="10"
-  />
+    empty="search"
+  >
+    @if (isFiltered) {
+      <app-button emptyAction [text]="'campsite.allCampsites' | translate" (onClick)="clearSearch()" />
+    }
+  </app-table>
 </app-panel>

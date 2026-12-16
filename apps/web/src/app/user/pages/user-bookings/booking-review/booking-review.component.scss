@@ -1,0 +1,57 @@
+@use 'colors' as *;
+@use 'variables' as *;
+
+p {
+  margin: 0;
+}
+
+.stay {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  strong {
+    font-size: 17px;
+  }
+  p {
+    color: $textColorLight;
+    font-size: 14px;
+  }
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0;
+  padding: 20px 12px;
+  border-radius: $borderRadiusMedium;
+  background-color: var(--color-bg);
+  text-align: center;
+}
+
+h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.hint {
+  margin: 8px 0 20px;
+  color: $textColorLight;
+  font-size: 14px;
+}
+
+.send {
+  display: block;
+}
+
+blockquote {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

@@ -20,13 +20,13 @@ const location = {
 };
 
 const checkTime = {
-  from: { type: String, required: true },
-  to: { type: String, required: true },
+  from: { type: String },
+  to: { type: String },
 };
 
 const contactInformation = {
-  phone: { type: String, required: true },
-  email: { type: String, required: true },
+  phone: { type: String },
+  email: { type: String },
 };
 
 campingSchema.add({
@@ -222,11 +222,9 @@ campingSchema.statics.getCampings = async function (page, size, user, opts) {
 
   if (opts.capacity) {
     filters.push({
+      // Sin fechas no hay plazas libres calculadas: cuenta la capacidad total.
       $match: {
-        $or: [
-          { availableCapacity: { $gte: opts.capacity } },
-          { availableCapacity: { $exists: false } },
-        ],
+        $expr: { $gte: [{ $ifNull: ['$availableCapacity', '$totalCapacity'] }, opts.capacity] },
       },
     });
   }
@@ -241,7 +239,8 @@ campingSchema.statics.getCampings = async function (page, size, user, opts) {
 
   const limit = +size || 10000;
   filters.push(
-    { $unset: ['units', 'bookingInfo'] },
+    // relations lleva datos de otros usuarios (quién lo tiene en favoritos).
+    { $unset: ['units', 'bookingInfo', 'relations', 'contactInformation'] },
     // Página y total de resultados en una sola consulta.
     {
       $facet: {

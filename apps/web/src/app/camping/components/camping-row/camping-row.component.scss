@@ -4,111 +4,161 @@
 
 .camping-row {
   display: flex;
-  gap: 20px;
-  padding: 10px;
-  margin-bottom: 20px;
-  border: 1px solid $primary-50;
-  border-radius: $borderRadiusLight;
+  margin-bottom: 16px;
   overflow: hidden;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  flex: 0 0 240px;
+  align-items: center;
+  justify-content: center;
+  background-color: $surfaceMuted;
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  mat-icon {
+    color: $borderStrong;
+    font-size: 48px;
+  }
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.line {
+  display: block;
+  padding: 4px 0;
+}
+
+.data {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 24px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  a:hover {
+    color: $primary;
+  }
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 0;
+  color: $textColorLight;
+  font-size: 15px;
+  mat-icon {
+    font-size: 16px;
+  }
+}
+
+.waiting {
+  padding: 3px 12px;
+  border-radius: 99px;
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 18px 0;
+}
+
+dt {
+  color: $textColorLight;
+  font-size: 14px;
+}
+
+dd {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 16px;
+  border-top: 1px solid $borderGrey;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: $borderRadiusLight;
+  background: none;
+  color: $primary;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   &:hover {
     background-color: $primary-15;
   }
-
-  .camping-row--img {
-    flex:  0 0 180px;
-    position: relative;
-    .favorite-icon {
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      background-color: white;
-      width: 25px;
-      height: 25px;
-      &.liked {
-        background-color: red;
-      }
-      &.loading {
-        background-color: lightgray;
-        animation: heartbeat 1s ease infinite;
-      }
-    }
-
-    img {
-      border-radius: 1px;
-      height: 140px;
-      object-fit: cover;
-    }
+  mat-icon {
+    font-size: 18px;
   }
-
-  .camping-row--data {
-    width: 100%;
-    .camping-row--header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      .camping-row--name {
-        font-size: 18px;
-        font-weight: 700;
-      }
-      .camping-row--location,
-      .camping-row--capacity {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        color: $textColorLight;
-        span, .mat-icon {
-          font-size: 14px;
-        }
-      }
-      .camping-row--ratings {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 5px 10px;
-        border-radius: $borderRadiusLight;
-        background-color: $primary-50;
-      }
-      .camping-row--actions {
-        mat-icon {
-          color: $svgColor;
-          &:hover {
-            color: $textColor;
-          }
-        }
-      }
+  &.danger {
+    margin-left: auto;
+    color: $danger;
+    &:hover {
+      background-color: var(--color-danger-bg);
     }
-
-    .camping-row--description {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-    }
-  }
-
-}
-
-@keyframes heartbeat {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
   }
 }
 
-
-@media (max-width: $breakpoint-md) {
+@media (max-width: $breakpoint-md - 0.02px) {
   .camping-row {
     flex-direction: column;
-    .camping-row--img {
-      flex: auto;
-      img {
-        width: 100%;
-      }
-    }
+  }
+  .photo {
+    flex-basis: 150px;
+  }
+  .data {
+    padding: 16px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+  }
+  .actions app-button {
+    flex: 1 1 100%;
+  }
+  .link {
+    flex: 1 0 auto;
+    justify-content: center;
   }
 }
-

@@ -3,13 +3,14 @@ import { GoogleMap, MapMarker } from '@angular/google-maps';
 import {  FormGroup } from '@angular/forms';
 import { InputTextComponent } from '../../../../../shared/components/inputs/input-text/input-text.component';
 import { TranslatePipe } from '@ngx-translate/core';
+import { FormSectionComponent } from '@shared/components/form-section/form-section.component';
 
 @Component({
     selector: 'app-create-camping-location',
     templateUrl: './create-camping-location.component.html',
     styleUrl: '../../create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [GoogleMap, MapMarker, InputTextComponent, TranslatePipe]
+    imports: [FormSectionComponent, GoogleMap, MapMarker, InputTextComponent, TranslatePipe]
 })
 
 export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy {
@@ -19,13 +20,17 @@ export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy 
 
   mapConfigurations= { disableDefaultUI: true };
 
-  geocoder = new google.maps.Geocoder;
+  protected readonly mapsAvailable = typeof google !== 'undefined';
+  private geocoder = this.mapsAvailable ? new google.maps.Geocoder() : null;
   center: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.703339 };
   latLang: google.maps.LatLng;
 
   private cdr = inject(ChangeDetectorRef);
 
   ngAfterViewInit(): void {
+    if (!this.mapsAvailable) {
+      return;
+    }
     const coordinates = this.formGroup.get('coords').value.coordinates;
     if (coordinates.length) {
       this.latLang = new google.maps.LatLng(coordinates[0], coordinates[1]);
@@ -74,7 +79,7 @@ export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy 
     });
 
     this.formGroup.get('coords').valueChanges.subscribe((coords) => {
-      if (coords.coordinates) {
+      if (coords?.coordinates) {
         this.latLang = new google.maps.LatLng(coords.coordinates[0], coords.coordinates[1]);
         this.cdr.detectChanges();
       }
@@ -90,20 +95,17 @@ export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy 
   addMarker(latLng: google.maps.LatLng) {
     this.geocoder.geocode({ 'location': latLng }, (results, status) => {
       if (results && status === google.maps.GeocoderStatus.OK) {
-        if (results[1]) {
-          this.fillCampingLocation(results);
-          this.formGroup?.controls?.['coords'].setValue({ type: 'Point', coordinates: [latLng.lat(), latLng.lng()]});
-        } else {
-          window.alert('No hay resultados');
-        }
+        this.fillCampingLocation(results);
       }
+      // El punto vale aunque Google no conozca la dirección: se puede escribir a mano.
+      this.formGroup.controls['coords'].setValue({ type: 'Point', coordinates: [latLng.lat(), latLng.lng()] });
     });
   }
 
   fillCampingLocation(results: any) {
     const locationKeys = Object.keys(this.formGroup.controls);
     locationKeys.forEach(key => {
-      if (key !== 'coordinates') {
+      if (key !== 'coords') {
         this.formGroup.get(key)?.setValue('');
       }
     });

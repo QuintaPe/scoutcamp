@@ -1,20 +1,20 @@
-<div #menuBtn>
-  <mat-icon (click)="showDropdown($event)" style="cursor: pointer">more_vert</mat-icon>
-  <ng-template cdkPortal #overlayTemplate="cdkPortal">
-    <div class="row-menu">
-      @for (button of buttons; track button; let i = $index) {
-        <div>
-          @if (!isButtonHidden(button)) {
-            <div
-              class="row-menu-item"
-              (click)="handleClick(button)"
-              >
-              <span class="material-icons-outlined">{{ button.icon }}</span>
-              {{ getButtonText(button) }}
-            </div>
-          }
-        </div>
-      }
-    </div>
-  </ng-template>
-</div>
+<button
+  type="button"
+  class="menu-trigger"
+  [attr.aria-label]="'common.actions' | translate"
+  [matMenuTriggerFor]="menu"
+  (click)="$event.stopPropagation()"
+  >
+  <mat-icon>more_vert</mat-icon>
+</button>
+
+<mat-menu #menu="matMenu" xPosition="before">
+  @for (button of buttons; track button) {
+    @if (!isButtonHidden(button)) {
+      <button mat-menu-item (click)="handleClick(button)">
+        <mat-icon fontSet="material-icons-outlined">{{ button.icon }}</mat-icon>
+        <span>{{ getButtonText(button) }}</span>
+      </button>
+    }
+  }
+</mat-menu>

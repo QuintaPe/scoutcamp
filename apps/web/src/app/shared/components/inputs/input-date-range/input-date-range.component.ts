@@ -1,13 +1,14 @@
-import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy, inject, viewChild, output } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ViewEncapsulation, ChangeDetectionStrategy, inject, viewChild, output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 import { ReactiveFormsModule } from '@angular/forms';
-import { MatDateRangePicker, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDatepickerIntl, MatDateRangePicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { AuthService } from '@app/auth/services/auth.service';
+import { pickLang } from '@utils/language';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { APP_DATE_FORMATS, AppDateAdapter, fromIsoDate, toIsoDate } from './date-adapter';
+import { AppDatepickerIntl } from './datepicker-intl';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -25,12 +26,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     providers: [
         { provide: DateAdapter, useClass: AppDateAdapter },
         { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS },
+        { provide: MatDatepickerIntl, useClass: AppDatepickerIntl },
     ]
 })
-export class InputDateRangeComponent {
+export class InputDateRangeComponent implements OnChanges {
   @Input() class: string = '';
   @Input() preText: string = '';
-  @Input() isDisabled: boolean = false;
   @Input() loading: boolean = false;
   @Input() value: any = null;
   readonly valueChange = output<any>();
@@ -40,10 +41,9 @@ export class InputDateRangeComponent {
 
   constructor() {
     const dateAdapter = inject<DateAdapter<Date>>(DateAdapter);
-    const authService = inject(AuthService);
     const translate = inject(TranslateService);
 
-    const lang = authService.user?.lang || translate.getBrowserLang() || 'es';
+    const lang = pickLang(translate.getCurrentLang());
     dateAdapter.setLocale(lang);
     // El calendario sigue al idioma elegido en el selector.
     translate.onLangChange
@@ -70,6 +70,18 @@ export class InputDateRangeComponent {
         end: toIsoDate(value?.end),
       });
     });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['value'] || !this.dateRange) {
+      return;
+    }
+    const { start, end } = this.dateRange.value;
+    const { start: newStart = null, end: newEnd = null } = this.value ?? {};
+    // Solo si cambia desde fuera: no pisar lo que se está escribiendo.
+    if (toIsoDate(start) !== (newStart || null) || toIsoDate(end) !== (newEnd || null)) {
+      this.dateRange.setValue({ start: fromIsoDate(newStart), end: fromIsoDate(newEnd) }, { emitEvent: false });
+    }
   }
 
   openCalendar() {

@@ -1,0 +1,82 @@
+<form [formGroup]="step === 1 ? attributesForm : authForm" (ngSubmit)="step === 1 ? next() : signup()">
+  <h1>{{ (accountRole === 'manager' ? 'auth.createManagerAccount' : 'auth.createAccount') | translate }}</h1>
+  <p class="intro" aria-live="polite">{{ 'auth.step' | translate: { current: step, total: 2 } }}</p>
+
+  @if (step === 1) {
+    <app-input-text
+      autocomplete="given-name"
+      icon="person"
+      [preText]="'common.name' | translate"
+      [placeholder]="'auth.enterYourName' | translate"
+      [control]="attributesForm.controls.firstname"
+    />
+    <app-input-text
+      autocomplete="family-name"
+      icon="person_outline"
+      [preText]="'user.lastname' | translate"
+      [placeholder]="'auth.enterYourLastName' | translate"
+      [control]="attributesForm.controls.lastname"
+    />
+    <app-input-text
+      type="date"
+      autocomplete="bday"
+      icon="date_range"
+      [preText]="'user.birthDate' | translate"
+      [control]="attributesForm.controls.birthDate"
+    />
+    <app-input-text
+      type="tel"
+      autocomplete="tel"
+      icon="phone"
+      [preText]="'user.phone' | translate"
+      [placeholder]="'auth.enterYourPhone' | translate"
+      [control]="attributesForm.controls.phone"
+    />
+    <div class="form-buttons">
+      <app-button type="submit" iconRight="arrow_forward" [text]="'common.next' | translate" />
+    </div>
+  } @else {
+    <app-input-text
+      type="email"
+      autocomplete="email"
+      icon="mail"
+      [preText]="'common.email' | translate"
+      [placeholder]="'auth.enterYourEmail' | translate"
+      [control]="authForm.controls.email"
+    />
+    <app-input-text
+      type="password"
+      autocomplete="new-password"
+      icon="lock"
+      [preText]="'auth.password' | translate"
+      [placeholder]="'auth.enterYourPassword' | translate"
+      [control]="authForm.controls.password"
+    />
+    <app-input-text
+      type="password"
+      autocomplete="new-password"
+      icon="key"
+      [preText]="'auth.confirmPassword' | translate"
+      [placeholder]="'auth.confirmYourPassword' | translate"
+      [control]="authForm.controls.confirmPassword"
+    />
+    <label class="terms">
+      <input type="checkbox" formControlName="acceptTerms" />
+      <span>
+        {{ 'auth.acceptThe' | translate }}
+        <a routerLink="/terms" target="_blank">{{ 'auth.termsAndConditions' | translate }}</a>
+      </span>
+    </label>
+    <div class="form-buttons">
+      <app-button color="secondary" icon="arrow_back" [text]="'common.back' | translate" (onClick)="step = 1" />
+      <app-button type="submit" [text]="'auth.signup' | translate" [loading]="loading" />
+    </div>
+  }
+
+  <div class="links">
+    <p>
+      {{ 'auth.alreadyHaveAccountQuestion' | translate }}
+      <a routerLink="/auth/login" [queryParams]="redirectTo ? { redirectTo } : {}">{{ 'auth.login' | translate }}</a>
+    </p>
+  </div>
+</form>

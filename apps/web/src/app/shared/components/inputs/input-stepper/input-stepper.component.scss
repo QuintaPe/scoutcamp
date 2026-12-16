@@ -1,0 +1,64 @@
+@use 'colors' as *;
+
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  border-bottom: 1px solid $borderGrey;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  mat-icon {
+    color: $svgColor;
+    font-size: 22px;
+  }
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  button {
+    display: flex;
+    padding: 7px;
+    border: 1px solid $borderStrong;
+    border-radius: 50%;
+    background-color: $surface;
+    color: $primary;
+    cursor: pointer;
+    mat-icon {
+      font-size: 20px;
+    }
+    &:hover:not(:disabled) {
+      border-color: $primary;
+      background-color: $primary-15;
+    }
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+  input {
+    width: 48px;
+    padding: 6px 0;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: $textColor;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    appearance: textfield;
+    &::-webkit-inner-spin-button {
+      appearance: none;
+    }
+  }
+  &.invalid input {
+    box-shadow: 0 0 0 1px $danger;
+  }
+}

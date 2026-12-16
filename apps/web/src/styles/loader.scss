@@ -24,12 +24,14 @@
   overflow: hidden;
   background: none;
   z-index: 1000;
-  background-color: white;
+  background-color: $bg;
   &.full {
     position: absolute;
     top:0;
     width: 100vw;
     height: 100vh;
+    // Si la web arranca enseguida, ni se ve.
+    animation: appear 0.2s 0.5s backwards;
   }
 
   &.dialog {

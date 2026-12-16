@@ -1,0 +1,67 @@
+<fieldset class="types" [class.invalid]="lodging.controls.type.touched && lodging.controls.type.invalid">
+  <legend>{{ 'common.type' | translate }}</legend>
+  @for (type of types; track type.id) {
+    <label>
+      <input type="radio" [value]="type.id" [formControl]="lodging.controls.type" />
+      <mat-icon aria-hidden="true">{{ type.icon }}</mat-icon>
+      {{ type.name | translate }}
+    </label>
+  }
+</fieldset>
+
+<div class="fields">
+  <app-input-text class="name" [preText]="'common.name' | translate" [control]="lodging.controls.name" />
+  <app-input-text type="number" icon="euro" [preText]="'campsite.feePerNight' | translate" [control]="lodging.controls.feePerNight" />
+  <app-input-text type="number" icon="group" [preText]="'campsite.capacity' | translate" [control]="lodging.controls.capacity" />
+  <app-input-text icon="aspect_ratio" [preText]="'campsite.size' | translate" [control]="lodging.controls.size" />
+</div>
+
+<div class="amounts">
+  @if (hasBeds) {
+    <section>
+      <h3>{{ 'campsite.beds' | translate }}</h3>
+      <app-input-stepper icon="single_bed" [text]="'campsite.single' | translate" [control]="lodging.controls.beds.controls.single" />
+      <app-input-stepper icon="king_bed" [text]="'campsite.double' | translate" [control]="lodging.controls.beds.controls.double" />
+      <app-input-stepper icon="bedroom_child" [text]="'campsite.bunk' | translate" [control]="lodging.controls.beds.controls.bunk" />
+    </section>
+  }
+  <section>
+    <h3>{{ 'campsite.baths' | translate }}</h3>
+    <app-input-stepper icon="wc" [text]="'campsite.toilets' | translate" [control]="lodging.controls.bathroom.controls.toilets" />
+    <app-input-stepper icon="shower" [text]="'campsite.showers' | translate" [control]="lodging.controls.bathroom.controls.showers" />
+    <mat-slide-toggle class="private" labelPosition="before" [formControl]="lodging.controls.bathroom.controls.private">
+      <span><mat-icon aria-hidden="true">lock_outline</mat-icon>{{ 'campsite.privateBath' | translate }}</span>
+    </mat-slide-toggle>
+  </section>
+</div>
+
+<section>
+  <h3>{{ 'campsite.units' | translate }} <span class="count">{{ units.length }}</span></h3>
+  <p class="hint">{{ 'campsite.unitsHint' | translate }}</p>
+  <ul>
+    @for (unit of units; track unit; let i = $index) {
+      <li [class.invalid]="unit.touched && unit.invalid">
+        <input type="text" [formControl]="$any(unit.controls['name'])" [attr.aria-label]="('campsite.unit' | translate) + ' ' + (i + 1)" />
+        @if (units.length > 1) {
+          <button type="button" [attr.aria-label]="('common.delete' | translate) + ': ' + unit.value.name" (click)="removeUnit(unit)">
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </li>
+    }
+    <li class="add">
+      <button type="button" (click)="addUnit()">
+        <mat-icon aria-hidden="true">add</mat-icon>{{ 'campsite.addUnit' | translate }}
+      </button>
+    </li>
+  </ul>
+</section>
+
+<footer>
+  @if (lodging.controls._id.value) {
+    <button type="button" class="remove" (click)="removed.emit()">
+      <mat-icon aria-hidden="true">delete_outline</mat-icon>{{ 'common.delete' | translate }}
+    </button>
+  }
+  <app-button [text]="'common.accept' | translate" (onClick)="accept()" />
+</footer>
