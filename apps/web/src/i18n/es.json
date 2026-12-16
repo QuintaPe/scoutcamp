@@ -1,4 +1,24 @@
 {
+  "list": {
+    "searchUsers": "Buscar por nombre o email",
+    "searchCampings": "Buscar por nombre o lugar",
+    "searchBookings": "Buscar por campamento o persona",
+    "clear": "Borrar la búsqueda",
+    "filter": "Filtrar",
+    "all": "Todos",
+    "users": "Usuarios",
+    "managers": "Gestores",
+    "admins": "Administradores",
+    "allBookings": "Todas",
+    "pending": "Pendientes",
+    "accepted": "Aceptadas",
+    "rejected": "Rechazadas",
+    "cancelled": "Canceladas",
+    "since": "Alta",
+    "manager": "Gestor",
+    "bookedBy": "Reservado por",
+    "stay": "Estancia"
+  },
   "management": {
     "publicPage": "Página pública",
     "conversation": "Conversación",
@@ -143,6 +163,7 @@
     "wrongType": "Solo JPG, PNG o WebP"
   },
   "empty": {
+    "results": {"title": "Sin resultados", "text": "Prueba con otra búsqueda u otro filtro."},
     "generic": {
       "title": "Aquí no hay nada todavía",
       "text": "Cuando haya algo, aparecerá en esta lista."
@@ -204,7 +225,7 @@
     "role": "Rol",
     "roles" :{
       "user": "Usuario",
-      "manager": "Manager",
+      "manager": "Gestor",
       "admin": "Administrador"
     }
   },

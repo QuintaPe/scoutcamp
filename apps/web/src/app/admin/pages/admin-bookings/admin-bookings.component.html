@@ -1,9 +1,11 @@
 <app-panel [title]="'common.bookings' | translate">
+  <app-list-toolbar [placeholder]="'list.searchBookings' | translate" [search]="q" [filter]="filter" [options]="options" />
   <app-table
+    empty="results"
     [columns]="columns"
-    [fetch]="getUserBookings"
-    [pageSize]="0"
-    [showPagination]="false"
+    [fetch]="getBookings"
+    [forceFetch]="refresh"
+    [resetPageOnFetch]="true"
     [clickableRows]="true"
     (onClickRow)="showBookInfo(null, $event)"
   />

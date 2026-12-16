@@ -1,4 +1,24 @@
 {
+  "list": {
+    "searchUsers": "Search by name or email",
+    "searchCampings": "Search by name or place",
+    "searchBookings": "Search by campsite or person",
+    "clear": "Clear search",
+    "filter": "Filter",
+    "all": "All",
+    "users": "Users",
+    "managers": "Managers",
+    "admins": "Administrators",
+    "allBookings": "All",
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled",
+    "since": "Joined",
+    "manager": "Manager",
+    "bookedBy": "Booked by",
+    "stay": "Stay"
+  },
   "management": {
     "publicPage": "Public page",
     "conversation": "Conversation",
@@ -143,6 +163,7 @@
     "wrongType": "Only JPG, PNG or WebP"
   },
   "empty": {
+    "results": {"title": "No results", "text": "Try another search or filter."},
     "generic": {
       "title": "Nothing here yet",
       "text": "When there is something, it will appear in this list."

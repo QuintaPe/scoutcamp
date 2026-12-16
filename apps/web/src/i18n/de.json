@@ -1,4 +1,24 @@
 {
+  "list": {
+    "searchUsers": "Nach Name oder E-Mail suchen",
+    "searchCampings": "Nach Name oder Ort suchen",
+    "searchBookings": "Nach Campingplatz oder Person suchen",
+    "clear": "Suche löschen",
+    "filter": "Filtern",
+    "all": "Alle",
+    "users": "Benutzer",
+    "managers": "Verwalter",
+    "admins": "Administratoren",
+    "allBookings": "Alle",
+    "pending": "Ausstehend",
+    "accepted": "Angenommen",
+    "rejected": "Abgelehnt",
+    "cancelled": "Storniert",
+    "since": "Registriert",
+    "manager": "Verwalter",
+    "bookedBy": "Gebucht von",
+    "stay": "Aufenthalt"
+  },
   "management": {
     "publicPage": "Öffentliche Seite",
     "conversation": "Unterhaltung",
@@ -143,6 +163,7 @@
     "wrongType": "Nur JPG, PNG oder WebP"
   },
   "empty": {
+    "results": {"title": "Keine Ergebnisse", "text": "Versuche eine andere Suche oder einen anderen Filter."},
     "generic": {
       "title": "Hier ist noch nichts",
       "text": "Sobald es etwas gibt, erscheint es in dieser Liste."

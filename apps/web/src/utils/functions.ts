@@ -89,3 +89,8 @@ export function getFullName(user: any) {
 export function formatDay(date: string | Date, lang: string = 'es'): string {
   return new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date));
 }
+
+/** Fechas de una estancia: «30 dic 2026 – 2 ene 2027», sin repetir lo que coincide. */
+export function formatRange(start: string | Date, end: string | Date, lang: string = 'es'): string {
+  return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' }).formatRange(new Date(start), new Date(end));
+}

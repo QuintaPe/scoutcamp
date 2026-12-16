@@ -14,6 +14,7 @@ const ICONS = {
   campings: 'forest',
   lodgings: 'holiday_village',
   search: 'search',
+  results: 'search',
 };
 
 export type EmptyKind = keyof typeof ICONS;
