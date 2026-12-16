@@ -1,12 +1,13 @@
 import { inject, provideAppInitializer, provideZoneChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withNavigationErrorHandler } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
 import { AppComponent } from './app/app.component';
 import { APP_ROUTES } from './app/app.routes';
+import { reloadIfStale } from './app/core/stale-version';
 import { AuthService } from './app/auth/services/auth.service';
 
 bootstrapApplication(AppComponent, {
@@ -25,6 +26,6 @@ bootstrapApplication(AppComponent, {
     }),
     // Solo lo usa el cargador de traducciones; la API va por fetch (utils/api).
     provideHttpClient(),
-    provideRouter(APP_ROUTES, withComponentInputBinding()),
+    provideRouter(APP_ROUTES, withComponentInputBinding(), withNavigationErrorHandler(reloadIfStale)),
   ],
 }).catch((err) => console.error(err));
