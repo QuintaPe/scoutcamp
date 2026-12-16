@@ -5,6 +5,7 @@ import CampingUnit from '../models/campingUnit.js';
 import CampingLodging from '../models/campingLodging.js';
 import CampingRelation from '../models/campingRelation.js';
 import { arrayToObj } from '../helpers/functions.js';
+import { textSearch } from '../helpers/textSearch.js';
 import { NotFound, Unauthorized } from '../errors.js';
 
 const campingController = {};
@@ -54,9 +55,15 @@ const summarize = async (campings) => {
 
 // Campamentos del gestor (todos, si es admin).
 campingController.getOwnCampings = async (req, res) => {
-  const { page, size, filters, sort } = req.query.opts ?? {};
-  const query = req.user.role === 'admin' ? { ...filters } : { ...filters, owner: req.user._id };
-  const { items, total } = await Camping.search(null, query, size, page, sort);
+  const { page, size, search, filters, sort } = req.query.opts ?? {};
+  const isAdmin = req.user.role === 'admin';
+  const query = { ...filters, ...textSearch(search, ['name', 'location.locality', 'location.community']) };
+  if (!isAdmin) {
+    query.owner = req.user._id;
+  }
+  // La administración también ve quién lo gestiona.
+  const populate = isAdmin ? { path: 'owner', select: 'email attributes.firstname attributes.lastname' } : '';
+  const { items, total } = await Camping.search(null, query, size, page, sort, populate);
   res.json({ items: await summarize(items), total });
 };
 

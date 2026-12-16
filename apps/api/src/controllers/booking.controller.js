@@ -6,6 +6,7 @@ import CampingUnit from '../models/campingUnit.js';
 import CampingLodging from '../models/campingLodging.js';
 import { HandledError, Unauthorized } from '../errors.js';
 import { arrayToObj, daysBetweenDates, formatDate } from '../helpers/functions.js';
+import { textSearch } from '../helpers/textSearch.js';
 import { sendEmail } from '../mailer.js';
 
 const bookingController = {};
@@ -91,7 +92,16 @@ bookingController.getUserBookings = async (req, res) => {
     throw new Unauthorized();
   }
   const opts = { filters: {}, ...req.query.opts, populate: ['user', 'units', 'camping'] };
-  res.json(await Booking.getUserBookings(req.user.role === 'admin' ? null : id, opts));
+  const isAdmin = req.user.role === 'admin';
+  if (isAdmin && opts.search) {
+    // Por campamento o por quien reserva.
+    const [campings, users] = await Promise.all([
+      Camping.find(textSearch(opts.search, ['name', 'location.locality']), '_id').lean(),
+      User.find(textSearch(opts.search, ['attributes.firstname', 'attributes.lastname', 'email']), '_id').lean(),
+    ]);
+    opts.filters = { ...opts.filters, $or: [{ camping: { $in: campings } }, { user: { $in: users } }] };
+  }
+  res.json(await Booking.getUserBookings(isAdmin ? null : id, opts));
 };
 
 bookingController.deleteCampingBooking = async (req, res) => {
