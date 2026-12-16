@@ -24,7 +24,6 @@ export class InputSelectComponent {
   @Input() preText: string = '';
   @Input() placeholder: string = '';
   @Input() isRequired: boolean = false;
-  @Input() isDisabled: boolean = false;
   @Input() loading: boolean = false;
   @Input() value: string | null = '';
   @Input() name: string = '';

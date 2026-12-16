@@ -1,7 +1,6 @@
 @use 'colors' as *;
 @use 'variables' as *;
 @use 'breakpoints' as *;
-@use 'mixins' as *;
 
 .search-field {
   display: none; // se enseña dentro del mapa

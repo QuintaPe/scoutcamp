@@ -113,7 +113,7 @@ export class AdminBookingsComponent implements OnInit, OnChanges {
     });
   };
 
-  showBookInfo = (id: string, row: any) => {
+  showBookInfo = (_id: string, row: any) => {
     this.actualBooking = row;
     this.popupService.open(
       this.translate.instant('campsite.bookingData'),

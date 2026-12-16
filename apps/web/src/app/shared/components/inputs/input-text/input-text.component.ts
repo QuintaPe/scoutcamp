@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, HostListener, ChangeDetectionStrategy, output } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy, output } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -22,7 +22,6 @@ export class InputTextComponent implements OnChanges {
   @Input() preText:string = '';
   @Input() placeholder:string = '';
   @Input() isRequired:boolean = false;
-  @Input() isDisabled:boolean = false;
   @Input() value: any = '';
   @Input() name: string = '';
   @Input() error: string = '';

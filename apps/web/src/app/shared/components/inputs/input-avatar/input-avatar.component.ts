@@ -21,7 +21,6 @@ export class InputAvatarComponent implements OnChanges {
   @Input() preText:string = '';
   @Input() size:number = 120;
   @Input() isRequired:boolean = false;
-  @Input() isDisabled:boolean = false;
   @Input() isPublic:boolean = false;
   @Input() value: any = null;
   readonly valueChange = output<any>();

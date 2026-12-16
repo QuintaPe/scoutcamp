@@ -163,7 +163,10 @@
     "wrongType": "Solo JPG, PNG o WebP"
   },
   "empty": {
-    "results": {"title": "Sin resultados", "text": "Prueba con otra búsqueda u otro filtro."},
+    "results": {
+      "title": "Sin resultados",
+      "text": "Prueba con otra búsqueda u otro filtro."
+    },
     "generic": {
       "title": "Aquí no hay nada todavía",
       "text": "Cuando haya algo, aparecerá en esta lista."
@@ -223,7 +226,7 @@
     "myBookings": "Mis reservas",
     "myCampings": "Mis campamentos",
     "role": "Rol",
-    "roles" :{
+    "roles": {
       "user": "Usuario",
       "manager": "Gestor",
       "admin": "Administrador"
@@ -242,7 +245,13 @@
     "reviewText": "Cuéntalo (opcional)",
     "reviewHint": "Se verá en la página del campamento y no podrás cambiarla.",
     "sendReview": "Enviar valoración",
-    "scores": {"1": "Muy mala", "2": "Mala", "3": "Normal", "4": "Buena", "5": "Excelente"},
+    "scores": {
+      "1": "Muy mala",
+      "2": "Mala",
+      "3": "Normal",
+      "4": "Buena",
+      "5": "Excelente"
+    },
     "writeTo": "Escribir al campamento",
     "explore": "Ver campamentos",
     "type": "Tipo",
@@ -278,8 +287,8 @@
     "updateCampsite": "Actualizar campamento",
     "showingCampsitesNear": "Mostrando campamentos cercanos a",
     "lodgings": "Alojamientos",
-    "addLodging":  "Añadir alojamiento",
-    "editLodging":  "Editar alojamiento",
+    "addLodging": "Añadir alojamiento",
+    "editLodging": "Editar alojamiento",
     "book": "Reservar",
     "bookings": "Reservas",
     "name": "Nombre",
@@ -307,7 +316,6 @@
     "cancelBooking": "Cancelar reserva",
     "entryDate": "Fecha de entrada",
     "exitDate": "Fecha de salida",
-    "totalNights": "Número de noches",
     "bookingData": "Datos de la reserva",
     "leaderData": "Datos del responsable del grupo scout",
     "reviews": "Valoraciones",
@@ -325,10 +333,8 @@
     "toilets": "Inodoros",
     "showers": "Duchas",
     "private": "Privados",
-    "other": "Otro",
     "price": "Precio",
     "viewBooking": "Ver reserva",
-    "rating": "Puntuación",
     "status": "Estado",
     "pending": "Pendiente",
     "accepted": "Aceptada",
@@ -450,7 +456,6 @@
     "update": "Actualizar",
     "delete": "Borrar",
     "accept": "Aceptar",
-    "cancel": "Cancelar",
     "viewMore": "Ver más",
     "viewLess": "Ver menos",
     "total": "Total",
@@ -458,8 +463,6 @@
     "users": "Usuarios",
     "at": "a",
     "empty": "No se han encontrado elementos",
-    "yes": "Sí",
-    "no": "No",
     "showPerPage": "Mostrar por página"
   },
   "terms": {

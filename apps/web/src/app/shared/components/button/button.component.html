@@ -8,17 +8,6 @@
     <mat-icon aria-hidden="true">{{ icon }}</mat-icon>
   }
   <span>{{ text }}</span>
-  @if (number !== null) {
-    <input
-      tabindex="-1"
-      class="input-button"
-      type="number"
-      placeholder="0"
-      [(ngModel)]="inputNumber"
-      autocomplete="off"
-      (click)="$event.stopPropagation()"
-      />
-  }
   @if (iconRight) {
     <mat-icon aria-hidden="true">{{ iconRight }}</mat-icon>
   }

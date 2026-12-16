@@ -23,7 +23,6 @@ export class InputCitiesComponent implements AfterViewInit {
   @Input() preText: string = '';
   @Input() placeholder: string = '';
   @Input() isRequired: boolean = false;
-  @Input() isDisabled: boolean = false;
   @Input() value: any = '';
   @Input() name: string = '';
   @Input() error: string = '';

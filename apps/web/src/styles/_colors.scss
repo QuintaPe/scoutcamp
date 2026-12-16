@@ -1,10 +1,8 @@
 // Nombres en Sass de los tokens de color (_tokens.scss).
 $primary: var(--color-primary);
 $primary-hover: var(--color-primary-hover);
-$primary-icon: var(--color-primary);
 $primary-15: color-mix(in srgb, var(--color-primary) 8%, transparent);
 $primary-30: color-mix(in srgb, var(--color-primary) 20%, transparent);
-$primary-50: color-mix(in srgb, var(--color-primary) 30%, transparent);
 $onPrimary: var(--color-on-primary);
 $danger: var(--color-danger);
 $danger-hover: var(--color-danger-hover);

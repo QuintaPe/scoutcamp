@@ -163,7 +163,10 @@
     "wrongType": "Seulement JPG, PNG ou WebP"
   },
   "empty": {
-    "results": {"title": "Aucun résultat", "text": "Essayez une autre recherche ou un autre filtre."},
+    "results": {
+      "title": "Aucun résultat",
+      "text": "Essayez une autre recherche ou un autre filtre."
+    },
     "generic": {
       "title": "Rien ici pour le moment",
       "text": "Dès qu’il y aura quelque chose, il apparaîtra dans cette liste."
@@ -242,7 +245,13 @@
     "reviewText": "Racontez (facultatif)",
     "reviewHint": "Il sera visible sur la page du camping et vous ne pourrez pas le modifier.",
     "sendReview": "Envoyer l’avis",
-    "scores": {"1": "Très mauvais", "2": "Mauvais", "3": "Moyen", "4": "Bon", "5": "Excellent"},
+    "scores": {
+      "1": "Très mauvais",
+      "2": "Mauvais",
+      "3": "Moyen",
+      "4": "Bon",
+      "5": "Excellent"
+    },
     "writeTo": "Écrire au camping",
     "explore": "Voir les campings",
     "type": "Type",
@@ -307,7 +316,6 @@
     "cancelBooking": "Annuler la réservation",
     "entryDate": "Date d'entrée",
     "exitDate": "Date de sortie",
-    "totalNights": "Nombre de nuits",
     "bookingData": "Données de réservation",
     "leaderData": "Coordonnées du Responsable du Groupe Scout",
     "reviews": "Avis",
@@ -325,10 +333,8 @@
     "toilets": "Toilettes",
     "showers": "Douches",
     "private": "Privées",
-    "other": "Autre",
     "price": "Prix",
     "viewBooking": "Voir la réservation",
-    "rating": "Note",
     "status": "Statut",
     "pending": "En attente",
     "accepted": "Acceptée",
@@ -450,7 +456,6 @@
     "update": "Mettre à jour",
     "delete": "Supprimer",
     "accept": "Accepter",
-    "cancel": "Annuler",
     "viewMore": "Voir plus",
     "viewLess": "Voir moins",
     "total": "Total",
@@ -458,8 +463,6 @@
     "users": "Utilisateurs",
     "at": "à",
     "empty": "Aucun élément trouvé",
-    "yes": "Oui",
-    "no": "Non",
     "showPerPage": "Afficher par page"
   },
   "terms": {

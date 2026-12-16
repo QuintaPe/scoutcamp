@@ -163,7 +163,10 @@
     "wrongType": "Nur JPG, PNG oder WebP"
   },
   "empty": {
-    "results": {"title": "Keine Ergebnisse", "text": "Versuche eine andere Suche oder einen anderen Filter."},
+    "results": {
+      "title": "Keine Ergebnisse",
+      "text": "Versuche eine andere Suche oder einen anderen Filter."
+    },
     "generic": {
       "title": "Hier ist noch nichts",
       "text": "Sobald es etwas gibt, erscheint es in dieser Liste."
@@ -242,7 +245,13 @@
     "reviewText": "Erzähl davon (optional)",
     "reviewHint": "Sie erscheint auf der Seite des Campingplatzes und kann nicht geändert werden.",
     "sendReview": "Bewertung senden",
-    "scores": {"1": "Sehr schlecht", "2": "Schlecht", "3": "Mittelmäßig", "4": "Gut", "5": "Ausgezeichnet"},
+    "scores": {
+      "1": "Sehr schlecht",
+      "2": "Schlecht",
+      "3": "Mittelmäßig",
+      "4": "Gut",
+      "5": "Ausgezeichnet"
+    },
     "writeTo": "Campingplatz anschreiben",
     "explore": "Campingplätze ansehen",
     "type": "Typ",
@@ -307,7 +316,6 @@
     "cancelBooking": "Buchung stornieren",
     "entryDate": "Eintrittsdatum",
     "exitDate": "Austrittsdatum",
-    "totalNights": "Anzahl der Nächte",
     "bookingData": "Buchungsdaten",
     "leaderData": "Kontaktinformationen des Pfadfindergruppenleiters",
     "reviews": "Bewertungen",
@@ -325,10 +333,8 @@
     "toilets": "Toiletten",
     "showers": "Duschen",
     "private": "Privat",
-    "other": "Andere",
     "price": "Preis",
     "viewBooking": "Buchung anzeigen",
-    "rating": "Bewertung",
     "status": "Status",
     "pending": "Ausstehend",
     "accepted": "Akzeptiert",
@@ -450,7 +456,6 @@
     "update": "Aktualisieren",
     "delete": "Löschen",
     "accept": "Akzeptieren",
-    "cancel": "Abbrechen",
     "viewMore": "Mehr anzeigen",
     "viewLess": "Weniger anzeigen",
     "total": "Gesamt",
@@ -458,8 +463,6 @@
     "users": "Benutzer",
     "at": "bei",
     "empty": "Keine Elemente gefunden",
-    "yes": "Ja",
-    "no": "Nein",
     "showPerPage": "Pro seite anzeigen"
   },
   "terms": {

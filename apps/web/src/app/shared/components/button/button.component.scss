@@ -70,17 +70,3 @@
   position: absolute;
   inset: 0;
 }
-
-.input-button {
-  width: 44px;
-  padding: 2px 4px;
-  border: none;
-  border-radius: 4px;
-  background-color: $primary-15;
-  text-align: center;
-  appearance: textfield;
-  &::-webkit-outer-spin-button,
-  &::-webkit-inner-spin-button {
-    appearance: none;
-  }
-}

@@ -67,10 +67,6 @@ export class CampingService {
     });
   }
 
-  async deleteCampingBooking(id: string, booking: string) {
-    return fetch('DELETE', `campings/${id}/bookings/${booking}`)
-  }
-
   async changeBookingStatus(id: string, booking: string, status: string) {
     return fetch('PUT', `campings/${id}/bookings/${booking}/status/${status}`)
   }

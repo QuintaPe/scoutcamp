@@ -163,7 +163,10 @@
     "wrongType": "Only JPG, PNG or WebP"
   },
   "empty": {
-    "results": {"title": "No results", "text": "Try another search or filter."},
+    "results": {
+      "title": "No results",
+      "text": "Try another search or filter."
+    },
     "generic": {
       "title": "Nothing here yet",
       "text": "When there is something, it will appear in this list."
@@ -242,7 +245,13 @@
     "reviewText": "Tell us about it (optional)",
     "reviewHint": "It will be shown on the campsite page and you won’t be able to change it.",
     "sendReview": "Send review",
-    "scores": {"1": "Very poor", "2": "Poor", "3": "Average", "4": "Good", "5": "Excellent"},
+    "scores": {
+      "1": "Very poor",
+      "2": "Poor",
+      "3": "Average",
+      "4": "Good",
+      "5": "Excellent"
+    },
     "writeTo": "Message the campsite",
     "explore": "See campsites",
     "type": "Type",
@@ -307,7 +316,6 @@
     "cancelBooking": "Cancel Booking",
     "entryDate": "Entry Date",
     "exitDate": "Exit Date",
-    "totalNights": "Number of Nights",
     "bookingData": "Booking Data",
     "leaderData": "Contact Information for the Scout Group Leader",
     "reviews": "Reviews",
@@ -325,10 +333,8 @@
     "toilets": "Toilets",
     "showers": "Showers",
     "private": "Private",
-    "other": "Other",
     "price": "Price",
     "viewBooking": "View Booking",
-    "rating": "Rating",
     "status": "Status",
     "pending": "Pending",
     "accepted": "Accepted",
@@ -450,7 +456,6 @@
     "update": "Update",
     "delete": "Delete",
     "accept": "Accept",
-    "cancel": "Cancel",
     "viewMore": "View More",
     "viewLess": "View Less",
     "total": "Total",
@@ -458,8 +463,6 @@
     "users": "Users",
     "at": "at",
     "empty": "No elements found",
-    "yes": "Yes",
-    "no": "No",
     "showPerPage": "Show per page"
   },
   "terms": {

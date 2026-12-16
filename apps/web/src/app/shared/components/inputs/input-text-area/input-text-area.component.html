@@ -2,7 +2,6 @@
   class="input-container {{ class }}"
   [class.invalid]="!control?.valid && control?.touched"
   [class.filled]="control?.value || value"
-  [class.disabled]="isDisabled"
   [class.pretext]="preText"
   >
   @if (icon) {
@@ -28,7 +27,6 @@
       class="input"
       [style.min-height.px]="minHeight"
       [placeholder]="placeholder"
-      [disabled]="isDisabled"
       [(ngModel)]="value"
       (ngModelChange)="emitEvent()"
       autocomplete="off"

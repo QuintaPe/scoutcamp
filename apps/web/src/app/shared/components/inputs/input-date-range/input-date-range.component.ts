@@ -32,7 +32,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export class InputDateRangeComponent implements OnChanges {
   @Input() class: string = '';
   @Input() preText: string = '';
-  @Input() isDisabled: boolean = false;
   @Input() loading: boolean = false;
   @Input() value: any = null;
   readonly valueChange = output<any>();

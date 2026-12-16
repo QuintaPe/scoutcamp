@@ -20,12 +20,6 @@ label {
     outline: 3px solid $primary;
     outline-offset: 2px;
   }
-  &.disabled {
-    cursor: default;
-    .badge {
-      display: none;
-    }
-  }
   img {
     width: 100%;
     height: 100%;

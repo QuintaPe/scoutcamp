@@ -8,10 +8,6 @@ export class UserService {
     return fetch('GET', 'users', { opts });
   }
 
-  getUser(id: string) {
-    return fetch('GET', `users/${id}`);
-  }
-
   putUser(user: User) {
     return fetch('PUT', `users/${user._id}`, { ...user });
   }

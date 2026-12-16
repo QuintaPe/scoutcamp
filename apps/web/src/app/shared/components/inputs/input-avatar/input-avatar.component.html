@@ -1,14 +1,14 @@
 <div class="input-avatar" [style.width.px]="size" [style.height.px]="size">
-  <label [class.disabled]="isDisabled">
+  <label>
     @if (file && !failed) {
       <img [src]="FILES_BASE_URL + file._id" alt="" (error)="failed = true" />
     } @else {
       <mat-icon class="placeholder" aria-hidden="true">person</mat-icon>
     }
-    <input type="file" accept="image/*" [attr.aria-label]="preText" [disabled]="isDisabled" (change)="changeValue($event)" />
+    <input type="file" accept="image/*" [attr.aria-label]="preText" (change)="changeValue($event)" />
     <span class="badge" aria-hidden="true"><mat-icon>photo_camera</mat-icon></span>
   </label>
-  @if (file && !isDisabled) {
+  @if (file) {
     <button type="button" [attr.aria-label]="'common.delete' | translate" (click)="removeValue()">
       <mat-icon>close</mat-icon>
     </button>

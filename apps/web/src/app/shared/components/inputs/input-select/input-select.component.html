@@ -2,7 +2,6 @@
   #select
   class="input-container filled select-trigger {{ class }}"
   [class.invalid]="!control?.valid && control?.touched"
-  [class.disabled]="isDisabled"
   >
   @if (icon) {
     <div class="icon">
@@ -16,7 +15,7 @@
     aria-haspopup="listbox"
     [attr.aria-label]="preText || placeholder || null"
     [attr.aria-expanded]="showOptions"
-    [disabled]="isDisabled || loading"
+    [disabled]="loading"
     (click)="showDropdown()"
     (keydown.arrowdown)="$event.preventDefault(); showDropdown()"
     >

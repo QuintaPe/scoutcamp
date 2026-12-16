@@ -2,7 +2,6 @@
   class="input-container
   {{ !this.control?.valid && this.control?.touched ? 'invalid' : '' }}
   {{ this.control?.value || this.value ? 'filled' : '' }}
-  {{ this.isDisabled ? 'disabled' : '' }}
   {{ this.preText ? 'pretext' : ''}}
   {{ this.class }}"
   >
@@ -20,7 +19,6 @@
         [type]="showPassword ? 'text' : type"
         [placeholder]="this.placeholder"
         [formControl]="this.control"
-        [readonly]="this.isDisabled"
         [attr.autocomplete]="autocomplete"
         (wheel)="onInputWheel()"
         (keypress)="preventNonNumericalInput($event)"
@@ -34,7 +32,6 @@
         [attr.aria-label]="preText ? null : placeholder"
         [type]="showPassword ? 'text' : type"
         [placeholder]="this.placeholder"
-        [disabled]="this.isDisabled"
         [(ngModel)]="value"
         (ngModelChange)="this.emitEvent()"
         [attr.autocomplete]="autocomplete"

@@ -1,7 +1,6 @@
 <div
   class="
     {{ this.value ? 'filled' : '' }}
-    {{ this.isDisabled ? 'disabled' : '' }}
     {{ this.preText ? 'pretext' : '' }}
     {{ this.class }}
     input-container
@@ -20,7 +19,6 @@
       [id]="inputId"
         [attr.aria-label]="preText ? null : placeholder"
       [placeholder]="this.placeholder"
-      [disabled]="this.isDisabled"
       [(ngModel)]="value"
       (ngModelChange)="this.emitEvent()"
       (keydown.enter)="$event.preventDefault()"

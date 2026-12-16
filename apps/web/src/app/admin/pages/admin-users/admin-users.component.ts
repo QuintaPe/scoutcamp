@@ -86,7 +86,7 @@ export class AdminUsersComponent implements OnInit, OnChanges {
           {
             icon: 'edit',
             text: this.translate.instant('common.edit'),
-            onClick: (id: string, row: any) => this.openEditPopup(row),
+            onClick: (_id: string, row: any) => this.openEditPopup(row),
           },
           {
             icon: 'delete_outline',

@@ -118,68 +118,10 @@
         box-shadow: 0 0 0 3px color-mix(in srgb, $danger 20%, transparent);
       }
     }
-
-    &.disabled {
-      background-color: $surfaceDisabled;
-      border-color: $borderGrey;
-      box-shadow: none;
-      .input {
-        cursor: not-allowed;
-      }
-    }
   }
 
   .input-loader {
     position: absolute;
     inset: 0;
-  }
-}
-
-// Recuadro para elegir una imagen (avatar y galería).
-@mixin image-box {
-  .pre_text {
-    @include floating-label;
-  }
-
-  .file-upload {
-    @include field-box;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    padding: 10px;
-    cursor: pointer;
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-    .default-img {
-      color: $svgColor;
-    }
-    input[type='file'] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-    }
-  }
-
-  .close-icon {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    display: flex;
-    padding: 4px;
-    border: none;
-    border-radius: 50%;
-    background-color: $surface;
-    box-shadow: $boxShadowLight;
-    color: $textColor;
-    cursor: pointer;
-    mat-icon {
-      font-size: 18px;
-    }
   }
 }
