@@ -23,13 +23,14 @@ import { InputSelectComponent } from '../../../../../shared/components/inputs/in
 import { InputTextComponent as InputTextComponent_1 } from '../../../../../shared/components/inputs/input-text/input-text.component';
 import { TableComponent } from '../../../../../shared/components/table/table.component';
 import { lodgingForm, unitForm } from '../../lodging-form';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
     selector: 'app-create-camping-lodgings',
     templateUrl: './create-camping-lodgings.component.html',
     styleUrl: '../../create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ButtonComponent, MatIcon, InputSelectComponent, InputTextComponent_1, TableComponent, TranslatePipe]
+    imports: [EmptyStateComponent, ButtonComponent, MatIcon, InputSelectComponent, InputTextComponent_1, TableComponent, TranslatePipe]
 })
 export class CreateCampingLodgingsComponent {
   @Input() camping: string = '';

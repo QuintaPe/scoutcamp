@@ -1,0 +1,21 @@
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 320 168">
+    <path class="sky" d="M50 156a110 110 0 0 1 220 0z" />
+    <circle class="sun" cx="212" cy="92" r="19" />
+    <path class="hills" d="M54 131c34-38 62-30 92-6 34-30 76-34 120 6l4 25H50z" />
+    @for (pine of ['translate(84 156)', 'translate(112 156) scale(.72)', 'translate(246 156) scale(.88)']; track pine) {
+      <g [attr.transform]="pine">
+        <path class="trunk" d="M-3-14h6v14h-6z" />
+        <path class="pine" d="M0-88l15 28H-15zM0-68l21 32H-21zM0-46l27 34H-27z" />
+      </g>
+    }
+    <path class="tent" d="M172 92l48 64h-96z" />
+    <path class="tent-side" d="M172 92l48 64h-28z" />
+    <path class="door" d="M166 110l17 46h-34z" />
+    <path class="ground" d="M26 156h268" />
+  </svg>
+  <span class="badge"><mat-icon>{{ icons[kind()] }}</mat-icon></span>
+</div>
+<h2>{{ 'empty.' + kind() + '.title' | translate }}</h2>
+<p>{{ 'empty.' + kind() + '.text' | translate }}</p>
+<ng-content />

@@ -26,7 +26,7 @@
 
   @if (mode === 'row') {
     <div class="scroll">
-      <table class="table">
+      <table class="table" [hidden]="isEmpty">
         <thead>
           <tr>
             @for (column of columns; track column) {
@@ -135,11 +135,9 @@
 
 <ng-template #stateTemplate>
   @if (isEmpty) {
-    <div class="table-state">
-      <img src="assets/svg/empty_campsite.svg" alt="" />
-      <p>{{ emptyText || ('common.empty' | translate) }}</p>
+    <app-empty-state [kind]="empty">
       <ng-content select="[emptyAction]" />
-    </div>
+    </app-empty-state>
   }
   @if (failed) {
     <div class="table-state" role="alert">

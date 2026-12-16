@@ -7,14 +7,19 @@
     color="secondary"
   />
   <app-table
+    #table
     mode="component"
     [rowComponent]="messageRowType"
     [componentInputs]="componentInputs"
     [externalInputs]="externalInputs"
-    [emptyText]="'internalMail.empty' | translate"
+    empty="adminConversations"
     [fetch]="getConversations"
     [pageSize]="10"
     [showPagination]="false"
-  />
-  <app-alert [message]="'internalMail.campingConversationsInfo' | translate"/>
+  >
+    <app-button emptyAction [text]="'user.myCampings' | translate" (onClick)="goToCampings()" />
+  </app-table>
+  @if (table.rows().total) {
+    <app-alert [message]="'internalMail.campingConversationsInfo' | translate"/>
+  }
 </app-panel>

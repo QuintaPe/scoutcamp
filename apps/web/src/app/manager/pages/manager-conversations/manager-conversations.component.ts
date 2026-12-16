@@ -29,6 +29,10 @@ export class ManagerConversationsComponent {
   protected componentInputs = ['_id', 'participants', 'subject', 'lastMessage', 'lastMessageSeen'];
   protected externalInputs = { modelId: this.authService.user._id};
 
+  goToCampings() {
+    this.router.navigateByUrl(MANAGER_ROUTES.CAMPINGS.url);
+  }
+
   startChatWithAdmin = async () => {
     const conversation = await this.dialogService.withLoading(() => this.conversationService.createConversation('User'));
     if (conversation) {

@@ -9,8 +9,10 @@
     mode="component"
     [rowComponent]="campingRowType"
     [componentInputs]="componentInputs"
-    [emptyText]="'campsite.noOwnCampsites' | translate"
+    empty="campings"
     [fetch]="getCampings"
     [pageSize]="10"
-  />
+  >
+    <app-button emptyAction icon="add" [text]="'campsite.createCampsite' | translate" (onClick)="handleNewCamping()" />
+  </app-table>
 </app-panel>

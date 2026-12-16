@@ -11,8 +11,10 @@
     [rowComponent]="messageRowType"
     [componentInputs]="componentInputs"
     [externalInputs]="externalInputs"
-    [emptyText]="'internalMail.empty' | translate"
+    empty="conversations"
     [fetch]="getConversations"
     [pageSize]="10"
-  />
+  >
+    <app-button emptyAction [text]="'user.myBookings' | translate" (onClick)="goToBookings()" />
+  </app-table>
 </app-panel>

@@ -17,7 +17,7 @@
         <span><mat-icon aria-hidden="true">hotel</mat-icon>{{ 'campsite.units' | translate }}: {{ lodging.units.length }}</span>
       </button>
     } @empty {
-      <p class="no-lodgings">{{ 'campsite.addFirstLodging' | translate }}</p>
+      <app-empty-state class="no-lodgings" kind="lodgings" />
     }
   </div>
 

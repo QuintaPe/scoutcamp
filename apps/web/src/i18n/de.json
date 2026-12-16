@@ -1,4 +1,46 @@
 {
+  "empty": {
+    "generic": {
+      "title": "Hier ist noch nichts",
+      "text": "Sobald es etwas gibt, erscheint es in dieser Liste."
+    },
+    "bookings": {
+      "title": "Du hast noch keine Buchungen",
+      "text": "Suche einen Campingplatz, wähle die Daten und frage deinen Platz an."
+    },
+    "campingBookings": {
+      "title": "Noch keine Buchungen",
+      "text": "Wenn jemand kommen möchte, kannst du die Buchung hier annehmen oder ablehnen."
+    },
+    "favorites": {
+      "title": "Speichere, was dir gefällt",
+      "text": "Tippe auf das Herz eines Campingplatzes, um ihn schnell wiederzufinden."
+    },
+    "conversations": {
+      "title": "Du hast keine Unterhaltungen",
+      "text": "Du kannst einem Campingplatz über deine Buchung schreiben."
+    },
+    "adminConversations": {
+      "title": "Noch kein Kontakt zur Verwaltung",
+      "text": "Nachrichten der Gruppen findest du beim jeweiligen Campingplatz."
+    },
+    "campingConversations": {
+      "title": "Noch keine Nachrichten",
+      "text": "Fragen der Gruppen erscheinen hier."
+    },
+    "campings": {
+      "title": "Füge deinen ersten Campingplatz hinzu",
+      "text": "Veröffentliche ihn mit Fotos und Unterkünften, um Buchungen zu erhalten."
+    },
+    "lodgings": {
+      "title": "Es fehlen die Unterkünfte",
+      "text": "Füge die erste hinzu, damit gebucht werden kann."
+    },
+    "search": {
+      "title": "Kein passender Campingplatz",
+      "text": "Versuche andere Daten, weniger Personen oder eine andere Gegend."
+    }
+  },
   "user": {
     "upcomingBookings": "Anstehend",
     "pastBookings": "Vergangen und storniert",
@@ -7,7 +49,6 @@
     "preferences": "Einstellungen",
     "preferencesHint": "Die Sprache der Website und der E-Mails, die wir dir senden.",
     "saveChanges": "Änderungen speichern",
-    "noBookings": "Du hast noch keine Buchungen.",
     "deleteQuestion": "Möchten Sie diesen Benutzer wirklich löschen?",
     "firstname": "Vorname",
     "lastname": "Nachname",
@@ -33,14 +74,11 @@
     "sendReview": "Bewertung senden",
     "scores": {"1": "Sehr schlecht", "2": "Schlecht", "3": "Mittelmäßig", "4": "Gut", "5": "Ausgezeichnet"},
     "writeTo": "Campingplatz anschreiben",
-    "noFavorites": "Noch keine Favoriten. Tippe auf das Herz eines Campingplatzes, um ihn hier zu speichern.",
     "explore": "Campingplätze ansehen",
-    "noOwnCampsites": "Du hast noch keinen Campingplatz hinzugefügt.",
     "type": "Typ",
     "streetNumber": "Nummer",
     "community": "Region",
     "coords": "Punkt auf der Karte",
-    "addFirstLodging": "Es gibt noch keine Unterkünfte. Füge die erste hinzu, damit gebucht werden kann.",
     "changeSelection": "Daten oder Unterkünfte ändern",
     "bookingInfo": "Der Lagerplatz muss die Buchung annehmen. Es wird jetzt nichts berechnet.",
     "people": "Personen",
@@ -176,7 +214,6 @@
   },
   "internalMail": {
     "write": "Nachricht schreiben…",
-    "empty": "Noch keine Unterhaltungen.",
     "messages": "Nachrichten",
     "unread": "Ungelesen",
     "firstMessage": "Schreibe die erste Nachricht.",

@@ -16,13 +16,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { BookingCardComponent } from './booking-card/booking-card.component';
 import { BookingReviewComponent } from './booking-review/booking-review.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
     selector: 'app-user-bookings',
     templateUrl: './user-bookings.component.html',
     styleUrl: './user-bookings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [BookingDetailComponent, BookingCardComponent, MatIconModule, PanelComponent, SkeletonComponent, BookingReviewComponent, ButtonComponent, TranslatePipe]
+    imports: [EmptyStateComponent, BookingDetailComponent, BookingCardComponent, MatIconModule, PanelComponent, SkeletonComponent, BookingReviewComponent, ButtonComponent, TranslatePipe]
 })
 
 export class UserBookingsComponent implements OnInit {

@@ -1,4 +1,46 @@
 {
+  "empty": {
+    "generic": {
+      "title": "Rien ici pour le moment",
+      "text": "Dès qu’il y aura quelque chose, il apparaîtra dans cette liste."
+    },
+    "bookings": {
+      "title": "Pas encore de réservation",
+      "text": "Trouvez un camping, choisissez vos dates et demandez votre place."
+    },
+    "campingBookings": {
+      "title": "Pas encore de réservation",
+      "text": "Quand un groupe voudra venir, vous pourrez accepter ou refuser sa réservation ici."
+    },
+    "favorites": {
+      "title": "Gardez ceux qui vous plaisent",
+      "text": "Touchez le cœur d’un camping pour le retrouver facilement."
+    },
+    "conversations": {
+      "title": "Aucune conversation",
+      "text": "Vous pouvez écrire à un camping depuis votre réservation."
+    },
+    "adminConversations": {
+      "title": "Aucun échange avec l’administration",
+      "text": "Les messages des groupes se trouvent dans chaque camping."
+    },
+    "campingConversations": {
+      "title": "Pas encore de message",
+      "text": "Les questions des groupes apparaîtront ici."
+    },
+    "campings": {
+      "title": "Ajoutez votre premier camping",
+      "text": "Publiez-le avec ses photos et ses hébergements pour recevoir des réservations."
+    },
+    "lodgings": {
+      "title": "Il manque les hébergements",
+      "text": "Ajoutez le premier pour permettre les réservations."
+    },
+    "search": {
+      "title": "Aucun camping ne correspond",
+      "text": "Essayez d’autres dates, moins de personnes ou une autre zone."
+    }
+  },
   "user": {
     "upcomingBookings": "À venir",
     "pastBookings": "Passées et annulées",
@@ -7,7 +49,6 @@
     "preferences": "Préférences",
     "preferencesHint": "La langue du site et des e-mails que nous vous envoyons.",
     "saveChanges": "Enregistrer",
-    "noBookings": "Vous n'avez pas encore de réservation.",
     "deleteQuestion": "Voulez-vous vraiment supprimer cet utilisateur ?",
     "firstname": "Prénom",
     "lastname": "Nom de famille",
@@ -33,14 +74,11 @@
     "sendReview": "Envoyer l’avis",
     "scores": {"1": "Très mauvais", "2": "Mauvais", "3": "Moyen", "4": "Bon", "5": "Excellent"},
     "writeTo": "Écrire au camping",
-    "noFavorites": "Pas encore de favoris. Touchez le cœur d'un camping pour l'enregistrer ici.",
     "explore": "Voir les campings",
-    "noOwnCampsites": "Vous n'avez pas encore ajouté de camping.",
     "type": "Type",
     "streetNumber": "Numéro",
     "community": "Région",
     "coords": "point sur la carte",
-    "addFirstLodging": "Il n'y a pas encore d'hébergements. Ajoutez le premier pour permettre les réservations.",
     "changeSelection": "Modifier les dates ou les hébergements",
     "bookingInfo": "Le camp doit accepter la réservation. Rien n'est débité maintenant.",
     "people": "Personnes",
@@ -176,7 +214,6 @@
   },
   "internalMail": {
     "write": "Écrivez un message…",
-    "empty": "Pas encore de conversations.",
     "messages": "Messages",
     "unread": "Non lu",
     "firstMessage": "Écrivez le premier message.",

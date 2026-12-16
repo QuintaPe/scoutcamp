@@ -1,4 +1,46 @@
 {
+  "empty": {
+    "generic": {
+      "title": "Nothing here yet",
+      "text": "When there is something, it will appear in this list."
+    },
+    "bookings": {
+      "title": "You have no bookings yet",
+      "text": "Find a campsite, choose your dates and request your place."
+    },
+    "campingBookings": {
+      "title": "No bookings yet",
+      "text": "When someone wants to come, you can accept or decline their booking here."
+    },
+    "favorites": {
+      "title": "Save the ones you like",
+      "text": "Tap the heart on a campsite to keep it close at hand."
+    },
+    "conversations": {
+      "title": "You have no conversations",
+      "text": "You can message a campsite from your booking."
+    },
+    "adminConversations": {
+      "title": "You haven’t talked to the administrators",
+      "text": "Messages from groups are inside each campsite."
+    },
+    "campingConversations": {
+      "title": "No messages yet",
+      "text": "Questions from groups will appear here."
+    },
+    "campings": {
+      "title": "Add your first campsite",
+      "text": "Publish it with photos and lodgings to start receiving bookings."
+    },
+    "lodgings": {
+      "title": "Lodgings are missing",
+      "text": "Add the first one so people can book."
+    },
+    "search": {
+      "title": "No campsites match",
+      "text": "Try other dates, fewer people or another area."
+    }
+  },
   "user": {
     "upcomingBookings": "Upcoming",
     "pastBookings": "Past and cancelled",
@@ -7,7 +49,6 @@
     "preferences": "Preferences",
     "preferencesHint": "The language of the site and of the emails we send you.",
     "saveChanges": "Save changes",
-    "noBookings": "You haven't made any bookings yet.",
     "deleteQuestion": "Are you sure you want to delete this user?",
     "firstname": "First Name",
     "lastname": "Last Name",
@@ -33,14 +74,11 @@
     "sendReview": "Send review",
     "scores": {"1": "Very poor", "2": "Poor", "3": "Average", "4": "Good", "5": "Excellent"},
     "writeTo": "Message the campsite",
-    "noFavorites": "No favourites yet. Tap the heart on a campsite to save it here.",
     "explore": "See campsites",
-    "noOwnCampsites": "You haven't added any campsites yet.",
     "type": "Type",
     "streetNumber": "Number",
     "community": "Region",
     "coords": "point on the map",
-    "addFirstLodging": "There are no lodgings yet. Add the first one so people can book.",
     "changeSelection": "Change dates or lodgings",
     "bookingInfo": "The campsite has to accept the booking. Nothing is charged now.",
     "people": "People",
@@ -176,7 +214,6 @@
   },
   "internalMail": {
     "write": "Write a message…",
-    "empty": "No conversations yet.",
     "messages": "Messages",
     "unread": "Unread",
     "firstMessage": "Write the first message.",

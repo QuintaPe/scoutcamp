@@ -29,11 +29,9 @@
         </div>
       </section>
     } @empty {
-      <div class="state">
-        <img src="assets/svg/empty_campsite.svg" alt="" />
-        <p>{{ 'user.noBookings' | translate }}</p>
+      <app-empty-state kind="bookings">
         <app-button [text]="'campsite.explore' | translate" (onClick)="explore()" />
-      </div>
+      </app-empty-state>
     }
   }
 </app-panel>

@@ -6,7 +6,7 @@
     [componentInputs]="componentInputs"
     [fetch]="getFavoriteCampings"
     [pageSize]="10"
-    [emptyText]="'campsite.noFavorites' | translate"
+    empty="favorites"
   >
     <app-button emptyAction [text]="'campsite.explore' | translate" (onClick)="explore()" />
   </app-table>

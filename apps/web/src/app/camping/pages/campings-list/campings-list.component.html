@@ -27,5 +27,10 @@
     [forceFetch]="forceFetch"
     [resetPageOnFetch]="true"
     [pageSize]="10"
-  />
+    empty="search"
+  >
+    @if (isFiltered) {
+      <app-button emptyAction [text]="'campsite.allCampsites' | translate" (onClick)="clearSearch()" />
+    }
+  </app-table>
 </app-panel>

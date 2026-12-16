@@ -20,6 +20,7 @@ import { DynamicIoModule } from 'ng-dynamic-component';
 import { MediaCellComponent } from './media-cell/media-cell.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AppPaginatorIntl } from './paginator-intl';
+import { EmptyKind, EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
     selector: 'app-table',
@@ -27,6 +28,7 @@ import { AppPaginatorIntl } from './paginator-intl';
     styleUrl: './table.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
+    EmptyStateComponent,
     RowMenuComponent,
     SkeletonComponent,
     MediaCellComponent,
@@ -55,7 +57,7 @@ export class TableComponent implements OnInit, OnChanges {
   @Input() grid = false;
   @Input() showPagination: boolean = true;
   /** Qué decir cuando no hay filas; la acción se proyecta con emptyAction. */
-  @Input() emptyText = '';
+  @Input() empty: EmptyKind = 'generic';
   readonly onClickRow = output<any>();
   /** Muestra las filas como clicables (cuando el padre escucha onClickRow). */
   @Input() clickableRows = false;
