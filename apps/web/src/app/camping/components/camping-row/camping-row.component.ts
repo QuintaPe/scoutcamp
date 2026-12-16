@@ -1,7 +1,7 @@
 import { Input, Component, inject, ChangeDetectionStrategy, Output, EventEmitter } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CampingService } from '@app/camping/services/camping.service';
 import { MANAGER_ROUTES } from '@app/core/routes';
 import { DialogService } from '@shared/components/dialog/dialog.service';
@@ -30,7 +30,6 @@ export class CampingRowComponent {
   protected imageFailed = false;
   private campingService = inject(CampingService);
   private dialogService = inject(DialogService);
-  private translate = inject(TranslateService);
   private router = inject(Router);
 
   get image(): string {
@@ -42,8 +41,7 @@ export class CampingRowComponent {
   }
 
   async remove() {
-    const question = this.translate.instant('campsite.deleteQuestion');
-    if (!(await this.dialogService.open('confirmDanger', question))) {
+    if (!(await this.dialogService.open('deleteCamping', { name: this.name }))) {
       return;
     }
     if (await this.dialogService.withLoading(() => this.campingService.deleteCamping(this._id))) {

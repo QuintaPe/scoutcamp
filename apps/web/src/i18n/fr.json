@@ -1,4 +1,63 @@
 {
+  "dialogs": {
+    "acceptBooking": {
+      "title": "Accepter la réservation",
+      "text": "{{name}}, du {{entry}} au {{exit}}. Nous préviendrons le groupe par e-mail.",
+      "back": "Retour",
+      "action": "Accepter"
+    },
+    "rejectBooking": {
+      "title": "Refuser la réservation",
+      "text": "{{name}}, du {{entry}} au {{exit}}. Nous préviendrons le groupe par e-mail et vous ne pourrez plus l’accepter.",
+      "back": "Retour",
+      "action": "Refuser"
+    },
+    "cancelBooking": {
+      "title": "Annuler votre réservation",
+      "text": "{{name}}, du {{entry}} au {{exit}}. Nous préviendrons le camping. Cette action est irréversible.",
+      "back": "La garder",
+      "action": "Annuler la réservation"
+    },
+    "cancelGroupBooking": {
+      "title": "Annuler la réservation",
+      "text": "{{name}}, du {{entry}} au {{exit}}. Nous préviendrons le groupe par e-mail. Cette action est irréversible.",
+      "back": "La garder",
+      "action": "Annuler la réservation"
+    },
+    "deleteCamping": {
+      "title": "Supprimer le camping",
+      "text": "« {{name}} » et tous ses hébergements seront supprimés. Cette action est irréversible.",
+      "back": "Retour",
+      "action": "Supprimer"
+    },
+    "deleteUser": {
+      "title": "Supprimer l’utilisateur",
+      "text": "Le compte de {{name}} sera supprimé. Cette action est irréversible.",
+      "back": "Retour",
+      "action": "Supprimer"
+    },
+    "leave": {
+      "title": "Modifications non enregistrées",
+      "text": "Si vous quittez maintenant, elles seront perdues.",
+      "back": "Continuer",
+      "action": "Quitter sans enregistrer"
+    },
+    "booked": {
+      "title": "Réservation envoyée",
+      "text": "Le camping doit l’accepter. Nous vous préviendrons par e-mail dès sa réponse.",
+      "action": "Voir mes réservations"
+    },
+    "recoverySent": {
+      "title": "Consultez vos e-mails",
+      "text": "Nous vous avons envoyé les instructions pour changer le mot de passe.",
+      "action": "Compris"
+    },
+    "passwordChanged": {
+      "title": "Mot de passe changé",
+      "text": "Vous pouvez vous connecter avec le nouveau.",
+      "action": "Se connecter"
+    }
+  },
   "details": {
     "info": {
       "title": "Nom et description",
@@ -115,7 +174,6 @@
     "preferences": "Préférences",
     "preferencesHint": "La langue du site et des e-mails que nous vous envoyons.",
     "saveChanges": "Enregistrer",
-    "deleteQuestion": "Voulez-vous vraiment supprimer cet utilisateur ?",
     "firstname": "Prénom",
     "lastname": "Nom de famille",
     "birthDate": "Date de naissance",
@@ -180,7 +238,6 @@
     "createCampsite": "Créer un camping",
     "updateCampsite": "Mettre à jour le camping",
     "showingCampsitesNear": "Affichage des campings à proximité de",
-    "deleteQuestion": "Êtes-vous sûr de vouloir supprimer ce camping ?",
     "lodgings": "Hébergements",
     "addLodging": "Ajouter un hébergement",
     "editLodging": "Modifier l'hébergement",
@@ -208,9 +265,6 @@
     "search": "Rechercher",
     "unit": "Unité",
     "units": "Unités",
-    "confirmAcceptBooking": "Êtes-vous sûr de vouloir accepter cette réservation ?",
-    "confirmRejectBooking": "Êtes-vous sûr de vouloir refuser cette réservation ?",
-    "confirmCancelBooking": "Êtes-vous sûr de vouloir annuler cette réservation ?",
     "acceptBooking": "Accepter la réservation",
     "rejectBooking": "Refuser la réservation",
     "cancelBooking": "Annuler la réservation",
@@ -235,7 +289,6 @@
     "showers": "Douches",
     "private": "Privées",
     "other": "Autre",
-    "bookedSuccessfully": "La réservation a été effectuée avec succès",
     "price": "Prix",
     "viewBooking": "Voir la réservation",
     "rating": "Note",
@@ -274,9 +327,7 @@
     "addYouCampsiteQuestion": "Vous souhaitez ajouter votre camping ?",
     "forgotYourPassword": "Vous avez oublié votre mot de passe ?",
     "recoveryPassword": "Récupérer le mot de passe",
-    "recoveryPasswordMessage": "Vous recevrez des instructions pour récupérer le mot de passe dans votre e-mail",
-    "recoveryPasswordSended": "Les instructions pour récupérer le mot de passe ont été envoyées à votre e-mail",
-    "recoveryPasswordSuccessfully": "Votre mot de passe a été changé avec succès"
+    "recoveryPasswordMessage": "Vous recevrez des instructions pour récupérer le mot de passe dans votre e-mail"
   },
   "input": {
     "enterYourAvatar": "Entrez votre avatar"
@@ -361,7 +412,6 @@
     "update": "Mettre à jour",
     "delete": "Supprimer",
     "accept": "Accepter",
-    "confirm": "Confirmer",
     "cancel": "Annuler",
     "viewMore": "Voir plus",
     "viewLess": "Voir moins",
@@ -370,7 +420,6 @@
     "users": "Utilisateurs",
     "at": "à",
     "empty": "Aucun élément trouvé",
-    "unsavedChanges": "Vous avez des modifications non enregistrées. Êtes-vous sûr de vouloir quitter ?",
     "yes": "Oui",
     "no": "Non",
     "showPerPage": "Afficher par page"

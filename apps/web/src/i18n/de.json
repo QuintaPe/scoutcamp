@@ -1,4 +1,63 @@
 {
+  "dialogs": {
+    "acceptBooking": {
+      "title": "Buchung annehmen",
+      "text": "{{name}}, vom {{entry}} bis {{exit}}. Wir informieren die Gruppe per E-Mail.",
+      "back": "Zurück",
+      "action": "Annehmen"
+    },
+    "rejectBooking": {
+      "title": "Buchung ablehnen",
+      "text": "{{name}}, vom {{entry}} bis {{exit}}. Wir informieren die Gruppe per E-Mail. Danach kannst du sie nicht mehr annehmen.",
+      "back": "Zurück",
+      "action": "Ablehnen"
+    },
+    "cancelBooking": {
+      "title": "Deine Buchung stornieren",
+      "text": "{{name}}, vom {{entry}} bis {{exit}}. Wir informieren den Campingplatz. Das lässt sich nicht rückgängig machen.",
+      "back": "Behalten",
+      "action": "Stornieren"
+    },
+    "cancelGroupBooking": {
+      "title": "Buchung stornieren",
+      "text": "{{name}}, vom {{entry}} bis {{exit}}. Wir informieren die Gruppe per E-Mail. Das lässt sich nicht rückgängig machen.",
+      "back": "Behalten",
+      "action": "Stornieren"
+    },
+    "deleteCamping": {
+      "title": "Campingplatz löschen",
+      "text": "„{{name}}“ wird mit allen Unterkünften gelöscht. Das lässt sich nicht rückgängig machen.",
+      "back": "Zurück",
+      "action": "Löschen"
+    },
+    "deleteUser": {
+      "title": "Benutzer löschen",
+      "text": "Das Konto von {{name}} wird gelöscht. Das lässt sich nicht rückgängig machen.",
+      "back": "Zurück",
+      "action": "Löschen"
+    },
+    "leave": {
+      "title": "Nicht gespeicherte Änderungen",
+      "text": "Wenn du jetzt gehst, gehen sie verloren.",
+      "back": "Weiter bearbeiten",
+      "action": "Ohne Speichern gehen"
+    },
+    "booked": {
+      "title": "Buchung gesendet",
+      "text": "Der Campingplatz muss sie noch annehmen. Wir schreiben dir, sobald er antwortet.",
+      "action": "Meine Buchungen"
+    },
+    "recoverySent": {
+      "title": "Sieh in dein Postfach",
+      "text": "Wir haben dir eine Anleitung zum Ändern des Passworts geschickt.",
+      "action": "Verstanden"
+    },
+    "passwordChanged": {
+      "title": "Passwort geändert",
+      "text": "Du kannst dich jetzt mit dem neuen anmelden.",
+      "action": "Anmelden"
+    }
+  },
   "details": {
     "info": {
       "title": "Name und Beschreibung",
@@ -115,7 +174,6 @@
     "preferences": "Einstellungen",
     "preferencesHint": "Die Sprache der Website und der E-Mails, die wir dir senden.",
     "saveChanges": "Änderungen speichern",
-    "deleteQuestion": "Möchten Sie diesen Benutzer wirklich löschen?",
     "firstname": "Vorname",
     "lastname": "Nachname",
     "birthDate": "Geburtsdatum",
@@ -180,7 +238,6 @@
     "createCampsite": "Campingplatz erstellen",
     "updateCampsite": "Campingplatz aktualisieren",
     "showingCampsitesNear": "Zeige Campingplätze in der Nähe von",
-    "deleteQuestion": "Sind Sie sicher, dass Sie diesen Campingplatz löschen möchten?",
     "lodgings": "Unterkünfte",
     "addLodging": "Unterkunft hinzufügen",
     "editLodging": "Unterkunft bearbeiten",
@@ -208,9 +265,6 @@
     "search": "Suche",
     "unit": "Einheit",
     "units": "Einheiten",
-    "confirmAcceptBooking": "Sind Sie sicher, dass Sie diese Buchung akzeptieren möchten?",
-    "confirmRejectBooking": "Sind Sie sicher, dass Sie diese Buchung ablehnen möchten?",
-    "confirmCancelBooking": "Sind Sie sicher, dass Sie diese Buchung stornieren möchten?",
     "acceptBooking": "Buchung akzeptieren",
     "rejectBooking": "Buchung ablehnen",
     "cancelBooking": "Buchung stornieren",
@@ -235,7 +289,6 @@
     "showers": "Duschen",
     "private": "Privat",
     "other": "Andere",
-    "bookedSuccessfully": "Die Buchung wurde erfolgreich durchgeführt",
     "price": "Preis",
     "viewBooking": "Buchung anzeigen",
     "rating": "Bewertung",
@@ -274,9 +327,7 @@
     "addYouCampsiteQuestion": "Möchten Sie Ihren Campingplatz hinzufügen?",
     "forgotYourPassword": "Passwort vergessen?",
     "recoveryPassword": "Passwort wiederherstellen",
-    "recoveryPasswordMessage": "Sie erhalten Anweisungen zur Wiederherstellung des Passworts in Ihrer E-Mail",
-    "recoveryPasswordSended": "Die Anweisungen zur Passwortwiederherstellung wurden an Ihre E-Mail gesendet",
-    "recoveryPasswordSuccessfully": "Ihr Passwort wurde erfolgreich geändert"
+    "recoveryPasswordMessage": "Sie erhalten Anweisungen zur Wiederherstellung des Passworts in Ihrer E-Mail"
   },
   "input": {
     "enterYourAvatar": "Ihr Avatar hochladen"
@@ -361,7 +412,6 @@
     "update": "Aktualisieren",
     "delete": "Löschen",
     "accept": "Akzeptieren",
-    "confirm": "Bestätigen",
     "cancel": "Abbrechen",
     "viewMore": "Mehr anzeigen",
     "viewLess": "Weniger anzeigen",
@@ -370,7 +420,6 @@
     "users": "Benutzer",
     "at": "bei",
     "empty": "Keine Elemente gefunden",
-    "unsavedChanges": "Sie haben nicht gespeicherte Änderungen. Möchten Sie wirklich verlassen?",
     "yes": "Ja",
     "no": "Nein",
     "showPerPage": "Pro seite anzeigen"

@@ -10,6 +10,7 @@ import { PopupService } from '@app/shared/components/popup/popup.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { getFullName } from '@utils/functions';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
 import { TableComponent } from '../../../shared/components/table/table.component';
 import { ProfileComponent } from '../../../shared/components/Profile/profile.component';
@@ -63,7 +64,7 @@ export class AdminUsersComponent implements OnInit {
           {
             icon: 'delete_outline',
             text: this.translate.instant('common.delete'),
-            onClick: (id: string) => this.handleDeleteUser(id),
+            onClick: (id: string, row: User) => this.handleDeleteUser(id, row),
           },
           {
             icon: 'chat_bubble_outline',
@@ -81,10 +82,8 @@ export class AdminUsersComponent implements OnInit {
     this.translate.onLangChange.subscribe(() => this.setColumns());
   }
 
-  handleDeleteUser = async (id: string) => {
-    const confirmed = await this.dialogService.open(
-      'confirmDanger', this.translate.instant('user.deleteQuestion')
-    );
+  handleDeleteUser = async (id: string, user: User) => {
+    const confirmed = await this.dialogService.open('deleteUser', { name: getFullName(user.attributes).trim() || user.email });
     if (confirmed && await this.dialogService.withLoading(() => this.userService.deleteUser(id))) {
       this.tableFlagRefresh += 1;
     }

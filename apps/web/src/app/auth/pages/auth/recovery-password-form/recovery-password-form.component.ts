@@ -1,7 +1,7 @@
 import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@auth/services/auth.service';
 import { AUTH_ROUTES } from '@app/core/routes';
 import { ErrorService } from '@app/core/services/errors.service';
@@ -25,7 +25,6 @@ export class RecoveryPasswordFormComponent {
     confirmPassword: new FormControl('', [Validators.required]),
   });
 
-  private translate = inject(TranslateService);
   private authService = inject(AuthService);
   private errorService = inject(ErrorService);
   private dialogService = inject(DialogService);
@@ -39,7 +38,7 @@ export class RecoveryPasswordFormComponent {
     this.loading = true;
     try {
       await this.authService.recoveryPassword(this.token, password, confirmPassword);
-      await this.dialogService.open('success', this.translate.instant('auth.recoveryPasswordSuccessfully'));
+      await this.dialogService.open('passwordChanged');
       this.router.navigateByUrl(AUTH_ROUTES.LOGIN.url);
     } catch (error: any) {
       if (error?.name === 'password_mismatch') {

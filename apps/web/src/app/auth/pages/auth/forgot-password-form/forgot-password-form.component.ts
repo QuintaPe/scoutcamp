@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@auth/services/auth.service';
 import { ErrorService } from '@app/core/services/errors.service';
 import { ButtonComponent } from '@shared/components/button/button.component';
@@ -21,7 +21,6 @@ export class ForgotPasswordFormComponent {
     email: new FormControl('', [Validators.required, Validators.pattern(EMAIL_PATTERN)]),
   });
 
-  private translate = inject(TranslateService);
   private authService = inject(AuthService);
   private errorService = inject(ErrorService);
   private dialogService = inject(DialogService);
@@ -33,7 +32,7 @@ export class ForgotPasswordFormComponent {
     this.loading = true;
     try {
       await this.authService.forgotPassword(this.form.value.email);
-      await this.dialogService.open('success', this.translate.instant('auth.recoveryPasswordSended'));
+      await this.dialogService.open('recoverySent');
     } catch (error: any) {
       if (error?.name === 'email_not_found') {
         this.form.controls.email.setErrors({ serverError: true });

@@ -9,7 +9,7 @@ import { PopupService } from '@app/shared/components/popup/popup.service';
 import { UserService } from '@app/user/services/user.service';
 import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { daysBetweenDates } from '@utils/functions';
+import { daysBetweenDates, formatDay } from '@utils/functions';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { MatIconModule } from '@angular/material/icon';
@@ -77,7 +77,11 @@ export class UserBookingsComponent implements OnInit {
   }
 
   cancelBooking = async (row: any) => {
-    const confirmed = await this.dialogService.open('confirmDanger', this.translate.instant('campsite.confirmCancelBooking'));
+    const confirmed = await this.dialogService.open('cancelBooking', {
+      name: row.camping.name,
+      entry: formatDay(row.entryDate, this.translate.getCurrentLang()),
+      exit: formatDay(row.exitDate, this.translate.getCurrentLang()),
+    });
     if (confirmed
       && await this.dialogService.withLoading(() => this.campingService.changeBookingStatus(row.camping._id, row._id, 'cancelled'))) {
       this.load();

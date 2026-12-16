@@ -1,4 +1,63 @@
 {
+  "dialogs": {
+    "acceptBooking": {
+      "title": "Aceptar la reserva",
+      "text": "{{name}}, del {{entry}} al {{exit}}. Avisaremos al grupo por email.",
+      "back": "Volver",
+      "action": "Aceptar reserva"
+    },
+    "rejectBooking": {
+      "title": "Rechazar la reserva",
+      "text": "{{name}}, del {{entry}} al {{exit}}. Avisaremos al grupo por email y no podrás aceptarla después.",
+      "back": "Volver",
+      "action": "Rechazar reserva"
+    },
+    "cancelBooking": {
+      "title": "Cancelar tu reserva",
+      "text": "{{name}}, del {{entry}} al {{exit}}. Avisaremos al campamento. No se puede deshacer.",
+      "back": "Mantenerla",
+      "action": "Cancelar reserva"
+    },
+    "cancelGroupBooking": {
+      "title": "Cancelar la reserva",
+      "text": "{{name}}, del {{entry}} al {{exit}}. Avisaremos al grupo por email. No se puede deshacer.",
+      "back": "Mantenerla",
+      "action": "Cancelar reserva"
+    },
+    "deleteCamping": {
+      "title": "Eliminar el campamento",
+      "text": "Se borrará «{{name}}» con todos sus alojamientos. No se puede deshacer.",
+      "back": "Volver",
+      "action": "Eliminar"
+    },
+    "deleteUser": {
+      "title": "Eliminar el usuario",
+      "text": "Se borrará la cuenta de {{name}}. No se puede deshacer.",
+      "back": "Volver",
+      "action": "Eliminar"
+    },
+    "leave": {
+      "title": "Tienes cambios sin guardar",
+      "text": "Si sales ahora, se perderán.",
+      "back": "Seguir editando",
+      "action": "Salir sin guardar"
+    },
+    "booked": {
+      "title": "Reserva enviada",
+      "text": "El campamento tiene que aceptarla. Te avisaremos por email cuando responda.",
+      "action": "Ver mis reservas"
+    },
+    "recoverySent": {
+      "title": "Revisa tu correo",
+      "text": "Te hemos enviado las instrucciones para cambiar la contraseña.",
+      "action": "Entendido"
+    },
+    "passwordChanged": {
+      "title": "Contraseña cambiada",
+      "text": "Ya puedes iniciar sesión con la nueva.",
+      "action": "Iniciar sesión"
+    }
+  },
   "details": {
     "info": {
       "title": "Nombre y descripción",
@@ -115,7 +174,6 @@
     "preferences": "Preferencias",
     "preferencesHint": "El idioma de la web y de los correos que te enviamos.",
     "saveChanges": "Guardar cambios",
-    "deleteQuestion": "¿Está seguro de que desea eliminar este usuario?",
     "firstname": "Nombre",
     "lastname": "Apellidos",
     "birthDate": "Fecha de nacimiento",
@@ -180,7 +238,6 @@
     "createCampsite": "Crear campamento",
     "updateCampsite": "Actualizar campamento",
     "showingCampsitesNear": "Mostrando campamentos cercanos a",
-    "deleteQuestion": "¿Está seguro de que desea eliminar este campamento?",
     "lodgings": "Alojamientos",
     "addLodging":  "Añadir alojamiento",
     "editLodging":  "Editar alojamiento",
@@ -208,9 +265,6 @@
     "search": "Buscar",
     "unit": "Unidad",
     "units": "Unidades",
-    "confirmAcceptBooking": "¿Está seguro de que desea aceptar esta reserva?",
-    "confirmRejectBooking": "¿Está seguro de que desea rechazar esta reserva?",
-    "confirmCancelBooking": "¿Está seguro de que desea cancelar esta reserva?",
     "acceptBooking": "Aceptar reserva",
     "rejectBooking": "Rechazar reserva",
     "cancelBooking": "Cancelar reserva",
@@ -235,7 +289,6 @@
     "showers": "Duchas",
     "private": "Privados",
     "other": "Otro",
-    "bookedSuccessfully": "La reserva se ha realizado correctamente",
     "price": "Precio",
     "viewBooking": "Ver reserva",
     "rating": "Puntuación",
@@ -274,9 +327,7 @@
     "addYouCampsiteQuestion": "¿Quieres añadir tu campamento?",
     "forgotYourPassword": "¿Has olvidado tu contraseña?",
     "recoveryPassword": "Recuperar contraseña",
-    "recoveryPasswordMessage": "Recibirás instrucciones para recuperar la contraseña en tu correo",
-    "recoveryPasswordSended": "Se han enviado las instrucciones para recuperar la contraseña a su correo",
-    "recoveryPasswordSuccessfully": "Su contraseña se ha cambiado correctamente"
+    "recoveryPasswordMessage": "Recibirás instrucciones para recuperar la contraseña en tu correo"
   },
   "input": {
     "enterYourAvatar": "Introduce tu avatar"
@@ -361,7 +412,6 @@
     "update": "Actualizar",
     "delete": "Borrar",
     "accept": "Aceptar",
-    "confirm": "Confirmar",
     "cancel": "Cancelar",
     "viewMore": "Ver más",
     "viewLess": "Ver menos",
@@ -370,7 +420,6 @@
     "users": "Usuarios",
     "at": "a",
     "empty": "No se han encontrado elementos",
-    "unsavedChanges": "Tienes cambios sin guardar. ¿Estás seguro de que quieres salir?",
     "yes": "Sí",
     "no": "No",
     "showPerPage": "Mostrar por página"

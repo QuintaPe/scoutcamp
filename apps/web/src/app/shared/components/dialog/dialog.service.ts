@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 import { ErrorService } from '@app/core/services/errors.service';
+import { DIALOG_KINDS, DialogData, DialogKindName } from './dialog-kinds';
 import { DialogComponent } from './dialog.component';
 
 /** Lo que tarda en salir el cargador: casi todo termina antes. */
@@ -13,19 +14,23 @@ export class DialogService {
   private errorService = inject(ErrorService);
   private busy = false;
 
-  async open(type: string, text: string): Promise<boolean> {
+  /** Pregunta o avisa. Solo devuelve true si se pulsa la acción: cerrar de otra forma es no. */
+  async open(name: DialogKindName, params: Record<string, string> = {}): Promise<boolean> {
+    const data: DialogData = { ...DIALOG_KINDS[name], name, params };
     const dialogRef = this.dialog.open(DialogComponent, {
-      data: { text, type },
+      data,
+      width: '440px',
+      maxWidth: 'calc(100vw - 32px)',
+      role: 'alertdialog',
+      ariaLabelledBy: 'dialog-title',
+      ariaDescribedBy: 'dialog-text',
     });
-    return firstValueFrom(dialogRef.afterClosed()) ;
+    return (await firstValueFrom(dialogRef.afterClosed())) === true;
   }
 
-  openLoading(): MatDialogRef<DialogComponent, any> {
-    const dialogRef = this.dialog.open(DialogComponent, {
-      data: { text: '', type: 'loading' },
-    });
-
-    return dialogRef;
+  /** La espera bloquea la pantalla hasta que acaba la petición. */
+  openLoading(): MatDialogRef<DialogComponent> {
+    return this.dialog.open(DialogComponent, { data: null, disableClose: true });
   }
 
   /**

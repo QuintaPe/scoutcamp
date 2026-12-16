@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { PriceSummaryComponent } from '@app/camping/components/price-summary/price-summary.component';
 import { Lodging } from '@app/camping/models/lodging';
@@ -50,7 +50,6 @@ export class CampingBookingComponent implements OnInit {
   private authService = inject(AuthService);
   private dialogService = inject(DialogService);
   private errorService = inject(ErrorService);
-  private translate = inject(TranslateService);
   private router = inject(Router);
 
   ngOnInit() {
@@ -122,7 +121,7 @@ export class CampingBookingComponent implements OnInit {
     }
     this.bookingService.clear();
     this.saving = false;
-    await this.dialogService.open('success', this.translate.instant('campsite.bookedSuccessfully'));
+    await this.dialogService.open('booked');
     this.router.navigateByUrl(USER_ROUTES.BOOKINGS.url);
   }
 }

@@ -2,7 +2,7 @@ import { Component, Input, OnInit, TemplateRef, inject, ChangeDetectionStrategy,
 import { bookingColumns, userMedia } from '@app/camping/components/booking-columns';
 import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService } from '@ngx-translate/core';
-import { daysBetweenDates } from '@utils/functions';
+import { daysBetweenDates, formatDay, getFullName } from '@utils/functions';
 import { CampingService } from '@app/camping/services/camping.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupService } from '@app/shared/components/popup/popup.service';
@@ -55,19 +55,19 @@ export class CampingManagementTableComponent implements OnInit {
           {
             icon: 'check_circle',
             text: this.translate.instant('campsite.acceptBooking'),
-            onClick: (id: string) => this.changeBookingStatus(id, 'accepted'),
+            onClick: (id: string, row: any) => this.changeBookingStatus(id, row, 'accepted'),
             hidden: (row: any) => row.status !== 'pending',
           },
           {
             icon: 'cancel',
             text: this.translate.instant('campsite.rejectBooking'),
-            onClick: (id: string) => this.changeBookingStatus(id, 'rejected'),
+            onClick: (id: string, row: any) => this.changeBookingStatus(id, row, 'rejected'),
             hidden: (row: any) => row.status !== 'pending',
           },
           {
             icon: 'cancel',
             text: this.translate.instant('campsite.cancelBooking'),
-            onClick: (id: string) => this.changeBookingStatus(id, 'cancelled'),
+            onClick: (id: string, row: any) => this.changeBookingStatus(id, row, 'cancelled'),
             hidden: (row: any) => row.status !== 'accepted' || daysBetweenDates(new Date(), row.entryDate) > 0,
           },
           {
@@ -96,25 +96,13 @@ export class CampingManagementTableComponent implements OnInit {
     this.popupService.open(title, this.popupInfoTemplate());
   }
 
-  changeBookingStatus = async (id: string, status: string) => {
-    let type = '';
-    let message = '';
-
-    switch (status) {
-      case 'accepted':
-        type = 'confirm',
-        message = 'campsite.confirmAcceptBooking'
-        break;
-      case 'rejected':
-        type = 'confirmDanger',
-        message = 'campsite.confirmRejectBooking'
-        break;
-      case 'cancelled':
-        type = 'confirmDanger',
-        message = 'campsite.confirmCancelBooking'
-        break;
-    }
-    const confirmed = await this.dialogService.open(type, this.translate.instant(message));
+  changeBookingStatus = async (id: string, row: any, status: 'accepted' | 'rejected' | 'cancelled') => {
+    const question = ({ accepted: 'acceptBooking', rejected: 'rejectBooking', cancelled: 'cancelGroupBooking' } as const)[status];
+    const confirmed = await this.dialogService.open(question, {
+      name: getFullName(row.user?.attributes).trim(),
+      entry: formatDay(row.entryDate, this.translate.getCurrentLang()),
+      exit: formatDay(row.exitDate, this.translate.getCurrentLang()),
+    });
     if (confirmed) {
       if (await this.dialogService.withLoading(() => this.campingService.changeBookingStatus(this.id, id, status))) {
         this.tableFlagRefresh += 1;

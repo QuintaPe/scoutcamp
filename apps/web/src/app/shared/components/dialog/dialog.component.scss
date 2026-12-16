@@ -1,20 +1,59 @@
+@use 'colors' as *;
 @use 'breakpoints' as *;
 
 .dialog {
-  width: 80vw;
-  .dialog-content {
-    padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  text-align: center;
+}
+
+.icon {
+  display: flex;
+  padding: 16px;
+  border-radius: 50%;
+  background-color: var(--color-success-bg);
+  color: $primary;
+  mat-icon {
+    font-size: 30px;
   }
-  .dialog-text {
-    margin: 0 0 24px;
-    font-size: 20px;
-    font-weight: 600;
+  &.danger {
+    background-color: var(--color-danger-bg);
+    color: $danger;
   }
 }
 
-@media (min-width: $breakpoint-md) {
+h2 {
+  margin: 20px 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+  color: $textColorLight;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 28px;
+  app-button {
+    flex: 1;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
   .dialog {
-    width: 400px;
+    padding: 28px 20px 20px;
+  }
+  // La acción, arriba; volver atrás, debajo.
+  .actions {
+    flex-direction: column-reverse;
   }
 }
-

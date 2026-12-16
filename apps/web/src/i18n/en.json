@@ -1,4 +1,63 @@
 {
+  "dialogs": {
+    "acceptBooking": {
+      "title": "Accept the booking",
+      "text": "{{name}}, from {{entry}} to {{exit}}. We’ll let the group know by email.",
+      "back": "Go back",
+      "action": "Accept booking"
+    },
+    "rejectBooking": {
+      "title": "Reject the booking",
+      "text": "{{name}}, from {{entry}} to {{exit}}. We’ll let the group know by email, and you won’t be able to accept it later.",
+      "back": "Go back",
+      "action": "Reject booking"
+    },
+    "cancelBooking": {
+      "title": "Cancel your booking",
+      "text": "{{name}}, from {{entry}} to {{exit}}. We’ll let the campsite know. This can’t be undone.",
+      "back": "Keep it",
+      "action": "Cancel booking"
+    },
+    "cancelGroupBooking": {
+      "title": "Cancel the booking",
+      "text": "{{name}}, from {{entry}} to {{exit}}. We’ll let the group know by email. This can’t be undone.",
+      "back": "Keep it",
+      "action": "Cancel booking"
+    },
+    "deleteCamping": {
+      "title": "Delete the campsite",
+      "text": "“{{name}}” and all its lodgings will be deleted. This can’t be undone.",
+      "back": "Go back",
+      "action": "Delete"
+    },
+    "deleteUser": {
+      "title": "Delete the user",
+      "text": "{{name}}’s account will be deleted. This can’t be undone.",
+      "back": "Go back",
+      "action": "Delete"
+    },
+    "leave": {
+      "title": "You have unsaved changes",
+      "text": "If you leave now, they will be lost.",
+      "back": "Keep editing",
+      "action": "Leave without saving"
+    },
+    "booked": {
+      "title": "Booking sent",
+      "text": "The campsite has to accept it. We’ll email you when they reply.",
+      "action": "See my bookings"
+    },
+    "recoverySent": {
+      "title": "Check your email",
+      "text": "We’ve sent you instructions to change your password.",
+      "action": "Got it"
+    },
+    "passwordChanged": {
+      "title": "Password changed",
+      "text": "You can now log in with the new one.",
+      "action": "Log in"
+    }
+  },
   "details": {
     "info": {
       "title": "Name and description",
@@ -115,7 +174,6 @@
     "preferences": "Preferences",
     "preferencesHint": "The language of the site and of the emails we send you.",
     "saveChanges": "Save changes",
-    "deleteQuestion": "Are you sure you want to delete this user?",
     "firstname": "First Name",
     "lastname": "Last Name",
     "birthDate": "Birth Date",
@@ -180,7 +238,6 @@
     "createCampsite": "Create Campsite",
     "updateCampsite": "Update Campsite",
     "showingCampsitesNear": "Showing Campsites Near",
-    "deleteQuestion": "Are you sure you want to delete this campsite?",
     "lodgings": "Lodgings",
     "addLodging": "Add Lodging",
     "editLodging": "Edit Lodging",
@@ -208,9 +265,6 @@
     "search": "Search",
     "unit": "Unit",
     "units": "Units",
-    "confirmAcceptBooking": "Are you sure you want to accept this booking?",
-    "confirmRejectBooking": "Are you sure you want to reject this booking?",
-    "confirmCancelBooking": "Are you sure you want to cancel this booking?",
     "acceptBooking": "Accept Booking",
     "rejectBooking": "Reject Booking",
     "cancelBooking": "Cancel Booking",
@@ -235,7 +289,6 @@
     "showers": "Showers",
     "private": "Private",
     "other": "Other",
-    "bookedSuccessfully": "Booking has been successfully completed",
     "price": "Price",
     "viewBooking": "View Booking",
     "rating": "Rating",
@@ -274,9 +327,7 @@
     "addYouCampsiteQuestion": "Want to add your campsite?",
     "forgotYourPassword": "Forgot your password?",
     "recoveryPassword": "Recover Password",
-    "recoveryPasswordMessage": "You will receive instructions to recover the password in your email",
-    "recoveryPasswordSended": "Instructions to recover the password have been sent to your email",
-    "recoveryPasswordSuccessfully": "Your password has been changed successfully"
+    "recoveryPasswordMessage": "You will receive instructions to recover the password in your email"
   },
   "input": {
     "enterYourAvatar": "Enter your avatar"
@@ -361,7 +412,6 @@
     "update": "Update",
     "delete": "Delete",
     "accept": "Accept",
-    "confirm": "Confirm",
     "cancel": "Cancel",
     "viewMore": "View More",
     "viewLess": "View Less",
@@ -370,7 +420,6 @@
     "users": "Users",
     "at": "at",
     "empty": "No elements found",
-    "unsavedChanges": "You have unsaved changes. Are you sure you want to exit?",
     "yes": "Yes",
     "no": "No",
     "showPerPage": "Show per page"
