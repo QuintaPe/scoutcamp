@@ -1,10 +1,11 @@
 import i18n from 'i18n';
+import mongoose, { isValidObjectId } from 'mongoose';
 import Booking from '../models/booking.js';
 import Camping from '../models/camping.js';
 import User from '../models/user.js';
 import CampingUnit from '../models/campingUnit.js';
 import CampingLodging from '../models/campingLodging.js';
-import { HandledError, Unauthorized } from '../errors.js';
+import { HandledError, NotFound, Unauthorized } from '../errors.js';
 import { arrayToObj, daysBetweenDates, formatDate } from '../helpers/functions.js';
 import { textSearch } from '../helpers/textSearch.js';
 import { sendEmail } from '../mailer.js';
@@ -31,39 +32,48 @@ bookingController.createBooking = async (req, res) => {
   const { id } = req.params;
   const { entryDate, exitDate, lodgings, manager, paymentMethod } = req.body;
   const totalDays = daysBetweenDates(exitDate, entryDate);
-  const amounts = Object.values(lodgings);
-  if (totalDays < 1 || !amounts.length || !amounts.every((amount) => Number.isInteger(amount) && amount > 0)) {
+  const requested = Object.entries(lodgings);
+  const isValid = ([lodging, amount]) => isValidObjectId(lodging) && Number.isInteger(amount) && amount > 0;
+  if (totalDays < 1 || !requested.length || !requested.every(isValid)) {
     throw new HandledError('invalid_booking', 'Invalid dates or lodgings');
   }
 
-  const available = arrayToObj(
-    (await CampingLodging.getAvailableLodgings(id, entryDate, exitDate, {})).items,
-  );
+  // Comprobar y guardar van juntos: dos reservas a la vez no pueden llevarse la misma unidad.
+  // Dentro de una transacción las consultas tienen que ir de una en una.
+  const { booking, camping } = await mongoose.connection.transaction(async (session) => {
+    const camping = await Camping.lockBookings(id, session);
+    if (!camping) {
+      throw new NotFound(id, 'Camping');
+    }
+    const booked = await CampingUnit.getCampingUnitBooked(id, entryDate, exitDate, session);
+    const ids = requested.map(([lodging]) => lodging);
+    const found = arrayToObj(await CampingLodging.find({ _id: { $in: ids }, camping: id }).session(session));
+    const free = await CampingUnit.find({ lodging: { $in: ids }, _id: { $nin: booked } }, 'lodging').session(session);
 
-  let totalCost = 0;
-  const units = await Promise.all(
-    Object.entries(lodgings).map(([lodging, amount]) => {
-      if (!available[lodging] || available[lodging].availables < amount) {
+    let totalCost = 0;
+    const units = requested.flatMap(([lodging, amount]) => {
+      const available = free.filter((unit) => unit.lodging.equals(lodging));
+      if (!found[lodging] || available.length < amount) {
         throw new HandledError('lodgings_unavailable', 'Lodgings no longer available', 409);
       }
-      totalCost += totalDays * available[lodging].feePerNight * amount;
-      return CampingUnit.getAvailableUnits(id, [lodging], entryDate, exitDate, { size: amount, fields: ['_id'] });
-    }),
-  );
+      totalCost += totalDays * found[lodging].feePerNight * amount;
+      return available.slice(0, amount).map((unit) => unit._id);
+    });
 
-  const booking = await new Booking({
-    camping: id,
-    entryDate,
-    exitDate,
-    manager,
-    paymentMethod,
-    status: 'pending',
-    user: req.user._id,
-    units: units.flatMap((unit) => unit.items),
-    totalCost,
-  }).save();
+    const booking = await new Booking({
+      camping: id,
+      entryDate,
+      exitDate,
+      manager,
+      paymentMethod,
+      status: 'pending',
+      user: req.user._id,
+      units,
+      totalCost,
+    }).save({ session });
+    return { booking, camping };
+  });
 
-  const camping = await Camping.findById(id);
   const owner = await User.findById(camping.owner);
   await notify(owner, 'newBookingSubject', 'newBookingMessage', { camping: camping.name, ...bookingDates(booking) });
 

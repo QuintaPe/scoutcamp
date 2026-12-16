@@ -9,6 +9,7 @@ interface Location {
   postalCode: string;
   street: string;
   streetNumber: string;
+  /** GeoJSON: las coordenadas van como [longitud, latitud]. */
   coords: { type: string; coordinates: number[] };
 }
 

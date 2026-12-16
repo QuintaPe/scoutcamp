@@ -1,4 +1,4 @@
-import { Schema, model } from 'mongoose';
+import { Schema, Types, model } from 'mongoose';
 import databaseSchema from './database.js';
 import CampingRelation from './campingRelation.js';
 import { arrayToObj } from '../helpers/functions.js';
@@ -15,6 +15,7 @@ const location = {
   postalCode: { type: String, required: true },
   coords: {
     type: { type: String, enum: ['Point'], required: true },
+    // Orden de GeoJSON: [longitud, latitud].
     coordinates: { type: [Number], required: true },
   },
 };
@@ -45,10 +46,20 @@ campingSchema.add({
   cancellationPolicy: { type: String },
   paymentMethods: [{ type: String }],
   owner: { type: Schema.Types.ObjectId, ref: 'User' },
+  // Cambia con cada reserva: dos reservas a la vez chocan al escribirlo (ver Camping.lockBookings).
+  bookingLock: { type: Schema.Types.ObjectId, select: false },
 });
 
 campingSchema.virtual('lodgings');
 campingSchema.index({ 'location.coords': '2dsphere' });
+
+/**
+ * Pone en fila las reservas de un campamento. Debe ser lo primero de la transacción:
+ * si otra reserva se adelanta, MongoDB repite esta entera, que ya ve las plazas ocupadas.
+ */
+campingSchema.statics.lockBookings = function (id, session) {
+  return this.findByIdAndUpdate(id, { bookingLock: new Types.ObjectId() }, { session, timestamps: false, returnDocument: 'after' });
+};
 
 campingSchema.statics.createOrUpdate = async function (data, user, session) {
   const Camping = this;
@@ -146,7 +157,7 @@ campingSchema.statics.getCampings = async function (page, size, user, opts) {
       $geoNear: {
         near: {
           type: 'Point',
-          coordinates: [opts.lat, opts.lng],
+          coordinates: [opts.lng, opts.lat],
         },
         distanceField: 'distance',
         spherical: true,
@@ -240,7 +251,7 @@ campingSchema.statics.getCampings = async function (page, size, user, opts) {
   const limit = +size || 10000;
   filters.push(
     // relations lleva datos de otros usuarios (quién lo tiene en favoritos).
-    { $unset: ['units', 'bookingInfo', 'relations', 'contactInformation'] },
+    { $unset: ['units', 'bookingInfo', 'relations', 'contactInformation', 'bookingLock'] },
     // Página y total de resultados en una sola consulta.
     {
       $facet: {
