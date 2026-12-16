@@ -1,0 +1,52 @@
+@use 'colors' as *;
+
+section + section {
+  margin-top: 40px;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  span {
+    padding: 1px 10px;
+    border-radius: 99px;
+    background-color: $primary-15;
+    color: $primary;
+    font-size: 14px;
+    &.waiting {
+      background-color: var(--color-warning-bg);
+      color: var(--color-warning);
+    }
+  }
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+.more {
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  color: $textColorLight;
+  text-align: center;
+  mat-icon {
+    font-size: 40px;
+  }
+  p {
+    margin: 0;
+  }
+}

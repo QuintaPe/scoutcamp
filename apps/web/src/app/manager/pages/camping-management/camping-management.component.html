@@ -1,7 +1,11 @@
 <app-panel [breadcrumb]="breadcrumb">
+  <div panelAction class="actions">
+    <app-button color="secondary" icon="visibility" [text]="'management.viewPage' | translate" (onClick)="go('/campings/' + id)" />
+    <app-button color="secondary" icon="edit" [text]="'common.edit' | translate" (onClick)="go('/manager/campings/' + id + '/edit')" />
+  </div>
   <app-tabs [tabs]="tabs" (onTabChange)="setActiveTab($event)"/>
   @if (actualTab === 0) {
-    <app-camping-management-table [id]="id" />
+    <app-camping-bookings [id]="id" />
   }
   @if (actualTab === 1) {
     <app-camping-conversations [id]="id" />

@@ -1,0 +1,68 @@
+@if (loading) {
+  <article aria-hidden="true">
+    <div class="heading">
+      <app-skeleton variant="circular" width="48px" height="48px" />
+      <div class="who"><app-skeleton width="160px" height="20px" /></div>
+      <app-skeleton width="84px" height="28px" />
+    </div>
+    <dl>
+      @for (i of [1, 2, 3]; track i) {
+        <div>
+          <app-skeleton width="90px" height="14px" />
+          <app-skeleton width="120px" height="18px" />
+        </div>
+      }
+    </dl>
+    <div class="actions"><app-skeleton width="140px" height="44px" /></div>
+  </article>
+} @else {
+  <article>
+    <div class="heading">
+      <app-avatar [src]="avatar" [title]="name" [size]="48" />
+      <div class="who">
+        <h3>{{ name }}</h3>
+        @if (arrival) {
+          <p>{{ arrival }}</p>
+        }
+      </div>
+      <app-booking-status [status]="booking.status" />
+    </div>
+
+    <dl>
+      <div>
+        <dt>{{ 'campsite.entryDate' | translate }}</dt>
+        <dd>{{ formatDay(booking.entryDate) }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'campsite.exitDate' | translate }}</dt>
+        <dd>{{ formatDay(booking.exitDate) }}</dd>
+      </div>
+      @if (units) {
+        <div>
+          <dt>{{ 'campsite.lodgings' | translate }}</dt>
+          <dd>{{ units }}</dd>
+        </div>
+      }
+      <div class="price">
+        <dt>{{ nights }} {{ (nights === 1 ? 'campsite.night' : 'campsite.nights') | translate }}</dt>
+        <dd>{{ price }}</dd>
+      </div>
+    </dl>
+
+    <div class="actions">
+      @if (isPending && !isOver) {
+        <app-button icon="check" [text]="'common.accept' | translate" (onClick)="statusChange.emit('accepted')" />
+        <app-button color="secondary" [text]="'management.reject' | translate" (onClick)="statusChange.emit('rejected')" />
+      }
+      <button type="button" class="link" (click)="view.emit()">{{ 'campsite.viewBooking' | translate }}</button>
+      @if (booking.user) {
+        <button type="button" class="link" (click)="chat.emit()">
+          <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>{{ 'management.writeGroup' | translate }}
+        </button>
+      }
+      @if (canCancel) {
+        <button type="button" class="link danger" (click)="statusChange.emit('cancelled')">{{ 'campsite.cancelBooking' | translate }}</button>
+      }
+    </div>
+  </article>
+}

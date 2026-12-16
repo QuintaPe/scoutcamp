@@ -1,4 +1,18 @@
 {
+  "management": {
+    "toAnswer": "À traiter",
+    "upcoming": "À venir",
+    "past": "Passées",
+    "here": "Sur place en ce moment",
+    "nextArrival": "Prochaine arrivée",
+    "none": "Aucune prévue",
+    "accepted": "Réservations acceptées",
+    "answer": "Répondre aux réservations",
+    "viewBookings": "Voir les réservations",
+    "viewPage": "Voir la page",
+    "writeGroup": "Écrire au groupe",
+    "reject": "Refuser"
+  },
   "dialogs": {
     "acceptBooking": {
       "title": "Accepter la réservation",
@@ -265,8 +279,6 @@
     "search": "Rechercher",
     "unit": "Unité",
     "units": "Unités",
-    "acceptBooking": "Accepter la réservation",
-    "rejectBooking": "Refuser la réservation",
     "cancelBooking": "Annuler la réservation",
     "entryDate": "Date d'entrée",
     "exitDate": "Date de sortie",

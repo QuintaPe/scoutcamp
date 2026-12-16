@@ -1,4 +1,18 @@
 {
+  "management": {
+    "toAnswer": "To answer",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "here": "Here now",
+    "nextArrival": "Next arrival",
+    "none": "None planned",
+    "accepted": "Accepted bookings",
+    "answer": "Answer bookings",
+    "viewBookings": "View bookings",
+    "viewPage": "View page",
+    "writeGroup": "Message the group",
+    "reject": "Reject"
+  },
   "dialogs": {
     "acceptBooking": {
       "title": "Accept the booking",
@@ -265,8 +279,6 @@
     "search": "Search",
     "unit": "Unit",
     "units": "Units",
-    "acceptBooking": "Accept Booking",
-    "rejectBooking": "Reject Booking",
     "cancelBooking": "Cancel Booking",
     "entryDate": "Entry Date",
     "exitDate": "Exit Date",

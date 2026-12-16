@@ -1,10 +1,18 @@
 @if (loading) {
   <div class="camping-row" aria-hidden="true">
-    <div class="photo"><app-skeleton class="w-100" variant="square" height="150px" /></div>
+    <div class="photo"><app-skeleton class="fill" variant="square" height="100%" /></div>
     <div class="data">
-      <app-skeleton width="180px" height="20px" />
-      <app-skeleton width="100px" height="14px" />
-      <app-skeleton width="80%" height="14px" />
+      <app-skeleton class="line" width="200px" height="22px" />
+      <app-skeleton class="line" width="100px" height="14px" />
+      <dl>
+        @for (i of [1, 2, 3]; track i) {
+          <div>
+            <app-skeleton class="line" width="90px" height="14px" />
+            <app-skeleton class="line" width="70px" height="18px" />
+          </div>
+        }
+      </dl>
+      <div class="actions"><app-skeleton width="130px" height="44px" /></div>
     </div>
   </div>
 } @else {
@@ -17,17 +25,49 @@
       }
     </div>
     <div class="data">
-      <h2><a [routerLink]="['/manager/campings', _id]">{{ name }}</a></h2>
-      <p class="place">{{ location?.locality }}</p>
-      <p class="description">{{ description }}</p>
-    </div>
-    <div class="actions">
-      <button type="button" [attr.aria-label]="('common.edit' | translate) + ' ' + name" (click)="edit()">
-        <mat-icon>edit</mat-icon>
-      </button>
-      <button type="button" [attr.aria-label]="('common.delete' | translate) + ' ' + name" (click)="remove()">
-        <mat-icon>delete</mat-icon>
-      </button>
+      <div class="heading">
+        <div>
+          <h2><a [routerLink]="['/manager/campings', _id]">{{ name }}</a></h2>
+          <p class="place"><mat-icon aria-hidden="true">place</mat-icon>{{ location?.locality }}</p>
+        </div>
+        @if (summary?.pending) {
+          <span class="waiting">{{ 'management.toAnswer' | translate }}: {{ summary.pending }}</span>
+        }
+      </div>
+
+      @if (summary) {
+        <dl>
+          <div>
+            <dt>{{ 'management.nextArrival' | translate }}</dt>
+            <dd>{{ nextArrival || ('management.none' | translate) }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'management.accepted' | translate }}</dt>
+            <dd>{{ summary.accepted }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'campsite.lodgings' | translate }}</dt>
+            <dd>{{ summary.lodgings }}</dd>
+          </div>
+        </dl>
+      }
+
+      <div class="actions">
+        <app-button
+          [color]="summary?.pending ? 'primary' : 'secondary'"
+          [text]="(summary?.pending ? 'management.answer' : 'management.viewBookings') | translate"
+          (onClick)="open()"
+        />
+        <a class="link" [routerLink]="['/manager/campings', _id, 'edit']" [attr.aria-label]="('common.edit' | translate) + ' ' + name">
+          <mat-icon aria-hidden="true">edit</mat-icon>{{ 'common.edit' | translate }}
+        </a>
+        <a class="link" [routerLink]="['/campings', _id]" [attr.aria-label]="('management.viewPage' | translate) + ': ' + name">
+          <mat-icon aria-hidden="true">visibility</mat-icon>{{ 'management.viewPage' | translate }}
+        </a>
+        <button type="button" class="link danger" [attr.aria-label]="('common.delete' | translate) + ' ' + name" (click)="remove()">
+          {{ 'common.delete' | translate }}
+        </button>
+      </div>
     </div>
   </article>
 }

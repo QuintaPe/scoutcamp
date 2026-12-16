@@ -1,11 +1,12 @@
 import { Input, Component, inject, ChangeDetectionStrategy, Output, EventEmitter } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CampingService } from '@app/camping/services/camping.service';
-import { MANAGER_ROUTES } from '@app/core/routes';
+import { ButtonComponent } from '@shared/components/button/button.component';
 import { DialogService } from '@shared/components/dialog/dialog.service';
 import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
+import { formatDay } from '@utils/functions';
 import environment from 'src/environments/environment';
 
 /** Campamento en la lista de su gestor. */
@@ -14,14 +15,15 @@ import environment from 'src/environments/environment';
     templateUrl: './camping-row.component.html',
     styleUrl: './camping-row.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLink, MatIconModule, TranslatePipe, SkeletonComponent]
+    imports: [RouterLink, ButtonComponent, MatIconModule, TranslatePipe, SkeletonComponent]
 })
 export class CampingRowComponent {
   @Input() _id = '';
   @Input() name = '';
-  @Input() description = '';
   @Input() images: string[] | null = [];
   @Input() location: any = null;
+  /** Reservas y alojamientos, contados por la API. */
+  @Input() summary: any = null;
   @Input() loading = false;
   // EventEmitter y no output(): esta fila la crea ng-dynamic-component (tabla),
   // que solo reconoce las salidas clásicas.
@@ -30,14 +32,20 @@ export class CampingRowComponent {
   protected imageFailed = false;
   private campingService = inject(CampingService);
   private dialogService = inject(DialogService);
+  private translate = inject(TranslateService);
   private router = inject(Router);
 
   get image(): string {
     return this.images?.length ? environment.api.FILES_BASE_URL + this.images[0] : '';
   }
 
-  edit() {
-    this.router.navigateByUrl(MANAGER_ROUTES.setEditCamping(this._id));
+  get nextArrival(): string {
+    const date = this.summary?.nextEntry;
+    return date ? formatDay(date, this.translate.getCurrentLang() ?? 'es') : '';
+  }
+
+  open() {
+    this.router.navigate(['/manager/campings', this._id]);
   }
 
   async remove() {
