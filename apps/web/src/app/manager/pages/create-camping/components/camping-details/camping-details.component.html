@@ -1,0 +1,32 @@
+@for (field of fields; track field.name) {
+  <section [class.invalid]="form.controls[field.name].touched && form.controls[field.name].invalid">
+    <div class="about">
+      <span class="icon"><mat-icon aria-hidden="true">{{ field.icon }}</mat-icon></span>
+      <div>
+        <label [for]="'details-' + field.name">{{ 'campsite.' + field.name | translate }}</label>
+        <p [id]="'details-hint-' + field.name">{{ 'details.' + field.name + '.hint' | translate }}</p>
+      </div>
+    </div>
+    <div class="answer">
+      <textarea
+        rows="3"
+        [id]="'details-' + field.name"
+        [attr.aria-describedby]="'details-hint-' + field.name"
+        [placeholder]="'details.' + field.name + '.example' | translate"
+        [formControl]="$any(form.controls[field.name])"
+      ></textarea>
+      @if (field.tips.length) {
+        <div class="tips">
+          @for (tip of field.tips; track tip) {
+            @let text = 'details.' + field.name + '.' + tip | translate;
+            @if (!isUsed(field.name, text)) {
+              <button type="button" (click)="addTip(field.name, text)">
+                <mat-icon aria-hidden="true">add</mat-icon>{{ text }}
+              </button>
+            }
+          }
+        </div>
+      }
+    </div>
+  </section>
+}

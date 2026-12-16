@@ -1,4 +1,28 @@
 {
+  "details": {
+    "amenities": {
+      "hint": "Was die Gruppe bei der Ankunft vorfindet.",
+      "example": "Zum Beispiel: ausgestattete Küche für 60 Personen",
+      "kitchen": "Ausgestattete Küche",
+      "showers": "Warme Duschen",
+      "dining": "Überdachter Speisebereich",
+      "power": "Strom",
+      "parking": "Parkplatz",
+      "campfire": "Lagerfeuerplatz"
+    },
+    "rules": {
+      "hint": "Was während des Aufenthalts zu beachten ist.",
+      "example": "Zum Beispiel: Nachtruhe ab 23:00 Uhr",
+      "silence": "Nachtruhe ab 23:00 Uhr",
+      "fire": "Feuer nur an der markierten Stelle",
+      "pets": "Keine Haustiere erlaubt",
+      "waste": "Müll bei der Abreise mitnehmen"
+    },
+    "nearestLocations": {
+      "hint": "Orte, Geschäfte und Gesundheitszentren, mit Entfernung.",
+      "example": "Zum Beispiel: Supermarkt und Arzt in 5 km"
+    }
+  },
   "photos": {
     "drop": "Ziehe deine Fotos hierher",
     "choose": "oder wähle sie auf deinem Gerät aus",
@@ -83,6 +107,7 @@
     }
   },
   "campsite": {
+    "details": "Details",
     "privateBath": "Privates Bad",
     "unitsHint": "Jede wird einzeln gebucht. Gib ihnen die Namen, die ihr verwendet.",
     "addUnit": "Einheit hinzufügen",

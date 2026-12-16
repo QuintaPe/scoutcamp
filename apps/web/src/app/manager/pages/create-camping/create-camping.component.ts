@@ -16,6 +16,7 @@ import { InputTextAreaComponent } from '../../../shared/components/inputs/input-
 import { InputFileZoneComponent } from '../../../shared/components/inputs/input-file-zone/input-file-zone.component';
 import { CreateCampingLocationComponent } from './components/create-camping-location/create-camping-location.component';
 import { CreateCampingLodgingsComponent } from './components/create-camping-lodgings/create-camping-lodgings.component';
+import { CampingDetailsComponent } from './components/camping-details/camping-details.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 @Component({
@@ -23,14 +24,14 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     templateUrl: './create-camping.component.html',
     styleUrl: './create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [PanelComponent, InputTextComponent, InputTextAreaComponent, InputFileZoneComponent, CreateCampingLocationComponent, ReactiveFormsModule, CreateCampingLodgingsComponent, ButtonComponent, MatIcon, TranslatePipe]
+    imports: [CampingDetailsComponent, PanelComponent, InputTextComponent, InputTextAreaComponent, InputFileZoneComponent, CreateCampingLocationComponent, ReactiveFormsModule, CreateCampingLodgingsComponent, ButtonComponent, MatIcon, TranslatePipe]
 })
 
 export class CreateCampingComponent implements OnInit {
   @Input() id: string = ''
   private owner = '';
 
-  protected pages = ['info', 'location', 'lodgings', 'other']
+  protected pages = ['info', 'location', 'lodgings', 'details']
   protected page = 0;
   protected loading = false;
   protected failed = false;

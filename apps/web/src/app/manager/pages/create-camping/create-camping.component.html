@@ -52,23 +52,7 @@
         <app-create-camping-lodgings [camping]="id" [formArray]="thirdPageForm" />
       }
       @case (3) {
-        <div class="stack">
-          <app-input-text-area
-            [preText]="'campsite.amenities' | translate"
-            [control]="$safeNavigationMigration(fourthPageForm?.controls?.['amenities'])"
-            [loading]="loading"
-            />
-          <app-input-text-area
-            [preText]="'campsite.rules' | translate"
-            [control]="$safeNavigationMigration(fourthPageForm?.controls?.['rules'])"
-            [loading]="loading"
-            />
-          <app-input-text-area
-            [preText]="'campsite.nearestLocations' | translate"
-            [control]="$safeNavigationMigration(fourthPageForm?.controls?.['nearestLocations'])"
-            [loading]="loading"
-            />
-        </div>
+        <app-camping-details [form]="fourthPageForm" />
       }
     }
   </div>
@@ -85,7 +69,7 @@
     <app-button
       [text]="page < 3
         ? ('common.next' | translate)
-        : (id ? ('common.update' | translate) : ('common.create' | translate))"
+        : (id ? ('user.saveChanges' | translate) : ('common.create' | translate))"
       [loading]="loading"
       (onClick)="handleSubmit()"
       />

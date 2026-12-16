@@ -1,0 +1,103 @@
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 40px;
+  padding: 28px 0;
+  border-bottom: 1px solid $borderGrey;
+  &:first-of-type {
+    padding-top: 0;
+  }
+}
+
+.about {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  label {
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  p {
+    margin: 2px 0 0;
+    color: $textColorLight;
+    font-size: 15px;
+  }
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  padding: 11px;
+  border-radius: $borderRadiusMedium;
+  background-color: $primary-15;
+  color: $primary;
+  mat-icon {
+    font-size: 24px;
+  }
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 14px 16px;
+  border: 1px solid $borderStrong;
+  border-radius: $borderRadiusMedium;
+  background-color: $surface;
+  color: $textColor;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  field-sizing: content; // crece con lo que se escribe
+  &::placeholder {
+    color: $textColorLight;
+  }
+  &:focus {
+    border-color: $primary;
+    outline: none;
+    box-shadow: 0 0 0 1px $primary;
+  }
+}
+
+.invalid textarea {
+  border-color: $danger;
+}
+
+.tips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 4px 14px 4px 10px;
+    border: 1px solid $borderGrey;
+    border-radius: 99px;
+    background-color: $surface;
+    color: $primary;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    &:hover {
+      border-color: $primary;
+      background-color: $primary-15;
+    }
+    mat-icon {
+      font-size: 16px;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md - 0.02px) {
+  section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
