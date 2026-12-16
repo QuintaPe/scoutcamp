@@ -7,7 +7,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript)
 ![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb)
-![Google Cloud](https://img.shields.io/badge/Cloud%20Storage-Documentos-4285F4?style=for-the-badge&logo=googlecloud)
 
 **Sistema de gestión de reservas en centros scouts**
 
@@ -36,7 +35,7 @@
 
 ### 🧭 Para gestores y administradores
 - ✅ **Panel de administración** de campamentos, reservas y usuarios
-- ✅ **Gestión de documentos** del centro (en Google Cloud Storage)
+- ✅ **Gestión de documentos** del centro (en el disco del servidor)
 - ✅ **Roles** de usuario, gestor y administrador
 
 ### 🛠️ Técnicas
@@ -69,7 +68,7 @@
 | App | Paquete | Qué es | Stack | Despliegue |
 |-----|---------|--------|-------|------------|
 | [`apps/web`](apps/web) | `@scoutcamp/web` | Cliente web | Angular 22 · Angular Material · Google Maps · ngx-translate | ▲ Vercel |
-| [`apps/api`](apps/api) | `@scoutcamp/api` | API REST | Express 5 · Mongoose (MongoDB) · Cloud Storage · Nodemailer · i18n | 🖥️ VPS (PM2 + nginx) |
+| [`apps/api`](apps/api) | `@scoutcamp/api` | API REST | Express 5 · Mongoose (MongoDB) · Nodemailer · i18n | 🖥️ VPS (PM2 + nginx) |
 
 ```
 scoutcamp/
@@ -106,7 +105,7 @@ scoutcamp/
 
 - **Node.js** 22+ (`nvm use` / `fnm use` leen el `.nvmrc`)
 - **npm** 10+
-- Una base de datos **MongoDB** y, para los documentos, una clave de servicio de **Google Cloud Storage**
+- Una base de datos **MongoDB**
 
 ### Instalación
 
@@ -116,7 +115,6 @@ cd scoutcamp
 npm install
 
 cp apps/api/.env.example apps/api/.env   # y rellena las variables
-# Para subir documentos: deja la clave de servicio en apps/api/googleCloudKey.json
 
 npm run dev
 ```

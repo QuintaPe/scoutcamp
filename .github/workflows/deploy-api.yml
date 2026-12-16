@@ -24,7 +24,7 @@ jobs:
       # (~/bin/deploy.sh) que recibe el nombre del proyecto como comando.
       # ~/bin/deploy.d/scoutcamp-api.conf (WORKSPACE=apps/api, NODE_ARGS=--env-file=.env) hace que
       # solo instale la API y que PM2 la ejecute desde apps/api, donde están
-      # su .env y googleCloudKey.json.
+      # su .env.
       - name: Deploy to VPS
         uses: appleboy/ssh-action@v1.2.5
         with:

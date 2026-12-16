@@ -38,7 +38,10 @@ npm-debug.log*
 *.sw?
 coverage/
 
-# Clave de servicio de Google Cloud Storage (API)
+# Fotos subidas en local (API)
+apps/api/uploads/
+
+# Claves de servicio
 googleCloudKey.json
 
 # Angular

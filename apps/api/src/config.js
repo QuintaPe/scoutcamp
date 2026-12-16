@@ -15,6 +15,8 @@ export const config = {
   corsOrigins: (process.env.CORS_ORIGINS ?? 'http://localhost:4200,https://scoutcamp.alejandroquintana.dev')
     .split(',')
     .map((origin) => origin.trim()),
+  // Fuera de la carpeta del proyecto en producción, para que no dependa del despliegue.
+  documentsDir: process.env.DOCUMENTS_DIR ?? 'uploads',
   email: {
     user: process.env.EMAIL_USER,
     password: process.env.EMAIL_PASSWORD,
