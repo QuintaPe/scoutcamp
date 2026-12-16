@@ -20,13 +20,13 @@ const location = {
 };
 
 const checkTime = {
-  from: { type: String, required: true },
-  to: { type: String, required: true },
+  from: { type: String },
+  to: { type: String },
 };
 
 const contactInformation = {
-  phone: { type: String, required: true },
-  email: { type: String, required: true },
+  phone: { type: String },
+  email: { type: String },
 };
 
 campingSchema.add({
