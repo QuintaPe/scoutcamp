@@ -3,38 +3,123 @@
 @use 'breakpoints' as *;
 @use 'mixins' as *;
 
-.subject {
-  margin: -16px 0 16px;
-  color: $textColorLight;
+// Ocupa el alto disponible: solo se desplazan los mensajes.
+.chat {
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100% - 48px);
+  height: calc(100dvh - var(--header-height) - 48px);
+  min-height: 380px;
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadius;
+  background-color: $surface;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 12px 12px;
+  border-bottom: 1px solid $borderGrey;
+}
+
+.back {
+  display: flex;
+  padding: 10px;
+  border-radius: 50%;
+  color: $svgColor;
+  &:hover {
+    background-color: $primary-15;
+    color: $primary;
+  }
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+  p {
+    margin: 0;
+    overflow: hidden;
+    color: $textColorLight;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+h1 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  a:hover {
+    color: $primary;
+  }
 }
 
 .messages {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 10px;
-  height: max(260px, 100dvh - 440px);
-  padding: 20px;
+  gap: 3px;
+  min-height: 0;
+  padding: 20px 24px;
   overflow-y: auto;
-  border: 1px solid $borderGrey;
-  border-radius: $borderRadiusMedium;
   background-color: var(--color-bg);
   @include simpleScrollbar;
+  &:focus-visible {
+    outline-offset: -3px;
+  }
   // Con pocos mensajes, quedan junto al campo de escribir.
   > :first-child {
     margin-top: auto;
   }
 }
 
+.day {
+  align-self: center;
+  margin: 18px 0 6px;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background-color: $primary-15;
+  color: $textColorLight;
+  font-size: 13px;
+  font-weight: 600;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+// La hora va al final de la última línea y baja si no cabe.
 .bubble {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: flex-end;
   align-self: flex-start;
+  justify-content: flex-end;
+  gap: 0 12px;
   max-width: min(75%, 60ch);
-  padding: 10px 14px;
+  padding: 8px 14px;
   border: 1px solid $borderGrey;
-  border-radius: $borderRadiusMedium;
-  border-bottom-left-radius: 4px;
+  border-radius: 18px;
   background-color: $surface;
+  &.first {
+    margin-top: 10px;
+    border-top-left-radius: 4px;
+  }
   strong {
+    color: $primary;
     font-size: 14px;
+  }
+  .text {
+    flex: 1 1 auto;
+    min-width: 0;
   }
   p {
     margin: 0;
@@ -42,39 +127,81 @@
     white-space: pre-line;
   }
   time {
-    display: block;
-    margin-top: 4px;
+    color: $textColorLight;
     font-size: 12px;
-    text-align: right;
-    opacity: 0.8;
   }
   &.own {
     align-self: flex-end;
     border-color: transparent;
-    border-radius: $borderRadiusMedium;
-    border-bottom-right-radius: 4px;
     background-color: $primary;
     color: $onPrimary;
+    time {
+      color: inherit;
+      opacity: 0.85;
+    }
+    &.first {
+      border-radius: 18px 4px 18px 18px;
+    }
   }
 }
 
-.empty {
-  margin: auto !important;
-  color: $textColorLight;
+form {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border-top: 1px solid $borderGrey;
 }
 
 .composer {
-  display: grid;
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.row-send {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
-  app-input-text-area {
+  gap: 8px;
+  padding: 5px 5px 5px 18px;
+  border: 1px solid $borderStrong;
+  border-radius: 28px;
+  &:focus-within {
+    border-color: $primary;
+    box-shadow: 0 0 0 1px $primary;
+  }
+  textarea {
     flex: 1;
+    min-width: 0;
+    max-height: 140px;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: $textColor;
+    font: inherit;
+    line-height: 24px;
+    resize: none;
+    field-sizing: content;
+    &::placeholder {
+      color: $textColorLight;
+    }
+  }
+  button {
+    display: flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: $primary;
+    color: $onPrimary;
+    cursor: pointer;
+    &:hover:not(:disabled) {
+      background-color: $primary-hover;
+    }
+    &:disabled {
+      background-color: $surfaceMuted;
+      color: $svgColor;
+      cursor: not-allowed;
+    }
+    mat-icon {
+      font-size: 20px;
+    }
   }
 }
 
@@ -83,19 +210,36 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding: 48px 0;
+  margin: auto !important;
   color: $textColorLight;
+  text-align: center;
+  mat-icon {
+    font-size: 40px;
+  }
+  p {
+    margin: 0;
+  }
 }
 
-@media (max-width: $breakpoint-sm) {
+// En el móvil ocupa toda la pantalla entre la cabecera y la barra inferior.
+@media (max-width: $breakpoint-md - 0.02px) {
+  .chat {
+    width: 100%;
+    height: calc(100dvh - var(--header-height) - 65px - env(safe-area-inset-bottom));
+    margin: 0;
+    border: none;
+    border-radius: 0;
+  }
+  header {
+    padding: 8px 12px 8px 4px;
+  }
   .messages {
     padding: 12px;
   }
   .bubble {
-    max-width: 88%;
+    max-width: 85%;
   }
-  .row-send {
-    flex-direction: column;
-    align-items: stretch;
+  form {
+    padding: 10px 12px;
   }
 }

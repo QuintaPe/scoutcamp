@@ -169,6 +169,7 @@
     "enterYourAvatar": "Introduce tu avatar"
   },
   "internalMail": {
+    "write": "Escribe un mensaje…",
     "empty": "Todavía no hay conversaciones.",
     "messages": "Mensajes",
     "unread": "Sin leer",

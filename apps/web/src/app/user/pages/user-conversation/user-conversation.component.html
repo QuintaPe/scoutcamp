@@ -1,48 +1,83 @@
-<app-panel [breadcrumb]="breadcrumb">
+<div class="chat">
+  <header>
+    <a class="back" [routerLink]="conversationsUrl" [attr.aria-label]="'common.back' | translate">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+    </a>
+    @if (conversation) {
+      <app-avatar [size]="44" [title]="receiverName" [src]="receiverAvatar" />
+      <div class="who">
+        <h1>
+          @if (receiver?.name) {
+            <a [routerLink]="['/campings', receiver._id]">{{ receiverName }}</a>
+          } @else {
+            {{ receiverName }}
+          }
+        </h1>
+        @if (conversation.status !== 'pending' && subject) {
+          <p>{{ subject }}</p>
+        }
+      </div>
+    } @else {
+      <h1>{{ 'internalMail.internalMail' | translate }}</h1>
+    }
+  </header>
+
   @if (failed) {
     <div class="state" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
       <p>{{ 'common.loadError' | translate }}</p>
       <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="load()" />
     </div>
   } @else {
-    @if (conversation?.status !== 'pending' && subject) {
-      <p class="subject">{{ subject }}</p>
-    }
-
     <div #log class="messages" role="log" tabindex="0" [attr.aria-label]="'internalMail.messages' | translate">
       @if (loading) {
-        <div class="bubble"><app-skeleton width="220px" /></div>
-        <div class="bubble own"><app-skeleton width="160px" /></div>
-        <div class="bubble"><app-skeleton width="260px" /></div>
+        <div class="bubble first"><app-skeleton width="220px" /></div>
+        <div class="bubble first own"><app-skeleton width="160px" /></div>
+        <div class="bubble first"><app-skeleton width="260px" /></div>
       } @else {
-        @for (item of messages; track item._id) {
-          <div class="bubble" [class.own]="isOwn(item)">
-            @if (!isOwn(item)) {
-              <strong>{{ getFullName(item.sender?.attributes) }}</strong>
-            }
-            <p>{{ item.message }}</p>
-            <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'dd/MM/yyyy HH:mm' }}</time>
+        @for (item of messages; track item._id; let i = $index) {
+          @if (startsDay(i)) {
+            <p class="day">{{ formatDayLabel(item.createdAt) }}</p>
+          }
+          <div class="bubble" [class.own]="isOwn(item)" [class.first]="startsGroup(i)">
+            <div class="text">
+              @if (!isOwn(item) && startsGroup(i)) {
+                <strong>{{ getFullName(item.sender?.attributes) }}</strong>
+              }
+              <p>{{ item.message }}</p>
+            </div>
+            <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'HH:mm' }}</time>
           </div>
         } @empty {
-          <p class="empty">{{ 'internalMail.firstMessage' | translate }}</p>
+          <div class="state">
+            <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>
+            <p>{{ 'internalMail.firstMessage' | translate }}</p>
+          </div>
         }
       }
     </div>
 
-    <form class="composer" (ngSubmit)="sendMessage()">
+    <form (ngSubmit)="sendMessage()">
       @if (conversation?.status === 'pending') {
         <app-input-text [preText]="'internalMail.subject' | translate" [(value)]="subject" />
       }
-      <div class="row-send">
-        <app-input-text-area [minHeight]="52" [preText]="'internalMail.message' | translate" [(value)]="message" />
-        <app-button
+      <div class="composer">
+        <textarea
+          name="message"
+          rows="1"
+          [placeholder]="'internalMail.write' | translate"
+          [attr.aria-label]="'internalMail.message' | translate"
+          [(ngModel)]="message"
+          (keydown.enter)="onEnter($event)"
+        ></textarea>
+        <button
           type="submit"
-          icon="send"
-          [text]="'common.send' | translate"
-          [loading]="sending"
-          [disabled]="loading || !message.trim() || !subject?.trim()"
-        />
+          [attr.aria-label]="'common.send' | translate"
+          [disabled]="loading || sending || !message.trim() || !subject?.trim()"
+        >
+          <mat-icon aria-hidden="true">send</mat-icon>
+        </button>
       </div>
     </form>
   }
-</app-panel>
+</div>

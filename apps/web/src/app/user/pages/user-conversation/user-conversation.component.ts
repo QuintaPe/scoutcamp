@@ -1,24 +1,24 @@
-import { Component, DestroyRef, ElementRef, OnInit, Input, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, Input, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ErrorService } from '@app/core/services/errors.service';
+import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { InputTextComponent } from '@shared/components/inputs/input-text/input-text.component';
-import { InputTextAreaComponent } from '@shared/components/inputs/input-text-area/input-text-area.component';
-import { PanelComponent } from '@shared/components/panel/panel.component';
 import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
-import { getFullName } from '@utils/functions';
+import { formatDate, formatDay, getFullName } from '@utils/functions';
 
 @Component({
     selector: 'app-user-conversation',
     templateUrl: './user-conversation.component.html',
     styleUrl: './user-conversation.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, DatePipe, PanelComponent, InputTextComponent, InputTextAreaComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
+    imports: [FormsModule, DatePipe, RouterLink, MatIconModule, AvatarComponent, InputTextComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
 })
 export class UserConversationComponent implements OnInit {
   @Input() id = '';
@@ -31,7 +31,6 @@ export class UserConversationComponent implements OnInit {
   protected loading = true;
   protected failed = false;
   protected sending = false;
-  protected breadcrumb: any[] = [];
   protected readonly getFullName = getFullName;
 
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
@@ -39,11 +38,8 @@ export class UserConversationComponent implements OnInit {
   private conversationService = inject(ConversationService);
   private errorService = inject(ErrorService);
   private authService = inject(AuthService);
-  private destroyRef = inject(DestroyRef);
 
   ngOnInit() {
-    this.setBreadcrumb();
-    this.translate.onLangChange.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.setBreadcrumb());
     this.load();
   }
 
@@ -59,7 +55,6 @@ export class UserConversationComponent implements OnInit {
       this.failed = true;
     }
     this.loading = false;
-    this.setBreadcrumb();
     this.scrollToEnd();
   }
 
@@ -83,23 +78,57 @@ export class UserConversationComponent implements OnInit {
     this.sending = false;
   }
 
-  private setBreadcrumb() {
-    this.breadcrumb = [
-      { name: this.translate.instant('internalMail.internalMail'), route: `${this.authService.user.role}/conversations` },
-      { name: this.receiverName },
-    ];
+  /** Intro envía y Mayús+Intro salta de línea; con teclado táctil, Intro siempre salta. */
+  onEnter(event: Event) {
+    const { shiftKey, isComposing } = event as KeyboardEvent;
+    if (!shiftKey && !isComposing && matchMedia('(pointer: fine)').matches) {
+      event.preventDefault();
+      this.sendMessage();
+    }
   }
 
-  private get receiverName(): string {
-    if (!this.conversation) {
-      return '';
-    }
+  startsDay(index: number): boolean {
+    const previous = this.messages[index - 1];
+    return !previous || formatDate(previous.createdAt) !== formatDate(this.messages[index].createdAt);
+  }
+
+  /** Los mensajes seguidos de una persona van juntos, con el nombre solo en el primero. */
+  startsGroup(index: number): boolean {
+    return this.startsDay(index) || this.messages[index - 1].sender?._id !== this.messages[index].sender?._id;
+  }
+
+  /** «hoy», «ayer» o la fecha. */
+  formatDayLabel(date: string): string {
+    const lang = this.translate.getCurrentLang() ?? 'es';
+    const days = Math.round((new Date(date).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000);
+    return days >= -1
+      ? new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(days, 'day')
+      : formatDay(date, lang);
+  }
+
+  get conversationsUrl(): string {
+    return `/${this.authService.user.role}/conversations`;
+  }
+
+  /** La otra parte; undefined si es la administración. */
+  get receiver(): any {
     // `participant` es el id con el que participa el usuario; la administración no tiene.
     const { participants, participant } = this.conversation;
-    const receiver = participants.find((item: any) => (item.id?._id ?? null) !== (participant ?? null))?.id;
+    return participants.find((item: any) => (item.id?._id ?? null) !== (participant ?? null))?.id;
+  }
+
+  get receiverName(): string {
+    const { receiver } = this;
     return receiver
       ? receiver.name || getFullName(receiver.attributes)
       : this.translate.instant('user.roles.admin');
+  }
+
+  get receiverAvatar(): string {
+    const { receiver } = this;
+    const image = receiver?.images?.[0];
+    const avatar = receiver?.attributes?.avatar;
+    return avatar?._id ?? avatar ?? image?._id ?? image ?? '';
   }
 
   private scrollToEnd() {

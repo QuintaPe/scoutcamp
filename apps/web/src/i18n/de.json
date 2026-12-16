@@ -169,6 +169,7 @@
     "enterYourAvatar": "Ihr Avatar hochladen"
   },
   "internalMail": {
+    "write": "Nachricht schreiben…",
     "empty": "Noch keine Unterhaltungen.",
     "messages": "Nachrichten",
     "unread": "Ungelesen",
