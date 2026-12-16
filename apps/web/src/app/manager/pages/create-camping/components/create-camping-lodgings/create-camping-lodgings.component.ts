@@ -7,8 +7,8 @@ import {
   viewChild
 } from '@angular/core';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { MatDialog } from '@angular/material/dialog';
-import { PopupComponent } from '@shared/components/popup/popup.component';
+import { MatDialogRef } from '@angular/material/dialog';
+import { PopupService } from '@shared/components/popup/popup.service';
 import {
   FormArray,
   FormBuilder,
@@ -47,7 +47,8 @@ export class CreateCampingLodgingsComponent {
   readonly popupTemplate = viewChild<TemplateRef<any>>('popupTemplate');
 
   protected translate = inject(TranslateService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
+  private popupRef?: MatDialogRef<unknown>;
   private formBuilder = inject(FormBuilder);
   protected errorService = inject(ErrorService);
 
@@ -85,13 +86,12 @@ export class CreateCampingLodgingsComponent {
     const unitValues = units.map((unit: FormGroup) => unit.getRawValue());
     const edited = this.actualLodging;
     this.saved = false;
-    this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant(id ? 'campsite.editLodging' : 'campsite.addLodging'),
-        template: this.popupTemplate(),
-      },
-      width: '80vw',
-    }).afterClosed().subscribe(() => {
+    this.popupRef = this.popupService.open(
+      this.translate.instant(id ? 'campsite.editLodging' : 'campsite.addLodging'),
+      this.popupTemplate(),
+      { width: '860px', form: true },
+    );
+    this.popupRef.afterClosed().subscribe(() => {
       // Al cerrar sin guardar se deshace lo que se haya tocado.
       if (lodging && !this.saved) {
         edited.setValue({ ...values, units: unitValues.map((unit: any) => unitForm(this.formBuilder, unit)) });
@@ -148,7 +148,7 @@ export class CreateCampingLodgingsComponent {
         this.actualLodging.get('_id').setValue(`new.${Math.random()}`);
         this.formArray.push(this.actualLodging);
       }
-      this.dialog.closeAll();
+      this.popupRef?.close();
     }
   }
 
@@ -158,7 +158,7 @@ export class CreateCampingLodgingsComponent {
       (control) => control.value._id === this.actualLodging.get('_id').value
     );
     this.formArray.removeAt(lodging);
-    this.dialog.closeAll();
+    this.popupRef?.close();
   }
 
   handleAddUnit(number: number) {

@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BookingStatusComponent } from '@app/camping/components/booking-status/booking-status.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
-import { daysBetweenDates, formatNumber } from '@utils/functions';
+import { daysBetweenDates, formatDay, formatNumber } from '@utils/functions';
 import environment from 'src/environments/environment';
 
 /** Reserva en la lista de quien la ha hecho. */
@@ -54,8 +54,6 @@ export class BookingCardComponent {
   }
 
   formatDay(date: string): string {
-    return new Intl.DateTimeFormat(this.translate.getCurrentLang() ?? 'es', {
-      weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
-    }).format(new Date(date));
+    return formatDay(date, this.translate.getCurrentLang() ?? 'es');
   }
 }

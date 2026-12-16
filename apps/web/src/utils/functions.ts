@@ -84,3 +84,8 @@ export function formatNumber(x: number | string, opts: any = {}) {
 export function getFullName(user: any) {
   return `${user?.firstname || ''} ${user?.lastname || ''}`;
 }
+
+/** Fecha corta con el día de la semana: «lun, 4 ene 2027». */
+export function formatDay(date: string | Date, lang: string = 'es'): string {
+  return new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date));
+}

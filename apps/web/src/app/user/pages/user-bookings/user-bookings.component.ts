@@ -1,5 +1,4 @@
 import { Component, OnInit, inject, TemplateRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
 import { CampingService } from '@app/camping/services/camping.service';
@@ -7,7 +6,7 @@ import { CAMPINGS_ROUTES, USER_ROUTES } from '@app/core/routes';
 import { ErrorService } from '@app/core/services/errors.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
-import { PopupComponent } from '@app/shared/components/popup/popup.component';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import { UserService } from '@app/user/services/user.service';
 import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -35,7 +34,7 @@ export class UserBookingsComponent implements OnInit {
   protected translate = inject(TranslateService);
   protected userService = inject(UserService);
   protected authService = inject(AuthService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
   private dialogService = inject(DialogService);
   protected campingService = inject(CampingService);
   private conversationService = inject(ConversationService);
@@ -76,13 +75,10 @@ export class UserBookingsComponent implements OnInit {
 
   showBookInfo = (row: any) => {
     this.actualBooking = row;
-    this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('campsite.viewBooking'),
-        template: this.popupInfoTemplate(),
-      },
-      width: '80vw',
-    });
+    this.popupService.open(
+      this.translate.instant('campsite.bookingData'),
+      this.popupInfoTemplate(),
+    );
   }
 
   cancelBooking = async (row: any) => {
@@ -97,13 +93,11 @@ export class UserBookingsComponent implements OnInit {
     this.actualBooking = row;
     this.rating = row.relation?.review?.rating || 1;
     this.review = row.relation?.review?.review || '';
-    this.popupRef = this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant(row?.relation?.review ? 'campsite.yourReview' : 'campsite.addReview'),
-        template: this.popupRatingTemplate(),
-      },
-      width: '80vw',
-    });
+    this.popupRef = this.popupService.open(
+      this.translate.instant(row?.relation?.review ? 'campsite.yourReview' : 'campsite.addReview'),
+      this.popupRatingTemplate(),
+      { form: !row.relation?.review },
+    );
   }
 
   async sendReview() {

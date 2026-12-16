@@ -1,11 +1,12 @@
 import { Component, inject, TemplateRef, OnInit, ChangeDetectionStrategy, viewChild } from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { User } from '@app/core/models/user';
 import { ADMIN_ROUTES } from '@app/core/routes';
 import { userMedia } from '@app/camping/components/booking-columns';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import { PopupComponent } from '@app/shared/components/popup/popup.component';
 import { UserService } from '@app/user/services/user.service';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -30,7 +31,7 @@ export class AdminUsersComponent implements OnInit {
   private conversationService = inject(ConversationService);
   private translate = inject(TranslateService);
   private dialogService = inject(DialogService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
   public dialogRef: MatDialogRef<PopupComponent>;
   private router = inject(Router);
 
@@ -95,13 +96,11 @@ export class AdminUsersComponent implements OnInit {
 
   openEditPopup(user: User) {
     this.editUser = user;
-    this.dialogRef = this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('user.modifyProfile'),
-        template: this.editUserTemplate(),
-      },
-      width: '80vw',
-    });
+    this.dialogRef = this.popupService.open(
+      this.translate.instant('user.modifyProfile'),
+      this.editUserTemplate(),
+      { width: '860px', form: true },
+    );
   }
 
   onUserEdited() {

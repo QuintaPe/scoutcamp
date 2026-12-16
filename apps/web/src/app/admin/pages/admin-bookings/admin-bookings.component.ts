@@ -1,7 +1,6 @@
 import { Component, OnInit, inject, TemplateRef, ChangeDetectionStrategy, viewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '@app/auth/services/auth.service';
-import { PopupComponent } from '@app/shared/components/popup/popup.component';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import { UserService } from '@app/user/services/user.service';
 import { bookingColumns, campingMedia } from '@app/camping/components/booking-columns';
 import { BookingDetailComponent } from '@app/camping/components/booking-detail/booking-detail.component';
@@ -22,7 +21,7 @@ export class AdminBookingsComponent implements OnInit {
   protected translate = inject(TranslateService);
   protected userService = inject(UserService);
   protected authService = inject(AuthService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
   protected actualBooking: any = null;
   readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
 
@@ -68,12 +67,9 @@ export class AdminBookingsComponent implements OnInit {
 
   showBookInfo = (id: string, row: any) => {
     this.actualBooking = row;
-    this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('campsite.viewBooking'),
-        template: this.popupInfoTemplate(),
-      },
-      width: '80vw',
-    });
+    this.popupService.open(
+      this.translate.instant('campsite.bookingData'),
+      this.popupInfoTemplate(),
+    );
   }
 }

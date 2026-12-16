@@ -92,7 +92,7 @@ export class CampingManagementTableComponent implements OnInit {
 
   showBookInfo = (id: string, row: any) => {
     this.actualBooking = row;
-    const title = this.translate.instant('campsite.viewBooking')
+    const title = this.translate.instant('campsite.bookingData')
     this.popupService.open(title, this.popupInfoTemplate());
   }
 

@@ -8,8 +8,7 @@ import {
   viewChild
 } from '@angular/core';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { PopupComponent } from '@app/shared/components/popup/popup.component';
-import { MatDialog } from '@angular/material/dialog';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import { ErrorService } from '@app/core/services/errors.service';
 import { CampingService } from '@app/camping/services/camping.service';
 import { ReviewRowComponent } from './component/review-row/review-row.component';
@@ -26,7 +25,7 @@ export class CampingViewReviewsComponent implements OnInit {
   @Input() camping: string = '';
 
   private translate = inject(TranslateService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
   protected campingService = inject(CampingService);
   private errorService = inject(ErrorService);
 
@@ -66,13 +65,11 @@ export class CampingViewReviewsComponent implements OnInit {
   openReviewsPopup() {
     this.page = 0;
     this.reviewsPopup = [];
-    this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('campsite.reviews'),
-        template: this.reviewsTemplate(),
-      },
-      width: '80vw',
-    });
+    this.popupService.open(
+      this.translate.instant('campsite.reviews'),
+      this.reviewsTemplate(),
+      { width: '800px' },
+    );
     this.fetchReviews();
   }
 }

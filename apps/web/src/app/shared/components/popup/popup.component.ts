@@ -19,12 +19,6 @@ export class PopupComponent {
     template: TemplateRef<any>;
 }>(MAT_DIALOG_DATA);
 
-  constructor() {
-    const dialogRef = this.dialogRef;
-
-    dialogRef.disableClose = true;
-  }
-
   close(res: boolean) {
     this.dialogRef.close(res);
   }

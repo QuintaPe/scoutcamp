@@ -21,6 +21,11 @@ export class DialogComponent {
   constructor() {
     const dialogRef = this.dialogRef;
 
+    // La espera bloquea la pantalla hasta que acaba la petición.
+    if (this.data.type === 'loading') {
+      dialogRef.disableClose = true;
+      return;
+    }
     dialogRef.backdropClick().subscribe(() => {
       dialogRef.close(false);
     })

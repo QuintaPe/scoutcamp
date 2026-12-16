@@ -8,8 +8,7 @@ import {
   viewChild
 } from '@angular/core';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { PopupComponent } from '@app/shared/components/popup/popup.component';
-import { MatDialog } from '@angular/material/dialog';
+import { PopupService } from '@app/shared/components/popup/popup.service';
 import environment from 'src/environments/environment';
 import { ButtonComponent } from '../../../../../shared/components/button/button.component';
 import { ImageViewerComponent } from '../../../../../shared/components/image-viewer/image-viewer.component';
@@ -25,7 +24,7 @@ export class CampingViewGalleyComponent implements OnChanges {
   @Input() images!: any[];
 
   private translate = inject(TranslateService);
-  protected dialog = inject(MatDialog);
+  private popupService = inject(PopupService);
 
   readonly galleryTemplate = viewChild<TemplateRef<any>>('galleryTemplate');
 
@@ -48,12 +47,10 @@ export class CampingViewGalleyComponent implements OnChanges {
   }
 
   openGalleryPopup() {
-    this.dialog.open(PopupComponent, {
-      data: {
-        headerText: this.translate.instant('campsite.gallery'),
-        template: this.galleryTemplate()
-      },
-      width: '80vw',
-    });
+    this.popupService.open(
+      this.translate.instant('campsite.gallery'),
+      this.galleryTemplate(),
+      { width: '1100px' },
+    );
   }
 }
