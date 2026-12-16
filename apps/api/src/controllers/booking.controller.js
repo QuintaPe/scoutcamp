@@ -137,7 +137,8 @@ bookingController.changeBookingStatus = async (req, res) => {
     status: i18n.__(status),
   });
 
-  res.json(booking);
+  // Sin el campamento entero: lleva el contacto, que no siempre puede verse.
+  res.json(booking.depopulate('camping'));
 };
 
 export default bookingController;

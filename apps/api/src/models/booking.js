@@ -64,7 +64,15 @@ BookingSchema.statics.getUserBookings = async function (user, opts) {
   };
   let campingRelations = await CampingRelation.search(['camping', 'favorite', 'review'], relationFilters, 0);
   campingRelations = arrayToObj(campingRelations.items, 'camping');
-  bookings.items = bookings.items.map(book => ({ ...book, relation: campingRelations[book.camping?._id]}));
+  bookings.items = bookings.items.map((book) => {
+    const relation = campingRelations[book.camping?._id];
+    if (!book.camping || book.status === 'accepted') {
+      return { ...book, relation };
+    }
+    // El contacto del campamento solo se da con la reserva aceptada.
+    const { contactInformation, ...camping } = book.camping;
+    return { ...book, camping, relation };
+  });
   return bookings;
 };
 

@@ -37,12 +37,17 @@ campingController.getAvailableCampings = async (req, res) => {
 };
 
 campingController.getCamping = async (req, res) => {
-  res.json(await findCamping(req.params.id));
+  // El contacto solo se da con la reserva aceptada.
+  const { contactInformation, ...camping } = await findCamping(req.params.id);
+  res.json(camping);
 };
 
 // Campamento con sus alojamientos y las unidades de cada uno.
 campingController.getFullCamping = async (req, res) => {
   const camping = await findCamping(req.params.id);
+  if (req.user.role !== 'admin' && !camping.owner?.equals(req.user._id)) {
+    delete camping.contactInformation;
+  }
   const lodgings = await CampingLodging.find({ camping: camping._id });
   const units = await CampingUnit.find({ lodging: { $in: lodgings.map((l) => l._id) } });
   // toJSON para conservar los virtuals (id) igual que antes.

@@ -240,7 +240,7 @@ campingSchema.statics.getCampings = async function (page, size, user, opts) {
   const limit = +size || 10000;
   filters.push(
     // relations lleva datos de otros usuarios (quién lo tiene en favoritos).
-    { $unset: ['units', 'bookingInfo', 'relations'] },
+    { $unset: ['units', 'bookingInfo', 'relations', 'contactInformation'] },
     // Página y total de resultados en una sola consulta.
     {
       $facet: {
