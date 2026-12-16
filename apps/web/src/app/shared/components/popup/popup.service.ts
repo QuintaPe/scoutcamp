@@ -15,6 +15,7 @@ export class PopupService {
   open(headerText: string, template: TemplateRef<any>, { width = '560px', form = false }: PopupOptions = {}): MatDialogRef<PopupComponent> {
     return this.dialog.open(PopupComponent, {
       data: { headerText, template },
+      ariaLabel: headerText,
       width,
       maxWidth: 'calc(100vw - 32px)',
       disableClose: form,

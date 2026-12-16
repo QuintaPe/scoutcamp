@@ -1,12 +1,13 @@
 @use 'colors' as *;
 @use 'variables' as *;
+@use 'breakpoints' as *;
 
 .language-button {
   display: flex;
   align-items: center;
   gap: 4px;
   height: 44px;
-  padding: 0 8px 0 12px;
+  padding: 0 8px 0 10px;
   border: 1px solid $borderGrey;
   border-radius: $borderRadiusLight;
   background: none;
@@ -28,29 +29,34 @@
     color: $svgColor;
     font-size: 18px;
   }
-  .globe {
-    width: 20px;
-    height: 20px;
-    margin-right: 2px;
-    color: $primary;
-    font-size: 20px;
+  img {
+    margin-right: 4px;
   }
+}
+
+img {
+  width: 24px;
+  height: 24px;
 }
 
 .language-option {
   display: flex;
   align-items: center;
   gap: 12px;
-  .code {
-    width: 24px;
-    color: $textColorLight;
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
   .material-icons {
     margin-left: auto;
     color: $primary;
     font-size: 20px;
+  }
+}
+
+// En el móvil basta con la bandera.
+@media (max-width: $breakpoint-sm) {
+  .language-button {
+    gap: 0;
+    padding: 0 6px;
+    > span {
+      display: none;
+    }
   }
 }

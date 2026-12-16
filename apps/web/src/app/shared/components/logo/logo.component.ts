@@ -20,6 +20,11 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         display: none;
       }
     }
+    @media (max-width: 380px) {
+      span {
+        display: none;
+      }
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

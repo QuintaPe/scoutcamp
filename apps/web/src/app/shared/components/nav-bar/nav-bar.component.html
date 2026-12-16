@@ -4,11 +4,13 @@
     <app-logo [compact]="!authService.user" />
   </a>
 
-  <nav class="links" [attr.aria-label]="'common.mainMenu' | translate">
-    @for (link of links; track link.url) {
-      <a [routerLink]="link.url" routerLinkActive="active" ariaCurrentWhenActive="page">{{ link.label | translate }}</a>
-    }
-  </nav>
+  @if (links.length) {
+    <nav class="links" [attr.aria-label]="'common.mainMenu' | translate">
+      @for (link of links; track link.url) {
+        <a [routerLink]="link.url" routerLinkActive="active" ariaCurrentWhenActive="page">{{ link.label | translate }}</a>
+      }
+    </nav>
+  }
 
   <div class="actions">
     <app-language-selector />
@@ -24,9 +26,10 @@
         type="button"
         class="profile-button"
         [matMenuTriggerFor]="userMenu"
-        [attr.aria-label]="'common.userMenu' | translate"
+        [attr.title]="'common.userMenu' | translate"
         >
         <app-avatar
+          aria-hidden="true"
           [title]="user.attributes.firstname"
           [size]="32"
           [src]="user.attributes.avatar?._id ?? ''"

@@ -7,14 +7,14 @@
   overflow: hidden;
   background-color: var(--color-primary-deep);
   color: $onPrimary;
-  // La escena se funde con el fondo por el lado del texto.
+  // La escena va centrada, como el contenido: la tienda queda siempre sobre el
+  // buscador. Se atenúa por el lado del texto.
   &::before {
     content: '';
     position: absolute;
-    inset: 0 0 0 auto;
-    aspect-ratio: 1600 / 700;
+    inset: 0;
     background: url('/assets/svg/camp-wide.svg') center / cover no-repeat;
-    mask-image: linear-gradient(90deg, transparent 5%, rgb(0 0 0 / 35%) 35%, #000 60%);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 35%) calc(50% - 200px), #000 calc(50% + 120px));
   }
 }
 
@@ -89,6 +89,14 @@
   p {
     margin: 0;
     color: $textColorLight;
+  }
+}
+
+// Con menos ancho, la tienda se acerca al centro y sube sobre el buscador.
+@media (max-width: $breakpoint-lg - 0.02px) {
+  .hero::before {
+    bottom: 48px;
+    background-position-x: calc(50% - 140px);
   }
 }
 

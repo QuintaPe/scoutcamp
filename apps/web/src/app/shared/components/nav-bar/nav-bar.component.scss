@@ -175,9 +175,18 @@ header {
     gap: 6px;
   }
   // En el móvil el correo ya está en la barra inferior y en el menú de usuario.
-  .mail-link,
-  .profile-button .name {
+  .mail-link {
     display: none;
+  }
+  // Sin sitio para el nombre, pero se sigue leyendo en voz alta.
+  .profile-button {
+    position: relative;
+    .name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
   }
 }
 
