@@ -65,11 +65,9 @@ header {
   display: flex;
   flex-shrink: 0;
   border-radius: $borderRadiusLight;
-  img {
-    height: 52px;
-  }
-  .logo-small {
-    display: none;
+  color: $primary;
+  &:hover {
+    text-decoration: none;
   }
 }
 
@@ -148,17 +146,6 @@ header {
   // En el móvil el correo ya está en la barra inferior y en el menú de usuario.
   .mail-link {
     display: none;
-  }
-}
-
-@media (max-width: $breakpoint-sm) {
-  .logo {
-    .logo-full {
-      display: none;
-    }
-    .logo-small {
-      display: block;
-    }
   }
 }
 

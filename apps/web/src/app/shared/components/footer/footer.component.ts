@@ -4,13 +4,14 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@auth/services/auth.service';
 import { NAV_ITEMS } from '@app/core/navigation';
 import { AUTH_ROUTES } from '@app/core/routes';
+import { LogoComponent } from '@shared/components/logo/logo.component';
 
 @Component({
     selector: 'app-footer',
     templateUrl: './footer.component.html',
     styleUrl: './footer.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLink, TranslatePipe]
+    imports: [LogoComponent, RouterLink, TranslatePipe]
 })
 export class FooterComponent {
   protected readonly authService = inject(AuthService);

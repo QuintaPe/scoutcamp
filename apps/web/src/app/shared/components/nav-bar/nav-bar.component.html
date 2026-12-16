@@ -1,8 +1,7 @@
 <header>
   <div class="nav-bar" [class.wide]="wide">
   <a class="logo" [routerLink]="homeUrl" aria-label="ScoutCamp">
-    <img class="logo-full" src="assets/svg/logo-text.svg" alt="" />
-    <img class="logo-small" src="assets/svg/logo-no-text.svg" alt="" />
+    <app-logo [compact]="!authService.user" />
   </a>
 
   <nav class="links" [attr.aria-label]="'common.mainMenu' | translate">

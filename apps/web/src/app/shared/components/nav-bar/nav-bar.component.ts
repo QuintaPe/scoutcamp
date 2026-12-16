@@ -10,13 +10,14 @@ import { NAV_ITEMS } from '@app/core/navigation';
 import { AUTH_ROUTES, CAMPINGS_ROUTES, USER_ROUTES } from '@app/core/routes';
 import { USER_ROLE } from '@utils/constants';
 import { LanguageSelectorComponent } from '../language-selector/language-selector.component';
+import { LogoComponent } from '@shared/components/logo/logo.component';
 
 @Component({
     selector: 'app-nav-bar',
     templateUrl: './nav-bar.component.html',
     styleUrl: './nav-bar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [
+    imports: [LogoComponent, 
       ButtonComponent,
       AvatarComponent,
       RouterLink,

@@ -75,26 +75,18 @@
   }
 
   .auth-aside {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-    padding: 40px;
-    background-color: var(--color-primary-deep);
+    padding: 64px 48px;
+    background: url('/assets/svg/camp-tall.svg') center bottom / cover no-repeat var(--color-primary-deep);
     color: $onPrimary;
-    img {
-      width: min(380px, 80%);
-      height: auto;
-    }
     p {
-      max-width: 18ch;
+      position: sticky;
+      top: calc(var(--header-height) + 64px);
+      max-width: 14ch;
       margin: 0;
       font-family: var(--font-title);
-      font-size: 28px;
+      font-size: clamp(30px, 3.2vw, 44px);
       font-weight: 700;
-      line-height: 1.15;
-      text-align: center;
+      line-height: 1.1;
     }
   }
 }
