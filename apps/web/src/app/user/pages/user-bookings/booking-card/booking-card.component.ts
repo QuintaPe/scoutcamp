@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BookingStatusComponent } from '@app/camping/components/booking-status/booking-status.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
+import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
 import { daysBetweenDates, formatDay, formatNumber } from '@utils/functions';
 import environment from 'src/environments/environment';
 
@@ -13,10 +14,12 @@ import environment from 'src/environments/environment';
     templateUrl: './booking-card.component.html',
     styleUrl: './booking-card.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLink, MatIconModule, BookingStatusComponent, ButtonComponent, TranslatePipe]
+    imports: [RouterLink, MatIconModule, BookingStatusComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
 })
 export class BookingCardComponent {
-  @Input({ required: true }) booking: any;
+  /** Obligatoria salvo en la ficha de espera. */
+  @Input() booking: any;
+  @Input() loading = false;
   readonly view = output<void>();
   readonly chat = output<void>();
   readonly review = output<void>();

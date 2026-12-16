@@ -6,14 +6,15 @@
       <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="load()" />
     </div>
   } @else if (!groups) {
-    <div class="list" aria-hidden="true">
+    <h2 aria-hidden="true"><app-skeleton width="120px" height="20px" /></h2>
+    <div class="list">
       @for (i of [1, 2, 3]; track i) {
-        <app-skeleton height="210px" />
+        <app-booking-card [loading]="true" />
       }
     </div>
   } @else {
     @for (group of groups; track group.title) {
-      <section>
+      <section class="appear">
         <h2>{{ group.title | translate }} <span>{{ group.bookings.length }}</span></h2>
         <div class="list">
           @for (booking of group.bookings; track booking._id) {

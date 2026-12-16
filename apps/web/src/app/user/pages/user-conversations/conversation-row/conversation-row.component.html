@@ -1,9 +1,13 @@
 @if (loading) {
   <div class="conversation-row" aria-hidden="true">
-    <app-skeleton width="45px" height="45px" />
+    <app-skeleton variant="circular" width="45px" height="45px" />
     <div class="content">
-      <app-skeleton width="50%" />
-      <app-skeleton width="90%" height="12px" />
+      <div class="heading">
+        <app-skeleton width="170px" height="16px" />
+        <app-skeleton width="70px" height="14px" />
+      </div>
+      <app-skeleton width="30%" height="14px" />
+      <app-skeleton width="60%" height="14px" />
     </div>
   </div>
 } @else {

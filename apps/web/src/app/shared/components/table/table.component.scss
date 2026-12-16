@@ -20,6 +20,23 @@ mat-paginator {
   @include simpleScrollbar;
 }
 
+// Al cambiar de página u orden, las filas de antes esperan atenuadas a las nuevas.
+.refreshing {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.2s 0.15s;
+}
+
+.media-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  div {
+    display: grid;
+    gap: 8px;
+  }
+}
+
 .cell {
   display: flex;
   align-items: center;

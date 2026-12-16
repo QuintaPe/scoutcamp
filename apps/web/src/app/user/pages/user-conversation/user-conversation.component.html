@@ -1,5 +1,7 @@
 <app-panel [breadcrumb]="breadcrumb">
-  @if (conversation && conversation.status !== 'pending' && subject) {
+  @if (loading) {
+    <p class="subject"><app-skeleton class="subject-line" width="180px" height="16px" /></p>
+  } @else if (conversation && conversation.status !== 'pending' && subject) {
     <p class="subject">{{ subject }}</p>
   }
 

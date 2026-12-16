@@ -1,7 +1,7 @@
 <div class="table-responsive">
   @if (mode === 'component') {
-    @if (rows().total && !loading && !failed) {
-      <div [class.rows-grid]="grid">
+    @if (rows().total && !showSkeleton && !failed) {
+      <div class="appear" [class.rows-grid]="grid" [class.refreshing]="loading" [attr.aria-busy]="loading">
         @for (row of rows().items; track row; let i = $index) {
           <ng-template
             [ngComponentOutlet]="rowComponent"
@@ -11,7 +11,7 @@
         }
       </div>
     }
-    @if (loading) {
+    @if (showSkeleton) {
       <div [class.rows-grid]="grid">
         @for (i of skeletonRows; track i) {
           <ng-template
@@ -49,10 +49,10 @@
             }
           </tr>
         </thead>
-        <tbody>
-          @if (!loading && !failed) {
+        <tbody [class.refreshing]="loading" [attr.aria-busy]="loading">
+          @if (!showSkeleton && !failed) {
             @for (row of rows().items; track row; let i = $index) {
-              <tr (click)="onClickRow.emit(row)" [class.cursor-pointer]="clickableRows">
+              <tr class="appear" (click)="onClickRow.emit(row)" [class.cursor-pointer]="clickableRows">
                 @for (column of columns; track column) {
                   <td [attr.data-label]="column.name" [class]="column.type ?? ''">
                     <div class="cell">
@@ -89,12 +89,26 @@
               </tr>
             }
           }
-          @if (loading) {
+          @if (showSkeleton) {
             @for (i of skeletonRows; track i) {
               <tr>
                 @for (column of columns; track column) {
-                  <td>
-                    <app-skeleton />
+                  <td [class]="column.type ?? ''">
+                    @switch (column.type) {
+                      @case ('media') {
+                        <div class="media-skeleton">
+                          <app-skeleton width="56px" height="56px" />
+                          <div>
+                            <app-skeleton width="140px" height="16px" />
+                            <app-skeleton width="90px" height="14px" />
+                          </div>
+                        </div>
+                      }
+                      @case ('menu') {}
+                      @default {
+                        <app-skeleton width="90px" height="16px" />
+                      }
+                    }
                   </td>
                 }
               </tr>

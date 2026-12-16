@@ -8,7 +8,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 })
 export class SkeletonComponent {
   @Input() class: String = '';
-  @Input() animation: String = 'wave';
+  @Input() animation: String = 'pulse';
   @Input() width: String | number = '100%';
   @Input() height: String = '15px';
   @Input() variant: String = 'rectangular';

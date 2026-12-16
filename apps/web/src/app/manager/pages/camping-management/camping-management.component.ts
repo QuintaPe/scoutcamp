@@ -33,7 +33,7 @@ export class CampingManagementComponent implements OnInit {
 
     this.breadcrumb = [
       { name: this.translate.instant('campsite.campsites'), route: MANAGER_ROUTES.CAMPINGS.url },
-      { name: this.name || this.tabs[this.actualTab] },
+      { name: this.name },
     ];
   }
 
@@ -45,10 +45,12 @@ export class CampingManagementComponent implements OnInit {
   ngOnInit(): void {
     this.setTabs();
     this.translate.onLangChange.subscribe(() => this.setTabs());
-    // Si falla, el título se queda con el nombre de la pestaña.
     this.campingService.getCamping(this.id).then(({ name }) => {
       this.name = name;
       this.setTabs();
-    }, () => {});
+    }, () => {
+      this.name = this.translate.instant('campsite.campsite');
+      this.setTabs();
+    });
   }
 }

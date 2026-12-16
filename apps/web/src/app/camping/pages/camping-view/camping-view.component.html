@@ -1,7 +1,34 @@
 <div class="camping-view">
   @if (loading) {
-    <app-skeleton width="50%" height="40px" />
-    <app-skeleton class="photo-loader" height="420px" />
+    <div aria-hidden="true">
+      <header>
+        <h1><app-skeleton width="min(420px, 80%)" height="1.2em" /></h1>
+        <p><app-skeleton width="220px" height="1.5em" /></p>
+      </header>
+      <div class="photos">
+        @for (i of [1, 2, 3, 4, 5]; track i) {
+          <app-skeleton variant="square" height="100%" />
+        }
+      </div>
+      <div class="columns">
+        <div class="details">
+          @for (i of [1, 2]; track i) {
+            <section class="lines">
+              <app-skeleton width="180px" height="24px" />
+              <app-skeleton width="95%" />
+              <app-skeleton width="88%" />
+              <app-skeleton width="55%" />
+            </section>
+          }
+        </div>
+        <div class="booking-box">
+          <app-skeleton width="55%" height="24px" />
+          <app-skeleton height="56px" />
+          <app-skeleton height="64px" />
+          <app-skeleton height="64px" />
+        </div>
+      </div>
+    </div>
   } @else if (!camping) {
     <div class="state" role="alert">
       <mat-icon aria-hidden="true">cloud_off</mat-icon>

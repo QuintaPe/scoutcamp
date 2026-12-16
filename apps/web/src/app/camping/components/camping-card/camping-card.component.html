@@ -1,10 +1,15 @@
 @if (loading) {
   <div class="card" [class.wide]="wide" aria-hidden="true">
-    <app-skeleton class="photo" height="100%" />
+    <div class="photo"><app-skeleton class="fill" variant="square" height="100%" /></div>
     <div class="body">
-      <app-skeleton width="70%" height="20px" />
-      <app-skeleton width="45%" />
-      <app-skeleton width="90%" />
+      <app-skeleton class="line" width="60%" height="20px" />
+      <app-skeleton class="line" width="35%" height="14px" />
+      <app-skeleton class="line" width="95%" height="14px" />
+      <app-skeleton class="line" width="70%" height="14px" />
+      <div class="footer">
+        <app-skeleton width="48px" height="16px" />
+        <app-skeleton width="120px" height="18px" />
+      </div>
     </div>
   </div>
 } @else {

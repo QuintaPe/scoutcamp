@@ -13,7 +13,11 @@
   }
   @if (title || breadcrumb?.length) {
     <div class="panel-head">
-      <h1 class="panel-title">{{ title || breadcrumb.at(-1).name }}</h1>
+      <h1 class="panel-title">@if (title || breadcrumb.at(-1).name; as text) {
+        {{ text }}
+      } @else {
+        <app-skeleton width="260px" height="1.1em" />
+      }</h1>
       <ng-content select="[panelAction]" />
     </div>
   }

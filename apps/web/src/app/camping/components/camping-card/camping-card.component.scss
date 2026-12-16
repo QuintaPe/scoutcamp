@@ -50,6 +50,15 @@
   }
 }
 
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.line {
+  padding: 3px 0;
+}
+
 .body {
   display: flex;
   flex: 1;

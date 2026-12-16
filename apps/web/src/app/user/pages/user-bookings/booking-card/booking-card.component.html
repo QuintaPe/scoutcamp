@@ -1,3 +1,33 @@
+@if (loading) {
+  <article aria-hidden="true">
+    <div class="photo"><app-skeleton class="fill" variant="square" height="100%" /></div>
+    <div class="data">
+      <div class="heading">
+        <div>
+          <app-skeleton class="line" width="200px" height="22px" />
+          <app-skeleton class="line" width="90px" />
+        </div>
+        <app-skeleton width="84px" height="28px" />
+      </div>
+      <dl>
+        @for (width of ['110px', '110px', '90px']; track $index) {
+          <div>
+            <app-skeleton class="line" width="80px" height="14px" />
+            <app-skeleton class="line" [width]="width" height="16px" />
+          </div>
+        }
+        <div class="price">
+          <app-skeleton class="line" width="80px" height="14px" />
+          <app-skeleton class="line" width="80px" height="18px" />
+        </div>
+      </dl>
+      <div class="actions">
+        <app-skeleton width="118px" height="44px" />
+        <app-skeleton width="170px" height="16px" />
+      </div>
+    </div>
+  </article>
+} @else {
 <article>
   <div class="photo">
     @if (image && !imageFailed) {
@@ -66,3 +96,4 @@
     </div>
   </div>
 </article>
+}

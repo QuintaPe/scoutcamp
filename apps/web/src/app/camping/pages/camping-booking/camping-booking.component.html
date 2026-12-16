@@ -7,9 +7,25 @@
       <app-button color="secondary" icon="refresh" [text]="'common.retry' | translate" (onClick)="load()" />
     </div>
   } @else if (loading) {
-    <div class="columns">
-      <app-skeleton height="320px" />
-      <app-skeleton height="420px" />
+    <div class="columns" aria-hidden="true">
+      <div class="card">
+        <app-skeleton width="60%" height="24px" />
+        <div class="fields">
+          @for (i of [1, 2, 3, 4]; track i) {
+            <app-skeleton height="56px" />
+          }
+        </div>
+      </div>
+      <div class="card summary">
+        <div class="camping">
+          <app-skeleton width="96px" height="72px" />
+          <app-skeleton width="160px" height="22px" />
+        </div>
+        <app-skeleton height="44px" />
+        <app-skeleton width="70%" />
+        <app-skeleton height="80px" />
+        <app-skeleton height="44px" />
+      </div>
     </div>
   } @else {
     <form class="columns" [formGroup]="form" (ngSubmit)="createBooking()">

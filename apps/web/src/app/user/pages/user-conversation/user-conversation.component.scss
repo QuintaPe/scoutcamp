@@ -8,6 +8,11 @@
   color: $textColorLight;
 }
 
+.subject-line {
+  display: block;
+  padding: 4px 0;
+}
+
 // Verde suave propio; solo se desplazan los mensajes.
 .chat {
   display: flex;

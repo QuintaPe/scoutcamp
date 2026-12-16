@@ -108,7 +108,12 @@ export class TableComponent implements OnInit, OnChanges {
   };
 
   get skeletonRows(): number[] {
-    return Array.from({ length: Math.min(this.actualPageSize || 5, 10) }, (_, i) => i);
+    return Array.from({ length: Math.min(this.actualPageSize || 5, this.grid ? 6 : 4) }, (_, i) => i);
+  }
+
+  /** Solo la primera vez: después se mantienen las filas hasta que llegan las nuevas. */
+  get showSkeleton(): boolean {
+    return this.loading && !this.rows().items.length;
   }
 
   get isEmpty(): boolean {

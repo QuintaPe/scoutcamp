@@ -34,6 +34,16 @@ article {
   }
 }
 
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.line {
+  display: block;
+  padding: 4px 0;
+}
+
 .data {
   flex: 1;
   min-width: 0;
