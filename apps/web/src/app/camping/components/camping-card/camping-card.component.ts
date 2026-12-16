@@ -34,6 +34,8 @@ export class CampingCardComponent {
   @Input() entryDate = '';
   @Input() exitDate = '';
   @Input() loading = false;
+  /** A lo ancho, con la foto a la izquierda; en el móvil, como las demás. */
+  @Input() wide = false;
 
   protected imageFailed = false;
 

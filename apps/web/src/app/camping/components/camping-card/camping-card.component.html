@@ -1,5 +1,5 @@
 @if (loading) {
-  <div class="card" aria-hidden="true">
+  <div class="card" [class.wide]="wide" aria-hidden="true">
     <app-skeleton class="photo" height="100%" />
     <div class="body">
       <app-skeleton width="70%" height="20px" />
@@ -8,7 +8,7 @@
     </div>
   </div>
 } @else {
-  <article class="card">
+  <article class="card" [class.wide]="wide">
     <div class="photo">
       @if (image && !imageFailed) {
         <img [src]="image" alt="" loading="lazy" (error)="imageFailed = true" />

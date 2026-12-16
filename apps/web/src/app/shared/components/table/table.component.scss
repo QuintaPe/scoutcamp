@@ -12,11 +12,10 @@ mat-paginator {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
   gap: 24px;
-  margin: -4px;
-  padding: 4px; // deja sitio a la sombra y al anillo de foco
 }
 
-.table-responsive {
+// Solo las tablas se desplazan a lo ancho: en las fichas cortaría la sombra.
+.scroll {
   overflow-x: auto;
   @include simpleScrollbar;
 }

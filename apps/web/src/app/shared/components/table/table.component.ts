@@ -177,6 +177,11 @@ export class TableComponent implements OnInit, OnChanges {
       : row[columnField];
   };
 
+  /** Fila de espera, con la misma forma que las de verdad. */
+  skeletonInputs(id: number) {
+    return { ...this.externalInputs, _id: id, loading: true };
+  }
+
   rowInputs(row: any) {
     const auxInputs: {[key: string]: any} = {}
     this.componentInputs.forEach(input => {

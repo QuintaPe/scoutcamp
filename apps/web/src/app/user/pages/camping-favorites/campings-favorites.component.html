@@ -1,7 +1,7 @@
 <app-panel [title]="'campsite.favorites' | translate">
   <app-table
     mode="component"
-    [grid]="true"
+    [externalInputs]="{ wide: true }"
     [rowComponent]="cardComponent"
     [componentInputs]="componentInputs"
     [fetch]="getFavoriteCampings"

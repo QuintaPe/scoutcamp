@@ -16,7 +16,7 @@
         @for (i of skeletonRows; track i) {
           <ng-template
             [ngComponentOutlet]="rowComponent"
-            [ndcDynamicInputs]="{ _id: i, loading: true }"
+            [ndcDynamicInputs]="skeletonInputs(i)"
             />
         }
       </div>
@@ -25,7 +25,7 @@
   }
 
   @if (mode === 'row') {
-    <div>
+    <div class="scroll">
       <table class="table">
         <thead>
           <tr>

@@ -1,5 +1,6 @@
 @use 'colors' as *;
 @use 'variables' as *;
+@use 'breakpoints' as *;
 
 :host {
   display: block;
@@ -136,5 +137,44 @@
   font-size: 14px;
   strong {
     font-size: 17px;
+  }
+}
+
+.wide {
+  height: auto;
+  margin-bottom: 16px;
+}
+
+@media (min-width: $breakpoint-md) {
+  .wide {
+    flex-direction: row;
+    .photo {
+      flex: 0 0 280px;
+      aspect-ratio: auto;
+      min-height: 200px;
+      img {
+        position: absolute;
+        inset: 0;
+      }
+    }
+    .body {
+      min-width: 0;
+      padding: 20px 24px;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .place,
+    .description {
+      font-size: 15px;
+    }
+    .footer {
+      padding-top: 16px;
+      border-top: 1px solid $borderGrey;
+    }
+    .price strong {
+      font-size: 20px;
+    }
   }
 }
