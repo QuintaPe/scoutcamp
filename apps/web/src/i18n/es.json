@@ -343,7 +343,7 @@
     "hidePassword": "Ocultar contraseña",
     "login": "Inicia sesión",
     "createAccount": "Crear una cuenta",
-    "createManagerAccount": "Crear una cuenta manager",
+    "createManagerAccount": "Crear una cuenta de gestor",
     "logout": "Cerrar sesión",
     "signup": "Regístrate",
     "email": "Email",
@@ -360,7 +360,7 @@
     "alreadyHaveAccountQuestion": "¿Ya tienes una cuenta?",
     "stillNotRegistered": "¿Aún no estás registrado?",
     "signupFree": "¡Regístrate gratis!",
-    "signupAsManager": "Regístrate como manager",
+    "signupAsManager": "Regístrate como gestor",
     "addYouCampsiteQuestion": "¿Quieres añadir tu campamento?",
     "forgotYourPassword": "¿Has olvidado tu contraseña?",
     "recoveryPassword": "Recuperar contraseña",
@@ -461,5 +461,97 @@
     "yes": "Sí",
     "no": "No",
     "showPerPage": "Mostrar por página"
+  },
+  "terms": {
+    "title": "Términos y condiciones",
+    "intro": "Estas son las reglas para usar ScoutCamp. Al crear una cuenta o hacer una reserva, las aceptas.",
+    "updated": "Última actualización: {{date}}",
+    "index": "En esta página",
+    "summaryTitle": "Lo esencial",
+    "summary": {
+      "booking": "La reserva es firme cuando el campamento la acepta.",
+      "payment": "ScoutCamp no te cobra al reservar.",
+      "cancel": "Puedes cancelar desde tu cuenta antes de la llegada.",
+      "data": "El campamento solo recibe los datos que necesita para atenderte."
+    },
+    "sections": {
+      "service": {
+        "title": "Qué es ScoutCamp",
+        "text": [
+          "ScoutCamp pone en contacto a grupos que buscan dónde acampar con quienes gestionan campamentos y centros scouts.",
+          "No somos dueños de los campamentos ni los gestionamos. El acuerdo de cada estancia es entre el grupo y el campamento."
+        ]
+      },
+      "account": {
+        "title": "Tu cuenta",
+        "text": [
+          "Para reservar o publicar un campamento necesitas una cuenta y ser mayor de edad. Los datos que des tienen que ser ciertos y estar al día.",
+          "Guarda bien tu contraseña: lo que se haga desde tu cuenta es responsabilidad tuya. Si crees que alguien ha entrado en ella, cambia la contraseña y avísanos."
+        ]
+      },
+      "booking": {
+        "title": "Reservas",
+        "text": [
+          "Al reservar envías una solicitud. El campamento puede aceptarla o rechazarla, y te avisaremos por email de su respuesta.",
+          "Quien reserva actúa en nombre del grupo y se asegura de que todas las personas conocen y respetan las reglas del campamento."
+        ]
+      },
+      "payment": {
+        "title": "Precios y pagos",
+        "text": [
+          "El precio que ves lo fija el campamento y se calcula según las noches y los alojamientos elegidos.",
+          "ScoutCamp no cobra nada al reservar. La forma y el momento del pago se acuerdan directamente con el campamento."
+        ]
+      },
+      "cancel": {
+        "title": "Cancelaciones",
+        "text": [
+          "Puedes cancelar desde «Mis reservas» antes del día de llegada. El campamento también puede cancelar una reserva aceptada si no puede atenderla.",
+          "En ambos casos avisamos a la otra parte por email. Si ya había algún pago, su devolución se acuerda entre el grupo y el campamento."
+        ]
+      },
+      "campsites": {
+        "title": "Si gestionas un campamento",
+        "text": [
+          "Te comprometes a que la información, las fotos, los precios y la disponibilidad sean reales, y a tener los permisos y seguros que exija la ley.",
+          "Responde a las solicitudes cuanto antes y respeta las reservas que hayas aceptado."
+        ]
+      },
+      "conduct": {
+        "title": "Uso correcto",
+        "text": [
+          "No está permitido suplantar a otras personas, publicar contenido falso u ofensivo, enviar publicidad ni intentar acceder a datos ajenos.",
+          "Podemos retirar contenido o cerrar cuentas que incumplan estas condiciones."
+        ]
+      },
+      "content": {
+        "title": "Valoraciones y fotos",
+        "text": [
+          "Las valoraciones tienen que contar una experiencia propia. Son públicas y no se pueden cambiar después de enviarlas.",
+          "Lo que publicas sigue siendo tuyo, pero nos permites mostrarlo en ScoutCamp. Sube solo fotos que tengas derecho a usar y pide permiso a quienes salgan en ellas, sobre todo si son menores."
+        ]
+      },
+      "data": {
+        "title": "Tus datos",
+        "text": [
+          "Usamos tus datos para gestionar tu cuenta, tus reservas y tus mensajes. Al reservar, el campamento recibe tu nombre y los datos de contacto que indiques.",
+          "Puedes ver y corregir tus datos en tu perfil. Para pedir una copia o que los borremos, escribe a la administración desde el correo interno."
+        ]
+      },
+      "liability": {
+        "title": "Responsabilidad",
+        "text": [
+          "Trabajamos para que la web funcione bien, pero no podemos garantizar que esté siempre disponible ni que no haya errores.",
+          "El estado de las instalaciones y lo que ocurra durante la estancia dependen del campamento y del grupo. Nada de esto limita los derechos que la ley te reconoce."
+        ]
+      },
+      "changes": {
+        "title": "Cambios y contacto",
+        "text": [
+          "Podemos actualizar estas condiciones. Si el cambio es importante, lo avisaremos antes de que se aplique.",
+          "Se aplica la ley del país desde el que se presta el servicio, sin perder la protección que tengas como consumidor donde vives. Si tienes dudas, escribe a la administración desde el correo interno."
+        ]
+      }
+    }
   }
 }

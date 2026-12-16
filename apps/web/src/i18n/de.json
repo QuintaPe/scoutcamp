@@ -461,5 +461,97 @@
     "yes": "Ja",
     "no": "Nein",
     "showPerPage": "Pro seite anzeigen"
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "intro": "Das sind die Regeln für die Nutzung von ScoutCamp. Mit einem Konto oder einer Buchung akzeptierst du sie.",
+    "updated": "Zuletzt aktualisiert: {{date}}",
+    "index": "Auf dieser Seite",
+    "summaryTitle": "Das Wichtigste",
+    "summary": {
+      "booking": "Eine Buchung ist verbindlich, sobald der Campingplatz sie annimmt.",
+      "payment": "ScoutCamp berechnet dir bei der Buchung nichts.",
+      "cancel": "Du kannst vor der Anreise über dein Konto stornieren.",
+      "data": "Der Campingplatz erhält nur die Daten, die er für euren Aufenthalt braucht."
+    },
+    "sections": {
+      "service": {
+        "title": "Was ScoutCamp ist",
+        "text": [
+          "ScoutCamp bringt Gruppen, die einen Platz zum Zelten suchen, mit Betreibern von Campingplätzen und Pfadfinderzentren zusammen.",
+          "Die Campingplätze gehören uns nicht und werden nicht von uns betrieben. Die Vereinbarung über jeden Aufenthalt besteht zwischen Gruppe und Campingplatz."
+        ]
+      },
+      "account": {
+        "title": "Dein Konto",
+        "text": [
+          "Zum Buchen oder Veröffentlichen eines Campingplatzes brauchst du ein Konto und musst volljährig sein. Deine Angaben müssen richtig und aktuell sein.",
+          "Bewahre dein Passwort sicher auf: Für alles, was über dein Konto geschieht, bist du verantwortlich. Wenn du glaubst, dass jemand Zugriff hatte, ändere es und gib uns Bescheid."
+        ]
+      },
+      "booking": {
+        "title": "Buchungen",
+        "text": [
+          "Mit einer Buchung sendest du eine Anfrage. Der Campingplatz kann sie annehmen oder ablehnen; die Antwort schicken wir dir per E-Mail.",
+          "Wer bucht, handelt im Namen der Gruppe und sorgt dafür, dass alle die Regeln des Campingplatzes kennen und einhalten."
+        ]
+      },
+      "payment": {
+        "title": "Preise und Zahlung",
+        "text": [
+          "Den angezeigten Preis legt der Campingplatz fest; er richtet sich nach Nächten und gewählten Unterkünften.",
+          "ScoutCamp berechnet bei der Buchung nichts. Wie und wann gezahlt wird, vereinbarst du direkt mit dem Campingplatz."
+        ]
+      },
+      "cancel": {
+        "title": "Stornierungen",
+        "text": [
+          "Du kannst vor dem Anreisetag unter „Meine Buchungen“ stornieren. Auch der Campingplatz kann eine angenommene Buchung stornieren, wenn er sie nicht erfüllen kann.",
+          "In beiden Fällen informieren wir die andere Seite per E-Mail. Wurde schon etwas bezahlt, regeln Gruppe und Campingplatz die Rückzahlung."
+        ]
+      },
+      "campsites": {
+        "title": "Wenn du einen Campingplatz betreibst",
+        "text": [
+          "Du sorgst dafür, dass Informationen, Fotos, Preise und Verfügbarkeit stimmen und dass die gesetzlich nötigen Genehmigungen und Versicherungen vorliegen.",
+          "Beantworte Anfragen so bald wie möglich und halte angenommene Buchungen ein."
+        ]
+      },
+      "conduct": {
+        "title": "Richtige Nutzung",
+        "text": [
+          "Nicht erlaubt sind das Auftreten als andere Person, falsche oder beleidigende Inhalte, Werbung und Versuche, auf fremde Daten zuzugreifen.",
+          "Wir können Inhalte entfernen oder Konten schließen, die gegen diese Bedingungen verstoßen."
+        ]
+      },
+      "content": {
+        "title": "Bewertungen und Fotos",
+        "text": [
+          "Bewertungen müssen eine eigene Erfahrung schildern. Sie sind öffentlich und lassen sich nach dem Senden nicht ändern.",
+          "Was du veröffentlichst, bleibt deins, aber du erlaubst uns, es auf ScoutCamp zu zeigen. Lade nur Fotos hoch, die du nutzen darfst, und frage die abgebildeten Personen, besonders bei Minderjährigen."
+        ]
+      },
+      "data": {
+        "title": "Deine Daten",
+        "text": [
+          "Wir nutzen deine Daten für dein Konto, deine Buchungen und Nachrichten. Bei einer Buchung erhält der Campingplatz deinen Namen und die angegebenen Kontaktdaten.",
+          "In deinem Profil kannst du deine Daten ansehen und korrigieren. Für eine Kopie oder die Löschung schreib der Verwaltung über die interne Post."
+        ]
+      },
+      "liability": {
+        "title": "Haftung",
+        "text": [
+          "Wir arbeiten daran, dass die Website gut läuft, können aber nicht garantieren, dass sie immer verfügbar oder fehlerfrei ist.",
+          "Der Zustand der Anlagen und der Ablauf des Aufenthalts liegen bei Campingplatz und Gruppe. Deine gesetzlichen Rechte werden dadurch nicht eingeschränkt."
+        ]
+      },
+      "changes": {
+        "title": "Änderungen und Kontakt",
+        "text": [
+          "Wir können diese Bedingungen aktualisieren. Über wichtige Änderungen informieren wir dich, bevor sie gelten.",
+          "Es gilt das Recht des Landes, aus dem der Dienst angeboten wird; dein Verbraucherschutz am Wohnort bleibt bestehen. Bei Fragen schreib der Verwaltung über die interne Post."
+        ]
+      }
+    }
   }
 }

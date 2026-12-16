@@ -461,5 +461,97 @@
     "yes": "Oui",
     "no": "Non",
     "showPerPage": "Afficher par page"
+  },
+  "terms": {
+    "title": "Conditions d’utilisation",
+    "intro": "Voici les règles pour utiliser ScoutCamp. En créant un compte ou en réservant, vous les acceptez.",
+    "updated": "Dernière mise à jour : {{date}}",
+    "index": "Sur cette page",
+    "summaryTitle": "L’essentiel",
+    "summary": {
+      "booking": "La réservation est ferme quand le camping l’accepte.",
+      "payment": "ScoutCamp ne vous fait rien payer à la réservation.",
+      "cancel": "Vous pouvez annuler depuis votre compte avant l’arrivée.",
+      "data": "Le camping ne reçoit que les données nécessaires pour vous accueillir."
+    },
+    "sections": {
+      "service": {
+        "title": "Qu’est-ce que ScoutCamp",
+        "text": [
+          "ScoutCamp met en relation des groupes qui cherchent où camper et les gestionnaires de campings et de centres scouts.",
+          "Nous ne sommes ni propriétaires ni gestionnaires des campings. L’accord de chaque séjour est conclu entre le groupe et le camping."
+        ]
+      },
+      "account": {
+        "title": "Votre compte",
+        "text": [
+          "Pour réserver ou publier un camping, il faut un compte et être majeur. Les données fournies doivent être exactes et à jour.",
+          "Protégez votre mot de passe : vous êtes responsable de ce qui est fait depuis votre compte. Si vous pensez que quelqu’un y a accédé, changez-le et prévenez-nous."
+        ]
+      },
+      "booking": {
+        "title": "Réservations",
+        "text": [
+          "En réservant, vous envoyez une demande. Le camping peut l’accepter ou la refuser, et nous vous informerons de sa réponse par e-mail.",
+          "La personne qui réserve agit au nom du groupe et veille à ce que chacun connaisse et respecte les règles du camping."
+        ]
+      },
+      "payment": {
+        "title": "Prix et paiement",
+        "text": [
+          "Le prix affiché est fixé par le camping et dépend des nuits et des hébergements choisis.",
+          "ScoutCamp ne facture rien à la réservation. Le mode et le moment du paiement se décident directement avec le camping."
+        ]
+      },
+      "cancel": {
+        "title": "Annulations",
+        "text": [
+          "Vous pouvez annuler depuis « Mes réservations » avant le jour d’arrivée. Le camping peut aussi annuler une réservation acceptée s’il ne peut pas l’honorer.",
+          "Dans les deux cas, nous prévenons l’autre partie par e-mail. Si un paiement a eu lieu, son remboursement se décide entre le groupe et le camping."
+        ]
+      },
+      "campsites": {
+        "title": "Si vous gérez un camping",
+        "text": [
+          "Vous vous engagez à publier des informations, photos, prix et disponibilités exacts, et à disposer des autorisations et assurances exigées par la loi.",
+          "Répondez aux demandes dès que possible et respectez les réservations acceptées."
+        ]
+      },
+      "conduct": {
+        "title": "Bon usage",
+        "text": [
+          "Il est interdit d’usurper une identité, de publier des contenus faux ou offensants, d’envoyer de la publicité ou de tenter d’accéder aux données d’autrui.",
+          "Nous pouvons retirer des contenus ou fermer des comptes qui ne respectent pas ces conditions."
+        ]
+      },
+      "content": {
+        "title": "Avis et photos",
+        "text": [
+          "Les avis doivent raconter une expérience personnelle. Ils sont publics et ne peuvent plus être modifiés après l’envoi.",
+          "Ce que vous publiez reste à vous, mais vous nous autorisez à l’afficher sur ScoutCamp. N’envoyez que des photos que vous avez le droit d’utiliser et demandez l’accord des personnes visibles, surtout des mineurs."
+        ]
+      },
+      "data": {
+        "title": "Vos données",
+        "text": [
+          "Nous utilisons vos données pour gérer votre compte, vos réservations et vos messages. Lors d’une réservation, le camping reçoit votre nom et les coordonnées indiquées.",
+          "Vous pouvez consulter et corriger vos données dans votre profil. Pour en demander une copie ou la suppression, écrivez à l’administration depuis la messagerie interne."
+        ]
+      },
+      "liability": {
+        "title": "Responsabilité",
+        "text": [
+          "Nous faisons en sorte que le site fonctionne bien, mais nous ne pouvons garantir qu’il soit toujours disponible ou sans erreur.",
+          "L’état des installations et le déroulement du séjour dépendent du camping et du groupe. Rien ici ne limite les droits que la loi vous reconnaît."
+        ]
+      },
+      "changes": {
+        "title": "Modifications et contact",
+        "text": [
+          "Nous pouvons mettre à jour ces conditions. Si le changement est important, nous vous préviendrons avant son application.",
+          "La loi du pays depuis lequel le service est fourni s’applique, sans perdre la protection dont vous bénéficiez comme consommateur là où vous vivez. Pour toute question, écrivez à l’administration depuis la messagerie interne."
+        ]
+      }
+    }
   }
 }

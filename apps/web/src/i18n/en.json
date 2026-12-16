@@ -461,5 +461,97 @@
     "yes": "Yes",
     "no": "No",
     "showPerPage": "Show per page"
+  },
+  "terms": {
+    "title": "Terms and conditions",
+    "intro": "These are the rules for using ScoutCamp. By creating an account or making a booking, you accept them.",
+    "updated": "Last updated: {{date}}",
+    "index": "On this page",
+    "summaryTitle": "The essentials",
+    "summary": {
+      "booking": "A booking is firm once the campsite accepts it.",
+      "payment": "ScoutCamp doesn’t charge you when you book.",
+      "cancel": "You can cancel from your account before arrival.",
+      "data": "The campsite only gets the details it needs to look after you."
+    },
+    "sections": {
+      "service": {
+        "title": "What ScoutCamp is",
+        "text": [
+          "ScoutCamp connects groups looking for a place to camp with the people who run campsites and scout centres.",
+          "We don’t own or run the campsites. The agreement for each stay is between the group and the campsite."
+        ]
+      },
+      "account": {
+        "title": "Your account",
+        "text": [
+          "To book or list a campsite you need an account and must be an adult. The details you give must be true and up to date.",
+          "Keep your password safe: you are responsible for what is done from your account. If you think someone has got into it, change the password and let us know."
+        ]
+      },
+      "booking": {
+        "title": "Bookings",
+        "text": [
+          "When you book, you send a request. The campsite can accept or reject it, and we’ll email you its answer.",
+          "Whoever books acts on behalf of the group and makes sure everyone knows and respects the campsite rules."
+        ]
+      },
+      "payment": {
+        "title": "Prices and payment",
+        "text": [
+          "The campsite sets the price you see, based on the nights and lodgings you choose.",
+          "ScoutCamp charges nothing when you book. How and when to pay is agreed directly with the campsite."
+        ]
+      },
+      "cancel": {
+        "title": "Cancellations",
+        "text": [
+          "You can cancel from “My bookings” before the day of arrival. The campsite can also cancel an accepted booking if it can’t honour it.",
+          "In both cases we email the other party. If any payment had been made, its refund is agreed between the group and the campsite."
+        ]
+      },
+      "campsites": {
+        "title": "If you run a campsite",
+        "text": [
+          "You undertake to keep information, photos, prices and availability accurate, and to hold the permits and insurance the law requires.",
+          "Answer requests as soon as you can and honour the bookings you have accepted."
+        ]
+      },
+      "conduct": {
+        "title": "Proper use",
+        "text": [
+          "You may not impersonate others, post false or offensive content, send advertising or try to access other people’s data.",
+          "We may remove content or close accounts that break these terms."
+        ]
+      },
+      "content": {
+        "title": "Reviews and photos",
+        "text": [
+          "Reviews must describe your own experience. They are public and can’t be changed once sent.",
+          "What you post is still yours, but you allow us to show it on ScoutCamp. Only upload photos you have the right to use, and ask permission from the people in them, especially if they are minors."
+        ]
+      },
+      "data": {
+        "title": "Your data",
+        "text": [
+          "We use your data to manage your account, bookings and messages. When you book, the campsite receives your name and the contact details you provide.",
+          "You can see and correct your data in your profile. To ask for a copy or for its deletion, write to the administrators through the internal mail."
+        ]
+      },
+      "liability": {
+        "title": "Liability",
+        "text": [
+          "We work to keep the site running well, but we can’t guarantee it will always be available or free of errors.",
+          "The state of the facilities and what happens during the stay depend on the campsite and the group. None of this limits the rights the law gives you."
+        ]
+      },
+      "changes": {
+        "title": "Changes and contact",
+        "text": [
+          "We may update these terms. If a change is important, we’ll let you know before it applies.",
+          "The law of the country the service is provided from applies, without losing the consumer protection you have where you live. If you have questions, write to the administrators through the internal mail."
+        ]
+      }
+    }
   }
 }
