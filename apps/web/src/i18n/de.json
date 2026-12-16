@@ -1,4 +1,20 @@
 {
+  "photos": {
+    "drop": "Ziehe deine Fotos hierher",
+    "choose": "oder wähle sie auf deinem Gerät aus",
+    "limits": "JPG, PNG oder WebP. Du kannst mehrere auf einmal hinzufügen.",
+    "addMore": "Fotos hinzufügen",
+    "release": "Zum Hinzufügen loslassen",
+    "cover": "Titelbild",
+    "makeCover": "Als Titelbild verwenden",
+    "sortHint": "Ziehe die Fotos, um sie zu sortieren. Das erste ist das Titelbild.",
+    "missing": "Es fehlen noch {{count}} Fotos.",
+    "missingOne": "Es fehlt noch 1 Foto.",
+    "uploading": "Wird hochgeladen",
+    "failed": "Hochladen fehlgeschlagen",
+    "tooBig": "Zu groß (max. 5 MB)",
+    "wrongType": "Nur JPG, PNG oder WebP"
+  },
   "empty": {
     "generic": {
       "title": "Hier ist noch nichts",
@@ -209,7 +225,6 @@
     "recoveryPasswordSuccessfully": "Ihr Passwort wurde erfolgreich geändert"
   },
   "input": {
-    "placeholderFileZone": "Dateien hier ablegen oder in den markierten Bereich klicken",
     "enterYourAvatar": "Ihr Avatar hochladen"
   },
   "internalMail": {

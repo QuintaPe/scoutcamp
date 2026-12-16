@@ -1,99 +1,157 @@
-import { CdkDragDrop, moveItemInArray, CdkDropList, CdkDrag } from '@angular/cdk/drag-drop';
-import { Component, Input, OnInit, inject, ChangeDetectionStrategy, output } from '@angular/core';
+import { CdkDrag, CdkDragDrop, CdkDragPlaceholder, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import { ChangeDetectionStrategy, Component, Input, OnDestroy, inject } from '@angular/core';
+import { AbstractControl } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { DocumentService } from '@core/services/document.service';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { shrinkImage } from '@utils/shrink-image';
 import environment from 'src/environments/environment';
 import { SkeletonComponent } from '../../skeleton/skeleton.component';
-import { MatIconModule } from '@angular/material/icon';
-import { FileDragNDropDirective } from './file-drag-drop.directive';
 
+interface Upload {
+  file: File;
+  preview: string;
+  /** Clave de `photos` con el motivo, si no se ha podido subir. */
+  error?: 'failed' | 'tooBig' | 'wrongType';
+  /** Ya subida, a la espera de que terminen las anteriores para no cambiar el orden. */
+  document?: any;
+}
+
+const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_SIZE = 5 * 1024 * 1024; // el mismo que admite la API
+
+/** Fotos de un formulario: se sueltan o eligen varias, se ordenan y la primera es la portada. */
 @Component({
     selector: 'app-input-file-zone',
     templateUrl: './input-file-zone.component.html',
     styleUrl: './input-file-zone.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FileDragNDropDirective, CdkDropList, CdkDrag, MatIconModule, SkeletonComponent, TranslatePipe]
+    imports: [CdkDropList, CdkDrag, CdkDragPlaceholder, MatIconModule, SkeletonComponent, TranslatePipe],
+    host: {
+      // Soltar una foto fuera de la zona abriría el archivo y se perdería el formulario.
+      '(window:dragover)': '$event.preventDefault()',
+      '(window:drop)': '$event.preventDefault()',
+    }
 })
+export class InputFileZoneComponent implements OnDestroy {
+  @Input({ required: true }) control!: AbstractControl;
+  /** Fotos que hacen falta, para decir cuántas quedan. */
+  @Input() min = 0;
+  @Input() isLoading = false;
 
-export class InputFileZoneComponent{
-  @Input() class:string = '';
-  @Input() preText:string = '';
-  @Input() value: any = null;
-  @Input() control: any = null;
-  @Input() isRequired:boolean = false;
-  @Input() isDisabled:boolean = false;
-  @Input() isPublic: boolean = false;
-  @Input() isMultiple: boolean = false;
-  @Input() isLoading: boolean = false;
-  readonly valueChange = output<any>();
+  protected readonly FILES_BASE_URL = environment.api.FILES_BASE_URL;
+  protected readonly TYPES = TYPES.join(',');
+  protected uploads: Upload[] = [];
+  protected dragging = false;
 
-  uploading = 0;
-  file: any = null
-  FILES_BASE_URL = environment.api.FILES_BASE_URL
+  private documentService = inject(DocumentService);
 
-  public documentService = inject(DocumentService);
-  public translate = inject(TranslateService);
-
-  get filesToShow(): any[] {
-    return this.control?.value || this.value || [];
+  get images(): any[] {
+    return this.control?.value ?? [];
   }
 
-  get loadingPlaceholders(): any[] {
-    return Array(this.isLoading ? 3 : this.uploading).fill(undefined);
+  get isEmpty(): boolean {
+    return !this.images.length && !this.uploads.length;
   }
 
-  get loadingImagesStartIndex(): number {
-    return this.filesToShow.length;
+  get missing(): number {
+    return Math.max(0, this.min - this.images.length);
   }
 
-  getDisplayIndex(file: any): number {
-    const index = this.filesToShow.indexOf(file);
-    return index !== -1 ? index + 1 : 0;
+  ngOnDestroy() {
+    this.uploads.forEach(({ preview }) => URL.revokeObjectURL(preview));
   }
 
-  changeValue = async (event: any, isDrop = false): Promise<void> => {
+  onDragOver(event: DragEvent) {
+    if (event.dataTransfer?.types.includes('Files')) {
+      event.preventDefault();
+      this.dragging = true;
+    }
+  }
+
+  onDragLeave(event: DragEvent) {
+    // Al pasar por encima de lo que hay dentro también salta, pero no se ha salido.
+    if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)) {
+      this.dragging = false;
+    }
+  }
+
+  onDrop(event: DragEvent) {
+    event.preventDefault();
+    this.dragging = false;
+    this.add(event.dataTransfer?.files);
+  }
+
+  onSelect(event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.add(input.files);
+    input.value = ''; // para poder elegir otra vez la misma
+  }
+
+  retry(upload: Upload) {
+    upload.error = undefined;
+    this.upload(upload);
+  }
+
+  discard(upload: Upload) {
+    URL.revokeObjectURL(upload.preview);
+    this.uploads = this.uploads.filter((item) => item !== upload);
+    this.collect();
+  }
+
+  remove(image: any) {
+    this.setImages(this.images.filter((item) => item !== image));
+  }
+
+  makeCover(image: any) {
+    this.setImages([image, ...this.images.filter((item) => item !== image)]);
+  }
+
+  onSorted({ previousIndex, currentIndex }: CdkDragDrop<unknown>) {
+    if (previousIndex !== currentIndex) {
+      const images = [...this.images];
+      moveItemInArray(images, previousIndex, currentIndex);
+      this.setImages(images);
+    }
+  }
+
+  private add(files?: FileList | null) {
+    const added = Array.from(files ?? [], (file): Upload => ({ file, preview: URL.createObjectURL(file) }));
+    this.uploads = [...this.uploads, ...added];
+    added.forEach((upload) => this.upload(upload));
+  }
+
+  private async upload(upload: Upload) {
+    if (!TYPES.includes(upload.file.type)) {
+      upload.error = 'wrongType';
+      return;
+    }
+    const file = await shrinkImage(upload.file);
+    if (file.size > MAX_SIZE) {
+      upload.error = 'tooBig';
+      return;
+    }
     try {
-      const fileData = isDrop ? event : event.target.files[0];
-
-      if (fileData) {
-        this.uploading += 1;
-
-        const fileInfo = await this.documentService.uploadDocument(fileData, this.isPublic);
-        this.file = !this.isMultiple ? fileInfo : null;
-
-        if (this.control) {
-          const updatedControlValue = this.isMultiple
-            ? [...this.control.value, fileInfo]
-            : fileInfo;
-
-          this.control.setValue(updatedControlValue);
-        } else {
-          const updatedValue = this.isMultiple
-            ? [...this.value, fileInfo]
-            : fileInfo;
-
-          this.valueChange.emit(updatedValue);
-        }
-
-        this.uploading -= 1;
-      }
-    } catch (error) {
-      console.error('Error occurred during file upload:', error);
+      upload.document = await this.documentService.uploadDocument(file, false);
+    } catch {
+      upload.error = 'failed';
     }
-  };
+    this.collect();
+  }
 
-  removeValue = (id: string): void => {
-    if (this.control) {
-      const updatedControlValue = this.control.value.filter((val: any) => val._id !== id);
-      this.control.setValue(updatedControlValue);
-    } else {
-      const updatedValue = this.value.filter((val: any) => val._id !== id);
-      this.valueChange.emit(updatedValue);
+  /** Pasa al formulario las ya subidas, en el orden en que se eligieron. */
+  private collect() {
+    const waiting = this.uploads.findIndex(({ document, error }) => !document && !error);
+    const ready = this.uploads.slice(0, waiting < 0 ? undefined : waiting).filter(({ document }) => document);
+    if (ready.length) {
+      this.uploads = this.uploads.filter((upload) => !ready.includes(upload));
+      ready.forEach(({ preview }) => URL.revokeObjectURL(preview));
+      this.setImages([...this.images, ...ready.map(({ document }) => document)]);
     }
-  };
+  }
 
-  onDropped(event: CdkDragDrop<any>) {
-    const { previousIndex, currentIndex } = event;
-    moveItemInArray(this.value, previousIndex, currentIndex);
+  private setImages(images: any[]) {
+    this.control.setValue(images);
+    this.control.markAsDirty();
   }
 }

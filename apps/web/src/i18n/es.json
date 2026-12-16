@@ -1,4 +1,20 @@
 {
+  "photos": {
+    "drop": "Arrastra aquí tus fotos",
+    "choose": "o elígelas de tu dispositivo",
+    "limits": "JPG, PNG o WebP. Puedes añadir varias a la vez.",
+    "addMore": "Añadir fotos",
+    "release": "Suelta para añadirlas",
+    "cover": "Portada",
+    "makeCover": "Usar como portada",
+    "sortHint": "Arrastra las fotos para ordenarlas. La primera es la portada.",
+    "missing": "Faltan {{count}} fotos.",
+    "missingOne": "Falta 1 foto.",
+    "uploading": "Subiendo",
+    "failed": "No se ha podido subir",
+    "tooBig": "Pesa demasiado (máx. 5 MB)",
+    "wrongType": "Solo JPG, PNG o WebP"
+  },
   "empty": {
     "generic": {
       "title": "Aquí no hay nada todavía",
@@ -209,7 +225,6 @@
     "recoveryPasswordSuccessfully": "Su contraseña se ha cambiado correctamente"
   },
   "input": {
-    "placeholderFileZone": "Arrastre los archivos o haga click en la zona marcada",
     "enterYourAvatar": "Introduce tu avatar"
   },
   "internalMail": {

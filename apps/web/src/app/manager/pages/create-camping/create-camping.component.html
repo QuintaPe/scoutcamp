@@ -39,10 +39,8 @@
             />
           <h2>{{ "campsite.addImages" | translate }}</h2>
           <app-input-file-zone
-            [preText]="'campsite.addLodging' | translate"
-            [control]="$safeNavigationMigration(firstPageForm?.controls?.['images'])"
-            [isMultiple]="true"
-            [isRequired]="true"
+            [control]="firstPageForm.controls['images']"
+            [min]="3"
             [isLoading]="loading"
             />
         </div>

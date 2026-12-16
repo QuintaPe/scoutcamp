@@ -1,4 +1,20 @@
 {
+  "photos": {
+    "drop": "Drag your photos here",
+    "choose": "or choose them from your device",
+    "limits": "JPG, PNG or WebP. You can add several at once.",
+    "addMore": "Add photos",
+    "release": "Drop to add them",
+    "cover": "Cover",
+    "makeCover": "Use as cover",
+    "sortHint": "Drag the photos to reorder them. The first one is the cover.",
+    "missing": "{{count}} more photos needed.",
+    "missingOne": "1 more photo needed.",
+    "uploading": "Uploading",
+    "failed": "It couldn’t be uploaded",
+    "tooBig": "Too large (max. 5 MB)",
+    "wrongType": "Only JPG, PNG or WebP"
+  },
   "empty": {
     "generic": {
       "title": "Nothing here yet",
@@ -209,7 +225,6 @@
     "recoveryPasswordSuccessfully": "Your password has been changed successfully"
   },
   "input": {
-    "placeholderFileZone": "Drag files or click in the marked zone",
     "enterYourAvatar": "Enter your avatar"
   },
   "internalMail": {

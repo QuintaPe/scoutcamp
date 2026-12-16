@@ -1,4 +1,20 @@
 {
+  "photos": {
+    "drop": "Glissez vos photos ici",
+    "choose": "ou choisissez-les sur votre appareil",
+    "limits": "JPG, PNG ou WebP. Vous pouvez en ajouter plusieurs à la fois.",
+    "addMore": "Ajouter des photos",
+    "release": "Relâchez pour les ajouter",
+    "cover": "Couverture",
+    "makeCover": "Utiliser comme couverture",
+    "sortHint": "Glissez les photos pour les ordonner. La première est la couverture.",
+    "missing": "Il manque {{count}} photos.",
+    "missingOne": "Il manque 1 photo.",
+    "uploading": "Envoi en cours",
+    "failed": "L’envoi a échoué",
+    "tooBig": "Trop lourde (max. 5 Mo)",
+    "wrongType": "Seulement JPG, PNG ou WebP"
+  },
   "empty": {
     "generic": {
       "title": "Rien ici pour le moment",
@@ -209,7 +225,6 @@
     "recoveryPasswordSuccessfully": "Votre mot de passe a été changé avec succès"
   },
   "input": {
-    "placeholderFileZone": "Faites glisser les fichiers ou cliquez dans la zone marquée",
     "enterYourAvatar": "Entrez votre avatar"
   },
   "internalMail": {
