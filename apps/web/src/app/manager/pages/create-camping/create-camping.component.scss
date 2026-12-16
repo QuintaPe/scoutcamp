@@ -20,13 +20,6 @@ h2 {
   display: none; // se enseña dentro del mapa
 }
 
-.units-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
 .steps {
   display: flex;
   gap: 8px;
@@ -112,69 +105,6 @@ h2 {
 .map-container + .form-grid,
 .form-grid:last-child {
   margin-top: 24px;
-}
-
-.lodging-form {
-  display: grid;
-  gap: 24px;
-  .form-grid {
-    --field-width: 200px;
-    margin: 0;
-  }
-  h3 {
-    margin: 0;
-    padding-top: 20px;
-    border-top: 1px solid $borderGrey;
-    font-size: 17px;
-    font-weight: 600;
-  }
-}
-
-.camping-lodgings {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 16px;
-}
-
-.camping-lodging {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  border: 1px solid $borderGrey;
-  border-radius: $borderRadiusMedium;
-  background: none;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  &:hover {
-    box-shadow: $boxShadowMedium;
-  }
-  strong {
-    font-size: 17px;
-  }
-  span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: $textColorLight;
-    font-size: 14px;
-  }
-  mat-icon {
-    font-size: 18px;
-  }
-}
-
-.no-lodgings {
-  color: $textColorLight;
-}
-
-.units-table {
-  ::ng-deep .input-container {
-    border: none;
-    border-radius: $borderRadiusLight;
-    overflow: hidden;
-  }
 }
 
 @media (max-width: $breakpoint-sm) {

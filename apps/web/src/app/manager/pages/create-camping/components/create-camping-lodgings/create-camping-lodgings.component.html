@@ -1,154 +1,37 @@
-<ng-container>
-  <div class="buttons">
-    <app-button
-      [text]="'campsite.addLodging' | translate"
-      (onClick)="openLodgingModal()"
-      />
-  </div>
-
-  <div class="camping-lodgings">
+@if (formArray.length) {
+  <div class="lodgings">
     @for (lodging of formArray.value; track lodging._id) {
-      <button type="button" class="camping-lodging" (click)="openLodgingModal(lodging._id)">
-        <strong>{{ lodging.name }}</strong>
-        <span><mat-icon aria-hidden="true">nature</mat-icon>{{ lodgingTypes[lodging.type] | translate }}</span>
-        <span><mat-icon aria-hidden="true">euro</mat-icon>{{ lodging.feePerNight }} € {{ 'campsite.perNight' | translate }}</span>
-        <span><mat-icon aria-hidden="true">aspect_ratio</mat-icon>{{ lodging.size }} m²</span>
-        <span><mat-icon aria-hidden="true">group</mat-icon>{{ 'campsite.capacity' | translate }}: {{ lodging.capacity }}</span>
-        <span><mat-icon aria-hidden="true">hotel</mat-icon>{{ 'campsite.units' | translate }}: {{ lodging.units.length }}</span>
+      <button type="button" class="lodging" (click)="openLodgingModal(lodging._id)">
+        <span class="head">
+          <span class="icon"><mat-icon aria-hidden="true">{{ typeOf(lodging)?.icon }}</mat-icon></span>
+          <span class="title">
+            <strong>{{ lodging.name }}</strong>
+            <span>{{ typeOf(lodging)?.name ?? '' | translate }}</span>
+          </span>
+          <mat-icon class="edit" aria-hidden="true">edit</mat-icon>
+        </span>
+        <span class="facts">
+          <span>{{ 'campsite.capacity' | translate }} <b>{{ lodging.capacity }}</b></span>
+          <span>{{ 'campsite.size' | translate }} <b>{{ lodging.size }}</b></span>
+          @if (beds(lodging); as total) {
+            <span>{{ 'campsite.beds' | translate }} <b>{{ total }}</b></span>
+          }
+          <span>{{ 'campsite.units' | translate }} <b>{{ lodging.units.length }}</b></span>
+        </span>
+        <span class="price"><strong>{{ lodging.feePerNight }} €</strong> {{ 'campsite.perNight' | translate }}</span>
       </button>
-    } @empty {
-      <app-empty-state class="no-lodgings" kind="lodgings" />
     }
+    <button type="button" class="lodging new" (click)="openLodgingModal()">
+      <mat-icon aria-hidden="true">add</mat-icon>
+      {{ 'campsite.addLodging' | translate }}
+    </button>
   </div>
+} @else {
+  <app-empty-state kind="lodgings">
+    <app-button icon="add" [text]="'campsite.addLodging' | translate" (onClick)="openLodgingModal()" />
+  </app-empty-state>
+}
 
-  <ng-template #popupTemplate>
-    @if (page == 0) {
-      <div class="lodging-form">
-      <div class="form-grid">
-        <app-input-select
-          icon="nature"
-          [preText]="'common.type' | translate"
-          [control]="$safeNavigationMigration(actualLodging?.controls.type)"
-          [options]="[
-            { id: 'bungalow', name: 'campsite.bungalow' | translate },
-            { id: 'campsite', name: 'campsite.campingArea' | translate },
-            { id: 'other', name: 'common.other' | translate }
-          ]"
-          />
-        <app-input-text
-          [preText]="'common.name' | translate"
-          [control]="$safeNavigationMigration(actualLodging?.controls.name)"
-          />
-        <app-input-text
-          type="number"
-          icon="euro"
-          [preText]="'campsite.feePerNight' | translate"
-          [control]="$safeNavigationMigration(actualLodging?.controls.feePerNight)"
-          />
-        <app-input-text
-          icon="aspect_ratio"
-          [preText]="'campsite.size' | translate"
-          [control]="$safeNavigationMigration(actualLodging?.controls.size)"
-          />
-        <app-input-text
-          type="number"
-          icon="group"
-          [preText]="'campsite.capacity' | translate"
-          [control]="$safeNavigationMigration(actualLodging?.controls.capacity)"
-          />
-      </div>
-      <h3>{{ 'campsite.beds' | translate }}</h3>
-      <div class="form-grid">
-        <app-input-text
-          icon="single_bed"
-          type="number"
-          [preText]="'campsite.single' | translate"
-          [control]="actualLodging?.controls.beds.controls.single"
-          />
-        <app-input-text
-          icon="king_bed"
-          type="number"
-          [preText]="'campsite.double' | translate"
-          [control]="actualLodging?.controls.beds.controls.double"
-          />
-        <app-input-text
-          type="number"
-          [preText]="'campsite.bunk' | translate"
-          [control]="actualLodging?.controls.beds.controls.bunk"
-          />
-      </div>
-      <h3>{{ 'campsite.baths' | translate }}</h3>
-      <div class="form-grid">
-        <app-input-text
-          icon="wc"
-          type="number"
-          [preText]="'campsite.toilets' | translate"
-          [control]="actualLodging?.controls?.bathroom.controls.toilets"
-          />
-        <app-input-text
-          icon="shower"
-          type="number"
-          [preText]="'campsite.showers' | translate"
-          [control]="actualLodging?.controls.bathroom.controls.showers"
-          />
-        <app-input-select
-          [preText]="'campsite.private' | translate"
-          [control]="actualLodging?.controls.bathroom.controls.private"
-          [options]="[
-            { id: true, name: 'common.yes' | translate },
-            { id: false, name: 'common.no' | translate },
-          ]"
-          />
-      </div>
-      </div>
-    }
-
-    @if (page == 1) {
-      <div class="units-head">
-        <div>
-          <span class="fw-b">{{ 'common.total' | translate }}: </span>
-          <span>{{ actualLodging?.controls.units.value.length }}</span>
-        </div>
-        <app-button
-          [text]="'common.add' | translate"
-          (onClick)="handleAddUnit($event)"
-          color="secondary"
-          icon="add"
-          [number]="1"
-          />
-      </div>
-      <div class="units-table">
-        <app-table [columns]="columns" [fetch]="handleGetUnits" [forceFetch]="tableRefreshFlag" [showPagination]="false"/>
-      </div>
-    }
-
-    <div class="buttons">
-      @if (this.actualLodging.get('_id').value) {
-        <app-button
-          [text]="'common.delete' | translate"
-          color="danger"
-          (onClick)="deleteCampingLodging()"
-          />
-      }
-      @if (page == 1) {
-        <app-button
-          color="secondary"
-          [text]="'common.back' | translate"
-          (onClick)="page = 0"
-          />
-      }
-      @if (page == 0) {
-        <app-button
-          [text]="'common.next' | translate"
-          (onClick)="nextPage()"
-          />
-      }
-      @if (page == 1) {
-        <app-button
-          [text]="this.actualLodging.get('_id').value ? ('campsite.editLodging' | translate) : ('campsite.addLodging' | translate)"
-          (onClick)="addCampingLodging()"
-          />
-      }
-    </div>
-  </ng-template>
-</ng-container>
+<ng-template #popupTemplate>
+  <app-lodging-editor [lodging]="actualLodging" (accepted)="addCampingLodging()" (removed)="deleteCampingLodging()" />
+</ng-template>

@@ -1,0 +1,228 @@
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'breakpoints' as *;
+
+:host {
+  display: grid;
+  gap: 28px;
+}
+
+h3,
+legend {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 8px;
+    border: 1px solid $borderStrong;
+    border-radius: $borderRadiusMedium;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    mat-icon {
+      color: $svgColor;
+      font-size: 30px;
+    }
+    &:hover {
+      border-color: $primary;
+    }
+    &:has(:checked) {
+      border-color: $primary;
+      background-color: $primary-15;
+      box-shadow: 0 0 0 1px $primary;
+      color: $primary;
+      font-weight: 600;
+      mat-icon {
+        color: $primary;
+      }
+    }
+    &:has(:focus-visible) {
+      outline: 3px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+  &.invalid label {
+    border-color: $danger;
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 16px;
+  .name {
+    grid-column: 1 / -1;
+  }
+}
+
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 28px 40px;
+}
+
+.private {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  --mat-slide-toggle-label-text-size: 16px;
+  ::ng-deep .mdc-form-field {
+    width: 100%;
+    justify-content: space-between;
+  }
+  ::ng-deep label {
+    margin: 0 auto 0 0;
+    padding: 0;
+  }
+  > ::ng-deep * {
+    flex: 1;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  mat-icon {
+    color: $svgColor;
+    font-size: 22px;
+  }
+}
+
+.count {
+  margin-left: 4px;
+  padding: 1px 10px;
+  border-radius: 99px;
+  background-color: $primary-15;
+  color: $primary;
+  font-size: 14px;
+}
+
+.hint {
+  margin: 0 0 12px;
+  color: $textColorLight;
+  font-size: 14px;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusLight;
+  &:focus-within {
+    border-color: $primary;
+  }
+  &.invalid {
+    border-color: $danger;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: none;
+    outline: none;
+    background: none;
+    color: $textColor;
+    font: inherit;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: none;
+    background: none;
+    color: $svgColor;
+    cursor: pointer;
+    mat-icon {
+      font-size: 18px;
+    }
+    &:hover {
+      color: $danger;
+    }
+  }
+}
+
+.add {
+  border: 1px dashed $borderStrong;
+  button,
+  button:hover {
+    flex: 1;
+    justify-content: center;
+    gap: 6px;
+    color: $primary;
+    font-weight: 600;
+  }
+}
+
+// Siempre a mano, aunque el formulario sea largo.
+footer {
+  position: sticky;
+  bottom: -24px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin: 0 -24px -24px;
+  padding: 14px 24px;
+  border-top: 1px solid $borderGrey;
+  background-color: $surface;
+  app-button {
+    margin-left: auto;
+  }
+}
+
+.remove {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: $borderRadiusLight;
+  background: none;
+  color: $danger;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    background-color: var(--color-danger-bg);
+  }
+  mat-icon {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    bottom: -14px;
+    margin: 0 -16px -14px;
+    padding: 12px 16px;
+  }
+}

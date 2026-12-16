@@ -83,6 +83,9 @@
     }
   },
   "campsite": {
+    "privateBath": "Private bathroom",
+    "unitsHint": "Each one is booked separately. Give them the names you use.",
+    "addUnit": "Add unit",
     "reviewQuestion": "How was your stay?",
     "chooseScore": "Choose a score",
     "reviewText": "Tell us about it (optional)",

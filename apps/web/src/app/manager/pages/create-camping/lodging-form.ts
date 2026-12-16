@@ -22,14 +22,14 @@ export const lodgingForm = (fb: FormBuilder, camping: string, lodging: any): For
     size: [lodging.size ?? '', Validators.required],
     capacity: [lodging.capacity ?? '', integer],
     beds: fb.group({
-      single: [lodging.beds?.single ?? '', integer],
-      double: [lodging.beds?.double ?? '', integer],
-      bunk: [lodging.beds?.bunk ?? '', integer],
+      single: [lodging.beds?.single ?? 0, integer],
+      double: [lodging.beds?.double ?? 0, integer],
+      bunk: [lodging.beds?.bunk ?? 0, integer],
     }),
     bathroom: fb.group({
-      toilets: [lodging.bathroom?.toilets ?? '', integer],
-      showers: [lodging.bathroom?.showers ?? '', integer],
-      private: [lodging.bathroom?.private ?? '', Validators.required],
+      toilets: [lodging.bathroom?.toilets ?? 0, integer],
+      showers: [lodging.bathroom?.showers ?? 0, integer],
+      private: [lodging.bathroom?.private ?? false, Validators.required],
     }),
     units: [lodging.units.map((unit: any) => unitForm(fb, unit)), Validators.required],
   });

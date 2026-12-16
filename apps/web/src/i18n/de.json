@@ -83,6 +83,9 @@
     }
   },
   "campsite": {
+    "privateBath": "Privates Bad",
+    "unitsHint": "Jede wird einzeln gebucht. Gib ihnen die Namen, die ihr verwendet.",
+    "addUnit": "Einheit hinzufügen",
     "reviewQuestion": "Wie war der Aufenthalt?",
     "chooseScore": "Wähle eine Bewertung",
     "reviewText": "Erzähl davon (optional)",
