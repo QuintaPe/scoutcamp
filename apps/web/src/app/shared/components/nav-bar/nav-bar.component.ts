@@ -17,7 +17,8 @@ import { LogoComponent } from '@shared/components/logo/logo.component';
     templateUrl: './nav-bar.component.html',
     styleUrl: './nav-bar.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [LogoComponent, 
+    imports: [
+      LogoComponent,
       ButtonComponent,
       AvatarComponent,
       RouterLink,

@@ -28,9 +28,11 @@
         >
         <app-avatar
           [title]="user.attributes.firstname"
-          [size]="40"
+          [size]="32"
           [src]="user.attributes.avatar?._id ?? ''"
           />
+        <span class="name">{{ user.attributes.firstname }}</span>
+        <mat-icon aria-hidden="true">expand_more</mat-icon>
       </button>
       <mat-menu #userMenu="matMenu" xPosition="before">
         <div class="user-info">

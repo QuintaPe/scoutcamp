@@ -79,23 +79,54 @@ header {
   white-space: nowrap;
 }
 
+// Misma forma que el selector de idioma.
 .mail-link,
 .profile-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
+  gap: 8px;
   height: 44px;
+  min-width: 44px;
   padding: 0;
-  border: none;
-  border-radius: 50%;
+  border: 1px solid $borderGrey;
+  border-radius: $borderRadiusLight;
   background: none;
-  color: $svgColor;
+  color: $primary;
   text-decoration: none;
   cursor: pointer;
-  &:hover {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: $primary;
     background-color: $primary-15;
-    color: $primary;
+  }
+}
+
+.mail-link .material-icons-outlined {
+  font-size: 22px;
+}
+
+.profile-button {
+  padding: 0 8px 0 6px;
+  color: $textColor;
+  font-weight: 600;
+  .name {
+    overflow: hidden;
+    max-width: 14ch;
+    text-overflow: ellipsis;
+  }
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    color: $svgColor;
+    font-size: 18px;
+  }
+  ::ng-deep .avatar.default {
+    background-color: $primary;
+    color: $onPrimary;
   }
 }
 
@@ -144,7 +175,8 @@ header {
     gap: 6px;
   }
   // En el móvil el correo ya está en la barra inferior y en el menú de usuario.
-  .mail-link {
+  .mail-link,
+  .profile-button .name {
     display: none;
   }
 }
