@@ -26,6 +26,12 @@
     }
   },
   "campsite": {
+    "reviewQuestion": "¿Qué tal fue la estancia?",
+    "chooseScore": "Elige una puntuación",
+    "reviewText": "Cuéntalo (opcional)",
+    "reviewHint": "Se verá en la página del campamento y no podrás cambiarla.",
+    "sendReview": "Enviar valoración",
+    "scores": {"1": "Muy mala", "2": "Mala", "3": "Normal", "4": "Buena", "5": "Excelente"},
     "writeTo": "Escribir al campamento",
     "noFavorites": "Todavía no tienes favoritos. Toca el corazón de un campamento para guardarlo aquí.",
     "explore": "Ver campamentos",

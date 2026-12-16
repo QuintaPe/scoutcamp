@@ -1,15 +1,16 @@
-<div class="rating">
+<div class="rating" (mouseleave)="hovered = 0">
   @for (starred of stars; track $index; let i = $index) {
     <button
       type="button"
       class="star"
-      [class.filled]="value > i"
+      [class.filled]="shown > i"
       [disabled]="disabled"
       [attr.aria-label]="i + 1 + ' / ' + stars.length"
       [attr.aria-pressed]="value === i + 1"
+      (mouseenter)="hovered = disabled ? 0 : i + 1"
       (click)="valueChange.emit(i + 1)"
       >
-      <mat-icon [style.font-size.px]="size">{{ value > i ? 'star' : 'star_outline' }}</mat-icon>
+      <mat-icon [style.font-size.px]="size">{{ shown > i ? 'star' : 'star_outline' }}</mat-icon>
     </button>
   }
 </div>

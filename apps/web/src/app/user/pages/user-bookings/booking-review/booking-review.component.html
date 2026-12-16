@@ -1,0 +1,33 @@
+<div class="stay">
+  <app-avatar [size]="52" [title]="booking.camping?.name ?? ''" [src]="booking.camping?.images?.[0] ?? ''" />
+  <div>
+    <strong>{{ booking.camping?.name }}</strong>
+    <p>{{ dates }}</p>
+  </div>
+</div>
+
+<div class="score">
+  @if (!review) {
+    <h3>{{ 'campsite.reviewQuestion' | translate }}</h3>
+  }
+  <app-input-stars [size]="44" [(value)]="rating" [disabled]="!!review" />
+  <p class="label" aria-live="polite">
+    {{ (rating ? 'campsite.scores.' + rating : 'campsite.chooseScore') | translate }}
+  </p>
+</div>
+
+@if (review) {
+  @if (review.review) {
+    <blockquote>{{ review.review }}</blockquote>
+  }
+} @else {
+  <app-input-text-area [minHeight]="120" [preText]="'campsite.reviewText' | translate" [(value)]="text" />
+  <p class="hint">{{ 'campsite.reviewHint' | translate }}</p>
+  <app-button
+    class="send"
+    [text]="'campsite.sendReview' | translate"
+    [loading]="sending"
+    [disabled]="!rating"
+    (onClick)="send()"
+  />
+}

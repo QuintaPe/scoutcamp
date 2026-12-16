@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { AuthService } from '@app/auth/services/auth.service';
 import { CampingService } from '@app/camping/services/camping.service';
 import { CAMPINGS_ROUTES, USER_ROUTES } from '@app/core/routes';
-import { ErrorService } from '@app/core/services/errors.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { PopupService } from '@app/shared/components/popup/popup.service';
@@ -15,8 +14,7 @@ import { PanelComponent } from '../../../shared/components/panel/panel.component
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { MatIconModule } from '@angular/material/icon';
 import { BookingCardComponent } from './booking-card/booking-card.component';
-import { InputStarsComponent } from '../../../shared/components/inputs/input-stars/input-stars.component';
-import { InputTextAreaComponent } from '../../../shared/components/inputs/input-text-area/input-text-area.component';
+import { BookingReviewComponent } from './booking-review/booking-review.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 @Component({
@@ -24,7 +22,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     templateUrl: './user-bookings.component.html',
     styleUrl: './user-bookings.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [BookingDetailComponent, BookingCardComponent, MatIconModule, PanelComponent, SkeletonComponent, InputStarsComponent, InputTextAreaComponent, ButtonComponent, TranslatePipe]
+    imports: [BookingDetailComponent, BookingCardComponent, MatIconModule, PanelComponent, SkeletonComponent, BookingReviewComponent, ButtonComponent, TranslatePipe]
 })
 
 export class UserBookingsComponent implements OnInit {
@@ -39,14 +37,10 @@ export class UserBookingsComponent implements OnInit {
   protected campingService = inject(CampingService);
   private conversationService = inject(ConversationService);
   private router = inject(Router);
-  private errorService = inject(ErrorService);
 
   protected actualBooking: any = null;
 
-  protected rating = 0;
-  protected review = '';
   protected popupRef: any;
-  protected loading = false;
 
   readonly popupInfoTemplate = viewChild<TemplateRef<any>>('popupInfoTemplate');
   readonly popupRatingTemplate = viewChild<TemplateRef<any>>('popupRatingTemplate');
@@ -91,8 +85,6 @@ export class UserBookingsComponent implements OnInit {
 
   ratingCamping = (row: any) => {
     this.actualBooking = row;
-    this.rating = row.relation?.review?.rating || 1;
-    this.review = row.relation?.review?.review || '';
     this.popupRef = this.popupService.open(
       this.translate.instant(row?.relation?.review ? 'campsite.yourReview' : 'campsite.addReview'),
       this.popupRatingTemplate(),
@@ -100,18 +92,9 @@ export class UserBookingsComponent implements OnInit {
     );
   }
 
-  async sendReview() {
-    this.loading = true;
-    try {
-      await this.campingService.createCampingRelation(this.actualBooking.camping._id, {
-        review: { rating: this.rating, review: this.review }
-      });
-      this.popupRef.close();
-      this.load();
-    } catch (error: any) {
-      this.errorService.setError(error);
-    }
-    this.loading = false;
+  onReviewSent() {
+    this.popupRef.close();
+    this.load();
   }
 
   explore() {

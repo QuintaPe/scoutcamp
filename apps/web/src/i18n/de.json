@@ -26,6 +26,12 @@
     }
   },
   "campsite": {
+    "reviewQuestion": "Wie war der Aufenthalt?",
+    "chooseScore": "Wähle eine Bewertung",
+    "reviewText": "Erzähl davon (optional)",
+    "reviewHint": "Sie erscheint auf der Seite des Campingplatzes und kann nicht geändert werden.",
+    "sendReview": "Bewertung senden",
+    "scores": {"1": "Sehr schlecht", "2": "Schlecht", "3": "Mittelmäßig", "4": "Gut", "5": "Ausgezeichnet"},
     "writeTo": "Campingplatz anschreiben",
     "noFavorites": "Noch keine Favoriten. Tippe auf das Herz eines Campingplatzes, um ihn hier zu speichern.",
     "explore": "Campingplätze ansehen",

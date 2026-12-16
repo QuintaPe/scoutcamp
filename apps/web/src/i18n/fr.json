@@ -26,6 +26,12 @@
     }
   },
   "campsite": {
+    "reviewQuestion": "Comment s’est passé le séjour ?",
+    "chooseScore": "Choisissez une note",
+    "reviewText": "Racontez (facultatif)",
+    "reviewHint": "Il sera visible sur la page du camping et vous ne pourrez pas le modifier.",
+    "sendReview": "Envoyer l’avis",
+    "scores": {"1": "Très mauvais", "2": "Mauvais", "3": "Moyen", "4": "Bon", "5": "Excellent"},
     "writeTo": "Écrire au camping",
     "noFavorites": "Pas encore de favoris. Touchez le cœur d'un camping pour l'enregistrer ici.",
     "explore": "Voir les campings",
