@@ -1,6 +1,6 @@
 import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
@@ -12,7 +12,7 @@ import { getFullName } from '@utils/functions';
     templateUrl: './conversation-row.component.html',
     styleUrl: './conversation-row.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [DatePipe, RouterLink, RouterLinkActive, SkeletonComponent, AvatarComponent, TranslatePipe]
+    imports: [DatePipe, RouterLink, SkeletonComponent, AvatarComponent, TranslatePipe]
 })
 export class ConversationRowComponent {
   @Input() _id = '';
@@ -23,8 +23,6 @@ export class ConversationRowComponent {
   @Input() lastMessage: any = null;
   @Input() lastMessageSeen: Record<string, string> | null = null;
   @Input() loading = false;
-  /** Sin caja, para la lista que acompaña al chat. */
-  @Input() compact = false;
 
   private translate = inject(TranslateService);
   protected authService = inject(AuthService);

@@ -1,51 +1,9 @@
-<div class="mail">
-<aside [attr.aria-label]="'internalMail.internalMail' | translate">
-  <h2><a [routerLink]="conversationsUrl">{{ 'internalMail.internalMail' | translate }}</a></h2>
-  <div class="list">
-    @if (conversations) {
-      @for (item of conversations; track item._id) {
-        <app-conversation-row
-          [compact]="true"
-          [_id]="item._id"
-          [participants]="item.participants"
-          [modelId]="participant"
-          [subject]="item.subject"
-          [lastMessage]="item.lastMessage"
-          [lastMessageSeen]="item.lastMessageSeen"
-        />
-      }
-    } @else {
-      @for (i of [1, 2, 3]; track i) {
-        <app-conversation-row [compact]="true" [loading]="true" />
-      }
-    }
-  </div>
-</aside>
+<app-panel [breadcrumb]="breadcrumb">
+  @if (conversation && conversation.status !== 'pending' && subject) {
+    <p class="subject">{{ subject }}</p>
+  }
 
-<section class="chat">
-  <header>
-    <a class="back" [routerLink]="conversationsUrl" [attr.aria-label]="'common.back' | translate">
-      <mat-icon aria-hidden="true">arrow_back</mat-icon>
-    </a>
-    @if (conversation) {
-      <app-avatar [size]="44" [title]="receiverName" [src]="receiverAvatar" />
-      <div class="who">
-        <h1>
-          @if (receiver?.name) {
-            <a [routerLink]="['/campings', receiver._id]">{{ receiverName }}</a>
-          } @else {
-            {{ receiverName }}
-          }
-        </h1>
-        @if (conversation.status !== 'pending' && subject) {
-          <p>{{ subject }}</p>
-        }
-      </div>
-    } @else {
-      <h1>{{ 'internalMail.internalMail' | translate }}</h1>
-    }
-  </header>
-
+  <div class="chat">
   @if (failed) {
     <div class="state" role="alert">
       <mat-icon aria-hidden="true">cloud_off</mat-icon>
@@ -115,5 +73,5 @@
       </div>
     </form>
   }
-</section>
-</div>
+  </div>
+</app-panel>

@@ -1,16 +1,15 @@
 import { Component, ElementRef, OnChanges, Input, inject, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { ConversationService } from '@app/core/services/conversation.service';
 import { ErrorService } from '@app/core/services/errors.service';
-import { ConversationRowComponent } from '../user-conversations/conversation-row/conversation-row.component';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { InputTextComponent } from '@shared/components/inputs/input-text/input-text.component';
+import { PanelComponent } from '@shared/components/panel/panel.component';
 import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
 import { formatDate, formatDay, getFullName } from '@utils/functions';
 
@@ -19,13 +18,11 @@ import { formatDate, formatDay, getFullName } from '@utils/functions';
     templateUrl: './user-conversation.component.html',
     styleUrl: './user-conversation.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, DatePipe, RouterLink, MatIconModule, AvatarComponent, ConversationRowComponent, InputTextComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
+    imports: [FormsModule, DatePipe, PanelComponent, MatIconModule, AvatarComponent, InputTextComponent, ButtonComponent, SkeletonComponent, TranslatePipe]
 })
 export class UserConversationComponent implements OnChanges {
   @Input() id = '';
 
-  /** Las demás conversaciones, para la lista lateral. */
-  protected conversations: any[] | null = null;
   protected conversation: any = null;
   /** Del más antiguo al más reciente. */
   protected messages: any[] = [];
@@ -66,30 +63,6 @@ export class UserConversationComponent implements OnChanges {
     }
     this.loading = false;
     this.scrollToEnd();
-    this.loadConversations();
-  }
-
-  /** Va después de abrir la conversación, para que ya conste como leída. */
-  private async loadConversations() {
-    if (!this.conversation) {
-      this.conversations ??= [];
-      return;
-    }
-    const { participant } = this;
-    const type = this.conversation.participants.find((item: any) => item.id?._id === participant)?.type ?? 'User';
-    try {
-      const { items } = await this.conversationService.getConversations(type, participant, 'opened', {
-        page: 0, size: 50, filters: {}, sort: '-lastMessage',
-      });
-      this.conversations = items;
-    } catch {
-      this.conversations ??= []; // la lista es un atajo: el chat funciona sin ella
-    }
-  }
-
-  /** Id con el que participa quien mira; null en la administración. */
-  get participant(): string | null {
-    return this.conversation?.participant ?? null;
   }
 
   senderAvatar(message: any): string {
@@ -111,8 +84,7 @@ export class UserConversationComponent implements OnChanges {
       this.message = '';
       this.conversation.status = 'opened';
       this.scrollToEnd();
-      this.loadConversations();
-    } catch (error: any) {
+      } catch (error: any) {
       this.errorService.setError(error);
     }
     this.sending = false;
@@ -147,8 +119,12 @@ export class UserConversationComponent implements OnChanges {
     return label.charAt(0).toUpperCase() + label.slice(1);
   }
 
-  get conversationsUrl(): string {
-    return `/${this.authService.user.role}/conversations`;
+  /** Ruta hasta aquí, como en el resto de vistas; el último elemento es el título. */
+  get breadcrumb(): any[] {
+    return [
+      { name: this.translate.instant('internalMail.internalMail'), route: `${this.authService.user.role}/conversations` },
+      { name: this.conversation ? this.receiverName : '' },
+    ];
   }
 
   /** La otra parte; undefined si es la administración. */
@@ -163,13 +139,6 @@ export class UserConversationComponent implements OnChanges {
     return receiver
       ? receiver.name || getFullName(receiver.attributes)
       : this.translate.instant('user.roles.admin');
-  }
-
-  get receiverAvatar(): string {
-    const { receiver } = this;
-    const image = receiver?.images?.[0];
-    const avatar = receiver?.attributes?.avatar;
-    return avatar?._id ?? avatar ?? image?._id ?? image ?? '';
   }
 
   private scrollToEnd() {

@@ -70,32 +70,3 @@
   border-radius: 50%;
   background-color: $accent;
 }
-
-.compact {
-  gap: 12px;
-  margin-bottom: 2px;
-  padding: 12px;
-  border-color: transparent;
-  background: none;
-  &:is(a):hover {
-    background-color: $primary-15;
-    box-shadow: none;
-  }
-  &.active,
-  &.active:hover {
-    border-color: $borderGrey;
-    background-color: $surface;
-  }
-  .heading time {
-    font-size: 13px;
-  }
-  .name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .subject,
-  .message {
-    font-size: 14px;
-  }
-}
