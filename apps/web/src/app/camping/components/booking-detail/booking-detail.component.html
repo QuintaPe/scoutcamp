@@ -26,11 +26,17 @@
   <div>
     <dt>{{ 'campsite.entryDate' | translate }}</dt>
     <dd>{{ formatDay(booking.entryDate) }}</dd>
+    @if (hoursOf(booking.camping?.checkInTime); as hours) {
+      <dd class="muted">{{ hours.from }} – {{ hours.to }}</dd>
+    }
   </div>
   <mat-icon aria-hidden="true">arrow_forward</mat-icon>
   <div>
     <dt>{{ 'campsite.exitDate' | translate }}</dt>
     <dd>{{ formatDay(booking.exitDate) }}</dd>
+    @if (hoursOf(booking.camping?.checkOutTime); as hours) {
+      <dd class="muted">{{ hours.from }} – {{ hours.to }}</dd>
+    }
   </div>
 </dl>
 
@@ -46,6 +52,18 @@
     <dd>{{ price }}</dd>
   </div>
 </dl>
+
+@if (!showUser && booking.status === 'accepted' && contactOf(booking.camping?.contactInformation); as contact) {
+  <h3>{{ 'details.contact.title' | translate }}</h3>
+  <ul>
+    @if (contact.phone) {
+      <li><mat-icon aria-hidden="true">phone</mat-icon><a [href]="'tel:' + contact.phone">{{ contact.phone }}</a></li>
+    }
+    @if (contact.email) {
+      <li><mat-icon aria-hidden="true">mail_outline</mat-icon><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></li>
+    }
+  </ul>
+}
 
 <h3>{{ 'campsite.leaderData' | translate }}</h3>
 <ul>

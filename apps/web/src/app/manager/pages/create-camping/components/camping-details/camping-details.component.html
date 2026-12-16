@@ -1,32 +1,49 @@
 @for (field of fields; track field.name) {
-  <section [class.invalid]="form.controls[field.name].touched && form.controls[field.name].invalid">
-    <div class="about">
-      <span class="icon"><mat-icon aria-hidden="true">{{ field.icon }}</mat-icon></span>
-      <div>
-        <label [for]="'details-' + field.name">{{ 'campsite.' + field.name | translate }}</label>
-        <p [id]="'details-hint-' + field.name">{{ 'details.' + field.name + '.hint' | translate }}</p>
-      </div>
-    </div>
-    <div class="answer">
-      <textarea
-        rows="3"
-        [id]="'details-' + field.name"
-        [attr.aria-describedby]="'details-hint-' + field.name"
-        [placeholder]="'details.' + field.name + '.example' | translate"
-        [formControl]="$any(form.controls[field.name])"
-      ></textarea>
-      @if (field.tips.length) {
-        <div class="tips">
-          @for (tip of field.tips; track tip) {
-            @let text = 'details.' + field.name + '.' + tip | translate;
-            @if (!isUsed(field.name, text)) {
-              <button type="button" (click)="addTip(field.name, text)">
-                <mat-icon aria-hidden="true">add</mat-icon>{{ text }}
-              </button>
-            }
+  <app-form-section
+    [icon]="field.icon"
+    [title]="'campsite.' + field.name | translate"
+    [hint]="'details.' + field.name + '.hint' | translate"
+    [for]="'details-' + field.name"
+  >
+    <textarea
+      rows="3"
+      [id]="'details-' + field.name"
+      [class.invalid]="form.controls[field.name].touched && form.controls[field.name].invalid"
+      [placeholder]="'details.' + field.name + '.example' | translate"
+      [formControl]="$any(form.controls[field.name])"
+    ></textarea>
+    @if (field.tips.length) {
+      <div class="tips">
+        @for (tip of field.tips; track tip) {
+          @let text = 'details.' + field.name + '.' + tip | translate;
+          @if (!isUsed(field.name, text)) {
+            <button type="button" (click)="addTip(field.name, text)">
+              <mat-icon aria-hidden="true">add</mat-icon>{{ text }}
+            </button>
           }
-        </div>
-      }
-    </div>
-  </section>
+        }
+      </div>
+    }
+  </app-form-section>
 }
+
+<app-form-section icon="schedule" [title]="'details.hours.title' | translate" [hint]="'details.hours.hint' | translate">
+  <div class="hours">
+    @for (name of ['checkInTime', 'checkOutTime']; track name) {
+      @let group = $any(form.controls[name]);
+      <fieldset [class.invalid]="group.touched && group.invalid">
+        <legend>{{ 'campsite.' + name | translate }}</legend>
+        <input type="time" [formControl]="group.controls.from" [attr.aria-label]="'details.hours.from' | translate" />
+        <span aria-hidden="true">–</span>
+        <input type="time" [formControl]="group.controls.to" [attr.aria-label]="'details.hours.to' | translate" />
+      </fieldset>
+    }
+  </div>
+</app-form-section>
+
+<app-form-section icon="contact_phone" [title]="'details.contact.title' | translate" [hint]="'details.contact.hint' | translate">
+  <div class="hours">
+    <app-input-text type="tel" autocomplete="tel" [preText]="'user.phone' | translate" [control]="form.controls['contactPhone']" />
+    <app-input-text type="email" autocomplete="email" [preText]="'common.email' | translate" [control]="form.controls['contactEmail']" />
+  </div>
+</app-form-section>

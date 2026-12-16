@@ -1,5 +1,31 @@
 {
   "details": {
+    "info": {
+      "title": "Name and description",
+      "hint": "The first thing groups will read. Say what makes it special."
+    },
+    "photos": {
+      "title": "Photos",
+      "hint": "At least 3. Show the surroundings, the lodgings and the common areas."
+    },
+    "map": {
+      "title": "Point on the map",
+      "hint": "Search for the place or click on the map. We’ll fill in the address for you."
+    },
+    "address": {
+      "title": "Address",
+      "hint": "Check it: groups will use it to get there."
+    },
+    "hours": {
+      "title": "Times",
+      "hint": "Optional. When groups can arrive and must leave.",
+      "from": "From",
+      "to": "Until"
+    },
+    "contact": {
+      "title": "Campsite contact",
+      "hint": "Optional. Only groups with an accepted booking will see it."
+    },
     "amenities": {
       "hint": "What the group will find on arrival.",
       "example": "For example: kitchen equipped for 60 people",
@@ -107,6 +133,9 @@
     }
   },
   "campsite": {
+    "checkInTime": "Arrival",
+    "checkOutTime": "Departure",
+    "contactEmail": "Contact email",
     "details": "Details",
     "privateBath": "Private bathroom",
     "unitsHint": "Each one is booked separately. Give them the names you use.",
@@ -173,9 +202,6 @@
     "postalCode": "Postal Code",
     "info": "Information",
     "location": "Location",
-    "addNameDescription": "Enter a name and description for your campsite",
-    "addImages": "Add at least 3 images of your campsite",
-    "addLocation": "Click on the map to mark the location of your campsite",
     "feePerNight": "Price per Night",
     "size": "Size (m²)",
     "capacity": "Capacity",

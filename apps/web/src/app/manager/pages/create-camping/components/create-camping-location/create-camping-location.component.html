@@ -1,7 +1,7 @@
 <input type="text" #mapSearchField class="search-field" />
 
-<h2>{{ "campsite.addLocation" | translate }}</h2>
 @if (mapsAvailable) {
+  <app-form-section icon="pin_drop" [title]="'details.map.title' | translate" [hint]="'details.map.hint' | translate">
   <google-map
     class="map-container"
     width="100%"
@@ -15,8 +15,10 @@
         />
     }
   </google-map>
+  </app-form-section>
 }
 
+<app-form-section icon="home" [title]="'details.address.title' | translate" [hint]="'details.address.hint' | translate">
 <div class="form-grid">
   <app-input-text [preText]="'campsite.street' | translate" [control]="formGroup.controls['street']" />
   <app-input-text [preText]="'campsite.number' | translate" [control]="formGroup.controls['streetNumber']" />
@@ -26,3 +28,4 @@
   <app-input-text [preText]="'campsite.community' | translate" [control]="formGroup.controls['community']" />
   <app-input-text [preText]="'campsite.country' | translate" [control]="formGroup.controls['country']" />
 </div>
+</app-form-section>

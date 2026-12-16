@@ -8,6 +8,7 @@ import { DialogService } from '@app/shared/components/dialog/dialog.service';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { PanelComponent } from '../../../shared/components/panel/panel.component';
 import { TableComponent } from '../../../shared/components/table/table.component';
+import { contactOf } from '@app/core/camping-facts';
 
 @Component({
     selector: 'app-admin-campings',
@@ -36,7 +37,7 @@ export class AdminCampingsComponent {
       {
         field: 'contactInformation',
         name: this.translate.instant('common.email'),
-        preRender: (contact: any) => contact?.email ?? '—',
+        preRender: (contact: any) => contactOf(contact)?.email || '—',
       },
       {
         field: 'id',

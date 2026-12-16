@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AvatarComponent } from '@shared/components/Avatar/avatar.component';
 import { daysBetweenDates, formatDay, formatNumber, getFullName } from '@utils/functions';
+import { contactOf, hoursOf } from '@app/core/camping-facts';
 import environment from 'src/environments/environment';
 import { BookingStatusComponent } from '../booking-status/booking-status.component';
 
@@ -21,6 +22,8 @@ export class BookingDetailComponent {
   /** Enseña quién ha hecho la reserva (gestores y administradores). */
   @Input() showUser = false;
 
+  protected readonly hoursOf = hoursOf;
+  protected readonly contactOf = contactOf;
   protected imageFailed = false;
   private translate = inject(TranslateService);
   protected readonly getFullName = getFullName;

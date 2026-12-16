@@ -25,25 +25,17 @@
   <div>
     @switch (page) {
       @case (0) {
-        <div class="stack">
-          <h2>{{ "campsite.addNameDescription" | translate }}</h2>
-          <app-input-text
-            [preText]="'common.name' | translate"
-            [control]="$safeNavigationMigration(firstPageForm?.controls?.['name'])"
-            [loading]="loading"
-            />
+        <app-form-section icon="edit_note" [title]="'details.info.title' | translate" [hint]="'details.info.hint' | translate">
+          <app-input-text [preText]="'common.name' | translate" [control]="firstPageForm?.controls?.['name']" [loading]="loading" />
           <app-input-text-area
             [preText]="'common.description' | translate"
-            [control]="$safeNavigationMigration(firstPageForm?.controls?.['description'])"
+            [control]="firstPageForm?.controls?.['description']"
             [loading]="loading"
             />
-          <h2>{{ "campsite.addImages" | translate }}</h2>
-          <app-input-file-zone
-            [control]="firstPageForm.controls['images']"
-            [min]="3"
-            [isLoading]="loading"
-            />
-        </div>
+        </app-form-section>
+        <app-form-section icon="photo_camera" [title]="'details.photos.title' | translate" [hint]="'details.photos.hint' | translate">
+          <app-input-file-zone [control]="$any(firstPageForm?.controls?.['images'])" [min]="3" [isLoading]="loading" />
+        </app-form-section>
       }
       @case (1) {
         <app-create-camping-location [formGroup]="secondPageForm" />

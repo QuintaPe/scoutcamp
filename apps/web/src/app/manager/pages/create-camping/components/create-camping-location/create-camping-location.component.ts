@@ -3,13 +3,14 @@ import { GoogleMap, MapMarker } from '@angular/google-maps';
 import {  FormGroup } from '@angular/forms';
 import { InputTextComponent } from '../../../../../shared/components/inputs/input-text/input-text.component';
 import { TranslatePipe } from '@ngx-translate/core';
+import { FormSectionComponent } from '@shared/components/form-section/form-section.component';
 
 @Component({
     selector: 'app-create-camping-location',
     templateUrl: './create-camping-location.component.html',
     styleUrl: '../../create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [GoogleMap, MapMarker, InputTextComponent, TranslatePipe]
+    imports: [FormSectionComponent, GoogleMap, MapMarker, InputTextComponent, TranslatePipe]
 })
 
 export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy {

@@ -9,6 +9,7 @@ import { CampingViewGalleyComponent } from './components/camping-view-gallery/ca
 import { CampingViewLocationComponent } from './components/camping-view-location/camping-view-location.component';
 import { CampingViewReviewsComponent } from './components/camping-view-reviews/camping-view-review.component';
 import { CampingViewBookingComponent } from './components/camping-view-booking/camping-view-booking.component';
+import { hoursOf } from '@app/core/camping-facts';
 
 @Component({
     selector: 'app-camping-view',
@@ -22,6 +23,7 @@ export class CampingViewComponent implements OnInit {
   @Input() entryDate = '';
   @Input() exitDate = '';
 
+  protected readonly hoursOf = hoursOf;
   protected readonly MAX_TEXT = 350;
   protected readonly sections = ['amenities', 'rules', 'nearestLocations'];
   protected expanded: Record<string, boolean> = {};

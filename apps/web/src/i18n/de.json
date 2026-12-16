@@ -1,5 +1,31 @@
 {
   "details": {
+    "info": {
+      "title": "Name und Beschreibung",
+      "hint": "Das Erste, was Gruppen lesen. Erzähle, was ihn besonders macht."
+    },
+    "photos": {
+      "title": "Fotos",
+      "hint": "Mindestens 3. Zeige die Umgebung, die Unterkünfte und die Gemeinschaftsbereiche."
+    },
+    "map": {
+      "title": "Punkt auf der Karte",
+      "hint": "Suche den Ort oder klicke auf die Karte. Wir füllen die Adresse für dich aus."
+    },
+    "address": {
+      "title": "Adresse",
+      "hint": "Prüfe sie: Gruppen nutzen sie für die Anreise."
+    },
+    "hours": {
+      "title": "Zeiten",
+      "hint": "Optional. Wann Gruppen ankommen können und abreisen müssen.",
+      "from": "Von",
+      "to": "Bis"
+    },
+    "contact": {
+      "title": "Kontakt des Campingplatzes",
+      "hint": "Optional. Nur Gruppen mit angenommener Buchung sehen ihn."
+    },
     "amenities": {
       "hint": "Was die Gruppe bei der Ankunft vorfindet.",
       "example": "Zum Beispiel: ausgestattete Küche für 60 Personen",
@@ -107,6 +133,9 @@
     }
   },
   "campsite": {
+    "checkInTime": "Anreise",
+    "checkOutTime": "Abreise",
+    "contactEmail": "Kontakt-E-Mail",
     "details": "Details",
     "privateBath": "Privates Bad",
     "unitsHint": "Jede wird einzeln gebucht. Gib ihnen die Namen, die ihr verwendet.",
@@ -173,9 +202,6 @@
     "postalCode": "Postleitzahl",
     "info": "Informationen",
     "location": "Standort",
-    "addNameDescription": "Geben Sie einen Namen und eine Beschreibung für Ihren Campingplatz ein",
-    "addImages": "Fügen Sie mindestens 3 Bilder Ihres Campingplatzes hinzu",
-    "addLocation": "Klicken Sie auf die Karte, um den Standort Ihres Campingplatzes zu markieren",
     "feePerNight": "Preis pro Nacht",
     "size": "Größe (m²)",
     "capacity": "Kapazität",

@@ -1,45 +1,5 @@
 @use 'colors' as *;
 @use 'variables' as *;
-@use 'breakpoints' as *;
-
-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 16px 40px;
-  padding: 28px 0;
-  border-bottom: 1px solid $borderGrey;
-  &:first-of-type {
-    padding-top: 0;
-  }
-}
-
-.about {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  label {
-    font-family: var(--font-title);
-    font-size: 18px;
-    font-weight: 600;
-  }
-  p {
-    margin: 2px 0 0;
-    color: $textColorLight;
-    font-size: 15px;
-  }
-}
-
-.icon {
-  display: flex;
-  flex: none;
-  padding: 11px;
-  border-radius: $borderRadiusMedium;
-  background-color: $primary-15;
-  color: $primary;
-  mat-icon {
-    font-size: 24px;
-  }
-}
 
 textarea {
   display: block;
@@ -64,7 +24,7 @@ textarea {
   }
 }
 
-.invalid textarea {
+textarea.invalid {
   border-color: $danger;
 }
 
@@ -72,7 +32,7 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: -8px;
   button {
     display: flex;
     align-items: center;
@@ -96,8 +56,41 @@ textarea {
   }
 }
 
-@media (max-width: $breakpoint-md - 0.02px) {
-  section {
-    grid-template-columns: minmax(0, 1fr);
+.hours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
+}
+
+fieldset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  legend {
+    margin-bottom: 6px;
+    padding: 0;
+    font-weight: 600;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid $borderStrong;
+    border-radius: $borderRadiusLight;
+    background-color: $surface;
+    color: $textColor;
+    font: inherit;
+    &:focus {
+      border-color: $primary;
+      outline: none;
+      box-shadow: 0 0 0 1px $primary;
+    }
+  }
+  &.invalid input {
+    border-color: $danger;
   }
 }

@@ -1,5 +1,31 @@
 {
   "details": {
+    "info": {
+      "title": "Nombre y descripción",
+      "hint": "Lo primero que leerán los grupos. Cuenta qué lo hace especial."
+    },
+    "photos": {
+      "title": "Fotos",
+      "hint": "Al menos 3. Enseña el entorno, los alojamientos y las zonas comunes."
+    },
+    "map": {
+      "title": "Punto en el mapa",
+      "hint": "Busca el sitio o pulsa en el mapa. Rellenaremos la dirección por ti."
+    },
+    "address": {
+      "title": "Dirección",
+      "hint": "Revísala: es la que usarán los grupos para llegar."
+    },
+    "hours": {
+      "title": "Horario",
+      "hint": "Opcional. Entre qué horas se puede llegar y hay que salir.",
+      "from": "Desde",
+      "to": "Hasta"
+    },
+    "contact": {
+      "title": "Contacto del campamento",
+      "hint": "Opcional. Solo lo verán los grupos con la reserva aceptada."
+    },
     "amenities": {
       "hint": "Qué encontrará el grupo al llegar.",
       "example": "Por ejemplo: cocina equipada para 60 personas",
@@ -107,6 +133,9 @@
     }
   },
   "campsite": {
+    "checkInTime": "Entrada",
+    "checkOutTime": "Salida",
+    "contactEmail": "Email de contacto",
     "details": "Detalles",
     "privateBath": "Baño privado",
     "unitsHint": "Cada una se reserva por separado. Ponles el nombre con el que las conocéis.",
@@ -173,9 +202,6 @@
     "postalCode": "Código postal",
     "info": "Información",
     "location": "Localización",
-    "addNameDescription": "Introduzca un nombre y una descripción para su campamento",
-    "addImages": "Añade al menos 3 imágenes de su campamento",
-    "addLocation": "Haga clic en el mapa para marcar la ubicación de su campamento",
     "feePerNight": "Precio por noche",
     "size": "Tamaño (m²)",
     "capacity": "Capacidad",

@@ -52,6 +52,17 @@
           <h2>{{ 'campsite.about' | translate }}</h2>
           <p class="text">{{ camping.description }}</p>
         </section>
+        @if (hoursOf(camping.checkInTime) || hoursOf(camping.checkOutTime)) {
+          <section>
+            <h2>{{ 'details.hours.title' | translate }}</h2>
+            @if (hoursOf(camping.checkInTime); as hours) {
+              <p>{{ 'campsite.checkInTime' | translate }}: {{ hours.from }} – {{ hours.to }}</p>
+            }
+            @if (hoursOf(camping.checkOutTime); as hours) {
+              <p>{{ 'campsite.checkOutTime' | translate }}: {{ hours.from }} – {{ hours.to }}</p>
+            }
+          </section>
+        }
         @for (section of sections; track section) {
           @if (camping[section]; as text) {
             <section>

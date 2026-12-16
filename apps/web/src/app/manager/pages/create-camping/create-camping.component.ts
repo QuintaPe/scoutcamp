@@ -17,6 +17,9 @@ import { InputFileZoneComponent } from '../../../shared/components/inputs/input-
 import { CreateCampingLocationComponent } from './components/create-camping-location/create-camping-location.component';
 import { CreateCampingLodgingsComponent } from './components/create-camping-lodgings/create-camping-lodgings.component';
 import { CampingDetailsComponent } from './components/camping-details/camping-details.component';
+import { FormSectionComponent } from '@shared/components/form-section/form-section.component';
+import { AuthService } from '@app/auth/services/auth.service';
+import { contactOf, hoursOf } from '@app/core/camping-facts';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 @Component({
@@ -24,7 +27,9 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     templateUrl: './create-camping.component.html',
     styleUrl: './create-camping.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CampingDetailsComponent, PanelComponent, InputTextComponent, InputTextAreaComponent, InputFileZoneComponent, CreateCampingLocationComponent, ReactiveFormsModule, CreateCampingLodgingsComponent, ButtonComponent, MatIcon, TranslatePipe]
+    // Al cerrar la pestaña o recargar, el navegador avisa si hay cambios sin guardar.
+    host: { '(window:beforeunload)': 'haveChanges && $event.preventDefault()' },
+    imports: [FormSectionComponent, CampingDetailsComponent, PanelComponent, InputTextComponent, InputTextAreaComponent, InputFileZoneComponent, CreateCampingLocationComponent, ReactiveFormsModule, CreateCampingLodgingsComponent, ButtonComponent, MatIcon, TranslatePipe]
 })
 
 export class CreateCampingComponent implements OnInit {
@@ -44,6 +49,7 @@ export class CreateCampingComponent implements OnInit {
   protected translate = inject(TranslateService);
   protected errorService = inject(ErrorService);
   private formBuilder = inject(FormBuilder);
+  private authService = inject(AuthService);
 
   firstPageForm: FormGroup;
   secondPageForm: FormGroup;
@@ -82,7 +88,19 @@ export class CreateCampingComponent implements OnInit {
     this.setForms(camping);
   }
 
+  /** Franja opcional, pero con las dos horas. */
+  private hoursForm(hours?: { from: string; to: string }): FormGroup {
+    const { from, to } = hoursOf(hours) ?? { from: '', to: '' };
+    return this.formBuilder.group({ from: [from], to: [to] }, {
+      validators: ({ value }: AbstractControl) => (!value.from === !value.to ? null : { required: true }),
+    });
+  }
+
   private setForms(camping: Camping) {
+    // Sin contacto propio se propone el del gestor, que puede cambiarlo.
+    const { email, attributes } = this.authService.user!;
+    const contact = contactOf(camping.contactInformation) ?? { email, phone: attributes?.phone ?? '' };
+
     this.firstPageForm = this.formBuilder.group({
       name: [camping.name, Validators.required],
       description: [camping.description, Validators.required],
@@ -110,6 +128,10 @@ export class CreateCampingComponent implements OnInit {
       amenities: [camping.amenities, Validators.required],
       rules: [camping.rules, Validators.required],
       nearestLocations: [camping.nearestLocations, Validators.required],
+      checkInTime: this.hoursForm(camping.checkInTime),
+      checkOutTime: this.hoursForm(camping.checkOutTime),
+      contactPhone: [contact.phone],
+      contactEmail: [contact.email, Validators.pattern(/^\S+@\S+\.\S+$/)],
     });
 
     this.firstPageForm.valueChanges.subscribe(() => { this.haveChanges = true });
@@ -152,6 +174,10 @@ export class CreateCampingComponent implements OnInit {
           ...this.firstPageForm.value,
           ...this.fourthPageForm.value,
           location: this.secondPageForm.value,
+          contactInformation: {
+            phone: this.fourthPageForm.value.contactPhone,
+            email: this.fourthPageForm.value.contactEmail,
+          },
           lodgings: this.thirdPageForm.getRawValue().map((l: any) => {
             // Las unidades nuevas van sin identificadores: los pone la API.
             const units = l.units.map((unit: any) => {
