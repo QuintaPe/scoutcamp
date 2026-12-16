@@ -26,8 +26,8 @@ export class CampingViewLocationComponent {
   ngOnInit(): void {
     const { street, streetNumber, city, community, coords, country, locality, postalCode } = this.location;
     const coord = {
-      lat: coords?.coordinates[0] || 0,
-      lng: coords?.coordinates[1] || 0,
+      lat: coords?.coordinates[1] || 0,
+      lng: coords?.coordinates[0] || 0,
     };
     this.options = { center: coord, zoom: 16 };
     this.markerPosition = coord;

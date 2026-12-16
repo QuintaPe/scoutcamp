@@ -33,11 +33,9 @@ export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy 
     }
     const coordinates = this.formGroup.get('coords').value.coordinates;
     if (coordinates.length) {
-      this.latLang = new google.maps.LatLng(coordinates[0], coordinates[1]);
-      this.center = {
-        lat: coordinates[0],
-        lng: coordinates[1],
-      };
+      const [lng, lat] = coordinates;
+      this.latLang = new google.maps.LatLng(lat, lng);
+      this.center = { lat, lng };
     } else {
       navigator.geolocation.getCurrentPosition((position) => {
         this.center = {
@@ -80,7 +78,7 @@ export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy 
 
     this.formGroup.get('coords').valueChanges.subscribe((coords) => {
       if (coords?.coordinates) {
-        this.latLang = new google.maps.LatLng(coords.coordinates[0], coords.coordinates[1]);
+        this.latLang = new google.maps.LatLng(coords.coordinates[1], coords.coordinates[0]);
         this.cdr.detectChanges();
       }
     });
@@ -98,7 +96,7 @@ export class CreateCampingLocationComponent implements AfterViewInit, OnDestroy 
         this.fillCampingLocation(results);
       }
       // El punto vale aunque Google no conozca la dirección: se puede escribir a mano.
-      this.formGroup.controls['coords'].setValue({ type: 'Point', coordinates: [latLng.lat(), latLng.lng()] });
+      this.formGroup.controls['coords'].setValue({ type: 'Point', coordinates: [latLng.lng(), latLng.lat()] });
     });
   }
 

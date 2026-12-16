@@ -56,21 +56,14 @@ campingUnitSchema.statics.createOrUpdate = async function (
   }
 };
 
-campingUnitSchema.statics.getCampingUnitBooked = async function (
-  camping,
-  entryDate,
-  exitDate
-) {
-  const bookings = await Booking.getCampingBookings(
+// Ids de las unidades ocupadas por alguna reserva en pie en esas fechas.
+campingUnitSchema.statics.getCampingUnitBooked = function (camping, entryDate, exitDate, session = null) {
+  return Booking.distinct('units', {
     camping,
-    entryDate,
-    exitDate,
-    { 
-      fields: ['units'], 
-      filters: { status: { $nin: ['rejected', 'cancelled'] }}
-    }
-  );
-  return bookings.items.reduce((prev, curr) => [...prev, ...curr], []);
+    entryDate: { $lte: exitDate },
+    exitDate: { $gte: entryDate },
+    status: { $nin: ['rejected', 'cancelled'] },
+  }).session(session);
 };
 
 campingUnitSchema.statics.getAvailableUnits = async function (
